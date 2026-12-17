@@ -70,6 +70,16 @@ public class TrackerList {
             "cloudfront.net",
             "fastly.net",
             "cloudflare.com"));
+    // Mail and sign-in endpoints can inherit a tracker classification from a
+    // provider's parent domain. Exempt only the exact service names (#487).
+    private static final Set<String> MAIL_SERVICE_HOSTS = new HashSet<>(Arrays.asList(
+            "imap.gmail.com",
+            "smtp.gmail.com",
+            "oauth2.googleapis.com",
+            "login.microsoftonline.com",
+            "login.live.com",
+            "api.login.yahoo.com",
+            "imap.mail.yahoo.com"));
     // Bootstrap snapshot: never published by a load, so its mode is a
     // placeholder rather than the user's. getBlockingMode falls back to the
     // preference while this is still current.
@@ -192,7 +202,8 @@ public class TrackerList {
 
         TrackerSnapshot snapshot = trackerSnapshot;
         Map<String, Tracker> hostnameToTracker = snapshot.hostnameToTracker;
-        Tracker t = lookupHost(hostnameToTracker, hostname);
+        boolean mailService = MAIL_SERVICE_HOSTS.contains(hostname);
+        Tracker t = mailService ? null : lookupHost(hostnameToTracker, hostname);
 
         // In minimal mode, skip hosts-file based lookups: the hosts list is a
         // blocking feature of unattributed single-domain entries, not curated
@@ -201,6 +212,10 @@ public class TrackerList {
                 && ServiceSinkhole.mapHostsBlocked.containsKey(hostname))
             if (snapshot.domainBasedBlocking)
                 return hostlistTracker;
+            else if (mailService)
+                // Honor an explicit hosts-file entry without caching it as a
+                // parent-domain match or reusing an existing feed entry.
+                return new Tracker(hostname, UNCATEGORISED);
             else {
                 t = new Tracker(hostname, UNCATEGORISED);
                 Tracker existing = hostnameToTracker.putIfAbsent(hostname, t);
@@ -235,7 +250,13 @@ public class TrackerList {
      */
     public static Tracker findMinimalTracker(@NonNull String hostname) {
         hostname = HostsBlocklistLogic.stripTrailingDot(hostname.toLowerCase(Locale.ROOT));
-        return lookupHost(trackerSnapshot.minimalHostnameToTracker, hostname);
+        return MAIL_SERVICE_HOSTS.contains(hostname)
+                ? null : lookupHost(trackerSnapshot.minimalHostnameToTracker, hostname);
+    }
+
+    public static boolean isMailServiceHost(String hostname) {
+        return hostname != null && MAIL_SERVICE_HOSTS.contains(
+                HostsBlocklistLogic.stripTrailingDot(hostname.toLowerCase(Locale.ROOT)));
     }
 
     /**
