@@ -1253,7 +1253,7 @@ public class ServiceSinkhole extends VpnService {
             if (t != null) {
                 foundDname = qname;
             } else { // DNS uncloaking
-                if (aname != null) {
+                if (aname != null && !TrackerList.isMailServiceHost(qname)) {
                     t = TrackerList.findTracker(aname);
                     if (t != null)
                         foundDname = aname;
@@ -2785,11 +2785,12 @@ public class ServiceSinkhole extends VpnService {
                 result.questions.add(question);
                 // All targets from a resolution retain its original question.
                 // A benign target within it is not an independent shared host.
+                boolean checkTarget = target != null && !TrackerList.isMailServiceHost(question);
                 if (TrackerList.findTracker(question) != null
-                        || (target != null && TrackerList.findTracker(target) != null))
+                        || (checkTarget && TrackerList.findTracker(target) != null))
                     result.trackerQuestions.add(question);
                 if (TrackerList.findMinimalTracker(question) != null
-                        || (target != null && TrackerList.findMinimalTracker(target) != null))
+                        || (checkTarget && TrackerList.findMinimalTracker(target) != null))
                     result.minimalTrackerQuestions.add(question);
             }
             cursor.moveToPosition(-1);
@@ -3088,13 +3089,14 @@ public class ServiceSinkhole extends VpnService {
                         String qname = lookup.getString(lookup.getColumnIndexOrThrow("qname"));
                         String candidateDname = qname;
                         Tracker candidateTracker = TrackerList.findTracker(qname);
+                        // Keep the exact mail-service exception through CNAME resolution.
+                        boolean checkAlias = aname != null && !TrackerList.isMailServiceHost(qname);
 
                         if (dname == null && qname != null)
                             dname = qname;
 
                         // If no tracker found, try DNS uncloaking
-                        if (candidateTracker == null
-                                && aname != null) {
+                        if (candidateTracker == null && checkAlias) {
                             candidateTracker = TrackerList.findTracker(aname);
 
                             if (candidateTracker != null) {
@@ -3108,7 +3110,7 @@ public class ServiceSinkhole extends VpnService {
                         // miss a DDG match on an uncloaked CNAME target.
                         Tracker candidateMinimal = qname == null
                                 ? null : TrackerList.findMinimalTracker(qname);
-                        if (candidateMinimal == null && aname != null)
+                        if (candidateMinimal == null && checkAlias)
                             candidateMinimal = TrackerList.findMinimalTracker(aname);
 
                         if (candidateMinimal != null) {
