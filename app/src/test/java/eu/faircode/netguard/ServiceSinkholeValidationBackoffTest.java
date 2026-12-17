@@ -11,11 +11,18 @@ package eu.faircode.netguard;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.net.Socket;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Connectivity-probe backoff arithmetic for {@code ServiceSinkhole.networkMonitorCallback}
@@ -24,6 +31,28 @@ import org.robolectric.RobolectricTestRunner;
  */
 @RunWith(RobolectricTestRunner.class)
 public class ServiceSinkholeValidationBackoffTest {
+    @Test
+    public void wrappedBindFailureClosesSocketAndReachesIoBackoff() {
+        IOException emfile = new IOException("fcntl failed: EMFILE");
+        AtomicReference<Socket> opened = new AtomicReference<>();
+        IOException failure = assertThrows(IOException.class, () ->
+                ServiceSinkhole.probeConnectivity(socket -> {
+                    opened.set(socket);
+                    throw new UncheckedIOException(emfile);
+                }, "localhost"));
+        assertSame(emfile, failure);
+        assertTrue(opened.get().isClosed());
+    }
+
+    @Test
+    public void unrelatedBindFailureIsNotTreatedAsConnectivityLoss() {
+        SecurityException denied = new SecurityException();
+        assertSame(denied, assertThrows(SecurityException.class, () ->
+                ServiceSinkhole.probeConnectivity(socket -> {
+                    throw denied;
+                }, "localhost")));
+    }
+
     @Test
     public void firstFailureBacksOffThirtySeconds() {
         assertEquals(30_000L, ServiceSinkhole.nextValidationBackoffMs(0L));
