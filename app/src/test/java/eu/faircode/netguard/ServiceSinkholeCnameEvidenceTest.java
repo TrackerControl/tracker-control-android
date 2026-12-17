@@ -77,6 +77,47 @@ public class ServiceSinkholeCnameEvidenceTest {
                 (Boolean) block.invoke(service, IP, UID));
     }
 
+    @Test
+    public void mailServiceHostsKeepTheirExceptionThroughCnameResolution() throws Exception {
+        Context context = RuntimeEnvironment.getApplication();
+        TrackerBlocklist.getInstance(context).ensureDefaults(UID, false);
+        DatabaseHelper database = DatabaseHelper.getInstance(context);
+        TestService service = new TestService();
+        service.attach(context);
+        Method block = ServiceSinkhole.class.getDeclaredMethod(
+                "blockKnownTracker", String.class, int.class);
+        block.setAccessible(true);
+
+        for (String mode : new String[] {
+                BlockingMode.MODE_MINIMAL, BlockingMode.MODE_STANDARD, BlockingMode.MODE_STRICT
+        }) {
+            PreferenceManager.getDefaultSharedPreferences(context).edit()
+                    .putString(BlockingMode.PREF_BLOCKING_MODE, mode)
+                    .putBoolean("domain_based_blocking", true)
+                    .commit();
+            assertTrue(TrackerList.reloadTrackerData(context));
+
+            for (String host : new String[] {
+                    "imap.gmail.com", "smtp.gmail.com", "OAuth2.GoogleApis.Com.",
+                    "login.microsoftonline.com", "login.live.com",
+                    "api.login.yahoo.com", "imap.mail.yahoo.com"
+            }) {
+                assertNull(host, TrackerList.findTracker(host));
+                assertNull(host, TrackerList.findMinimalTracker(host));
+                database.clearDns();
+                insert(database, host, "2mdn.net");
+                ServiceSinkhole.clearTrackerCaches();
+                assertFalse(mode + " should allow " + host, (Boolean) block.invoke(service, IP, UID));
+            }
+
+            database.clearDns();
+            insert(database, "child.imap.gmail.com", "2mdn.net");
+            ServiceSinkhole.clearTrackerCaches();
+            assertTrue(mode + " should still block an ordinary tracker CNAME",
+                    (Boolean) block.invoke(service, IP, UID));
+        }
+    }
+
     private static void insert(DatabaseHelper database, String qname, String aname) {
         ResourceRecord record = new ResourceRecord();
         record.Time = System.currentTimeMillis();
