@@ -145,6 +145,26 @@ h3 { font-size: 1.35rem; line-height: 1.2; margin-bottom: 1rem; }
 .button--secondary:hover { background: var(--brand-soft); color: var(--brand-dark); }
 
 .home-section { border-top: 1px solid var(--border); margin-top: 3.4rem; padding: 3.4rem 0 0; }
+.home-section.impact { margin-top: 0; text-align: center; }
+.impact h2 { margin-bottom: 1rem; text-wrap: balance; }
+.impact .lede { margin: 0 auto; max-width: 760px; text-wrap: pretty; }
+.impact-logos {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2rem 3%;
+  margin: 2.6rem auto 2rem;
+}
+.impact-logos a { display: grid; place-items: center; min-height: 56px; }
+.impact-logos img { max-width: 100%; filter: grayscale(1); mix-blend-mode: multiply; }
+.impact-logos a:is(:hover, :focus-visible) img { filter: none; }
+/* Hestia supplies a white wordmark for dark backgrounds. */
+.impact-logos a img.impact-hestia { filter: invert(1) grayscale(1); }
+@media (max-width: 1000px) {
+  .impact-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .impact-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; gap: 1rem 8%; margin: 1.8rem auto; }
+}
 .section-heading { margin-bottom: 1.7rem; }
 .section-heading .eyebrow { margin-bottom: .55rem; }
 .section-heading h2 { margin-bottom: 0; }

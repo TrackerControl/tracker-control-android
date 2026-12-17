@@ -3497,10 +3497,8 @@ public class ServiceSinkhole extends VpnService {
                                     }
                                 }
 
-                                Socket socket = null;
                                 try {
-                                    socket = network.getSocketFactory().createSocket();
-                                    socket.connect(new InetSocketAddress(host, 443), 10000);
+                                    probeConnectivity(network::bindSocket, host);
                                     Log.i(TAG, "Validated " + network + " " + ni + " host=" + host);
                                     synchronized (mapValidated) {
                                         mapValidated.put(network, new Date().getTime());
@@ -3517,13 +3515,6 @@ public class ServiceSinkhole extends VpnService {
                                     mapValidateFailure.put(network, new long[]{
                                             SystemClock.elapsedRealtime(),
                                             nextValidationBackoffMs(previousBackoffMs)});
-                                } finally {
-                                    if (socket != null)
-                                        try {
-                                            socket.close();
-                                        } catch (IOException ex) {
-                                            Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
-                                        }
                                 }
                             } finally {
                                 validating.remove(network);
@@ -5172,6 +5163,27 @@ public class ServiceSinkhole extends VpnService {
     // plain-JVM unit test without a NetworkCallback/Network instance.
     static final long VALIDATION_BACKOFF_INITIAL_MS = 30 * 1000L; // 30s
     static final long VALIDATION_BACKOFF_MAX_MS = 10 * 60 * 1000L; // 10 min
+
+    interface SocketBinder {
+        void bind(Socket socket) throws IOException;
+    }
+
+    static void probeConnectivity(SocketBinder network, String host) throws IOException {
+        // Own the socket before binding. Network's factory can fail during bind
+        // before it returns the socket, leaving the caller unable to close it.
+        try (Socket socket = new Socket()) {
+            try {
+                network.bind(socket);
+            } catch (RuntimeException ex) {
+                // Android can wrap dup(EMFILE) in UncheckedIOException (#932).
+                // Check the cause since UncheckedIOException requires API 24.
+                if (ex.getCause() instanceof IOException)
+                    throw (IOException) ex.getCause();
+                throw ex;
+            }
+            socket.connect(new InetSocketAddress(host, 443), 10000);
+        }
+    }
 
     /** Backoff to apply after a consecutive probe failure: doubles from a 30s floor, capped at 10 min. */
     static long nextValidationBackoffMs(long previousBackoffMs) {
