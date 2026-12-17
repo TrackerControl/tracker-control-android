@@ -55,6 +55,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.kollnig.missioncontrol.R
 
+private val TrackerContentStartPadding = 48.dp
+
 /** Immutable presentation state calculated by the Java tracker controller. */
 data class TrackersScreenModel(
     val browserWarning: Boolean,
@@ -411,10 +413,12 @@ private fun TrackerCompanyRow(
             .semantics {
                 stateDescription = if (row.expanded) row.expandedDescription else row.collapsedDescription
             }
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(end = 16.dp, top = 8.dp, bottom = 8.dp)
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = TrackerContentStartPadding),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -440,7 +444,7 @@ private fun TrackerCompanyRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 2.dp),
+                .padding(start = TrackerContentStartPadding, top = 2.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (!row.lastSeen.isNullOrEmpty()) {
@@ -471,7 +475,7 @@ private fun TrackerCompanyRow(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 8.dp)
+                    .padding(start = TrackerContentStartPadding, top = 8.dp)
             ) {
                 Text(
                     text = row.hosts,
@@ -510,7 +514,7 @@ private fun TrackerCompanyRow(
         }
         if (row.showDivider) {
             HorizontalDivider(
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(start = 16.dp, top = 8.dp),
                 color = MaterialTheme.colorScheme.outlineVariant,
                 thickness = 1.dp
             )
@@ -571,7 +575,7 @@ private fun TrackerShowMoreRow(
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(start = TrackerContentStartPadding, end = 16.dp, top = 12.dp, bottom = 12.dp),
         color = MaterialTheme.colorScheme.primary
     )
 }
