@@ -19,6 +19,7 @@ package net.kollnig.missioncontrol;
 
 import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
@@ -207,7 +208,11 @@ public class DetailsActivity extends AppCompatActivity {
             NavUtils.navigateUpFromSameTask(this);
             return true;
         } else if (itemId == R.id.action_export_csv) {
-            startActivityForResult(getIntentCreateExport(), REQUEST_EXPORT);
+            try {
+                startActivityForResult(getIntentCreateExport(), REQUEST_EXPORT);
+            } catch (ActivityNotFoundException e) {
+                Toast.makeText(this, R.string.msg_no_file_manager_export, Toast.LENGTH_LONG).show();
+            }
             return true;
         } else if (itemId == R.id.action_clear) {
             Util.areYouSure(this, R.string.msg_clear_activity, new Util.DoubtListener() {
