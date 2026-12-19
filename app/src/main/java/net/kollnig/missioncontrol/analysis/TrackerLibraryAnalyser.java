@@ -28,12 +28,9 @@ import net.kollnig.missioncontrol.R;
 import net.kollnig.missioncontrol.data.ExodusTracker;
 import net.kollnig.missioncontrol.data.TrackerLibrary;
 
-import org.jf.dexlib2.DexFileFactory;
-import org.jf.dexlib2.Opcodes;
 import org.jf.dexlib2.iface.ClassDef;
 import org.jf.dexlib2.iface.DexFile;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -119,8 +116,7 @@ public class TrackerLibraryAnalyser {
             throws IOException {
         Set<TrackerLibrary> trackers = new HashSet<>();
 
-        DexFile dx = DexFileFactory.loadDexEntry(new File(apkPath), dexEntry, true, Opcodes.getDefault())
-                .getDexFile();
+        DexFile dx = ApkDexReader.load(apkPath, dexEntry);
 
         for (ClassDef classDef : dx.getClasses()) {
             String className = classDef.getType();
