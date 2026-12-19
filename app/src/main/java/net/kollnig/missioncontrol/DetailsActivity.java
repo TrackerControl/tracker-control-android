@@ -66,10 +66,33 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
+import eu.faircode.netguard.AutofillFailure;
 import eu.faircode.netguard.DatabaseHelper;
 import eu.faircode.netguard.Util;
 
 public class DetailsActivity extends AppCompatActivity {
+    private boolean autofillUnavailable;
+
+    @Override
+    public Object getSystemService(String name) {
+        if (Context.AUTOFILL_SERVICE.equals(name) && autofillUnavailable)
+            return null;
+
+        try {
+            return super.getSystemService(name);
+        } catch (NullPointerException ex) {
+            if (AutofillFailure.matches(name, ex)) {
+                // Android 16 can fail to construct the optional Autofill service when
+                // file-descriptor duplication fails (#931). This keeps startup alive;
+                // it does not repair the underlying descriptor failure.
+                autofillUnavailable = true;
+                Log.w(TAG, "Autofill service unavailable (#931)", ex);
+                return null;
+            }
+            throw ex;
+        }
+    }
+
     public static final String INTENT_EXTRA_APP_PACKAGENAME = "INTENT_APP_PACKAGENAME";
     public static final String INTENT_EXTRA_APP_UID = "INTENT_APP_UID";
     public static final String INTENT_EXTRA_APP_NAME = "INTENT_APP_NAME";

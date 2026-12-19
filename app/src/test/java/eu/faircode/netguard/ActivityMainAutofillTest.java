@@ -13,6 +13,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 
 import net.kollnig.missioncontrol.R;
+import net.kollnig.missioncontrol.DetailsActivity;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -127,6 +128,29 @@ public class ActivityMainAutofillTest {
         assertEquals(2, context.autofillLookups);
     }
 
+    @Test
+    public void detailsSuppressesAndLatchesOnlyRecognisedAutofillFailure() {
+        NullPointerException failure = parcelFileDescriptorFailure("FileDescriptor must not be null", "<init>");
+        TestContext context = new TestContext(failure, null, Context.AUTOFILL_SERVICE);
+        DetailsActivity activity = new DetailsActivity();
+        ReflectionHelpers.setField(activity, "mBase", context);
+
+        assertNull(activity.getSystemService(Context.AUTOFILL_SERVICE));
+        assertNull(activity.getSystemService(Context.AUTOFILL_SERVICE));
+        assertSame(context.otherService, activity.getSystemService(OTHER_SERVICE));
+        assertEquals(1, context.autofillLookups);
+        assertEquals(1, ShadowLog.getLogsForTag("DetailsActivity").size());
+    }
+
+    @Test
+    public void detailsPropagatesUnrelatedFailures() {
+        NullPointerException failure = parcelFileDescriptorFailure("different message", "<init>");
+        TestContext context = new TestContext(failure, null, Context.AUTOFILL_SERVICE);
+        DetailsActivity activity = new DetailsActivity();
+        ReflectionHelpers.setField(activity, "mBase", context);
+        assertPropagated(failure, activity, Context.AUTOFILL_SERVICE);
+    }
+
     private static ActivityMain activityWith(Context context) {
         ActivityMain activity = new ActivityMain();
         ReflectionHelpers.setField(activity, "mBase", context);
@@ -142,7 +166,7 @@ public class ActivityMainAutofillTest {
         return failure;
     }
 
-    private static void assertPropagated(RuntimeException expected, ActivityMain activity, String service) {
+    private static void assertPropagated(RuntimeException expected, android.app.Activity activity, String service) {
         try {
             activity.getSystemService(service);
             fail("Expected the service lookup to propagate its exception");

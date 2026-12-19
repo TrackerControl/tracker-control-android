@@ -173,12 +173,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         try {
             return super.getSystemService(name);
         } catch (NullPointerException ex) {
-            StackTraceElement[] stack = ex.getStackTrace();
-            if (Context.AUTOFILL_SERVICE.equals(name)
-                    && "FileDescriptor must not be null".equals(ex.getMessage())
-                    && stack.length > 0
-                    && "android.os.ParcelFileDescriptor".equals(stack[0].getClassName())
-                    && "<init>".equals(stack[0].getMethodName())) {
+            if (AutofillFailure.matches(name, ex)) {
                 // Android 16 can fail to construct the optional Autofill service when
                 // file-descriptor duplication fails (#931). This keeps startup alive;
                 // it does not repair the underlying descriptor failure.
