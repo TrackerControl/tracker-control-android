@@ -43,6 +43,7 @@ import androidx.activity.SystemBarStyle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -61,6 +62,8 @@ import org.acra.config.MailSenderConfigurationBuilder;
 
 public class ApplicationEx extends Application {
     private static final String TAG = "TrackerControl.App";
+    private static final String CHANNEL_FOREGROUND = "foreground";
+    static final String CHANNEL_NOTIFY = "notify";
 
     @Override
     protected void attachBaseContext(Context base) {
@@ -288,22 +291,49 @@ public class ApplicationEx extends Application {
     @RequiresApi(Build.VERSION_CODES.O)
     private void createNotificationChannels() {
         NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-
-        NotificationChannel foreground = new NotificationChannel("foreground", getString(R.string.channel_foreground),
-                NotificationManager.IMPORTANCE_MIN);
-        foreground.setSound(null, Notification.AUDIO_ATTRIBUTES_DEFAULT);
-        nm.createNotificationChannel(foreground);
-
-        NotificationChannel notify = new NotificationChannel("notify", getString(R.string.channel_notify),
-                NotificationManager.IMPORTANCE_DEFAULT);
-        notify.setSound(null, Notification.AUDIO_ATTRIBUTES_DEFAULT);
-        notify.setBypassDnd(true);
-        nm.createNotificationChannel(notify);
+        nm.createNotificationChannel(foregroundChannel(this));
+        nm.createNotificationChannel(notifyChannel(this));
 
         NotificationChannel access = new NotificationChannel("access", getString(R.string.channel_access),
                 NotificationManager.IMPORTANCE_DEFAULT);
         access.setSound(null, Notification.AUDIO_ATTRIBUTES_DEFAULT);
         access.setBypassDnd(true);
         nm.createNotificationChannel(access);
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private static NotificationChannel foregroundChannel(Context context) {
+        NotificationChannel foreground = new NotificationChannel(CHANNEL_FOREGROUND,
+                context.getString(R.string.channel_foreground), NotificationManager.IMPORTANCE_MIN);
+        foreground.setSound(null, Notification.AUDIO_ATTRIBUTES_DEFAULT);
+        return foreground;
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private static NotificationChannel notifyChannel(Context context) {
+        NotificationChannel notify = new NotificationChannel(CHANNEL_NOTIFY,
+                context.getString(R.string.channel_notify), NotificationManager.IMPORTANCE_DEFAULT);
+        notify.setSound(null, Notification.AUDIO_ATTRIBUTES_DEFAULT);
+        notify.setBypassDnd(true);
+        return notify;
+    }
+
+    // Android can reject a foreground notification asynchronously. Recheck
+    // before posting, even when the application process has stayed alive.
+    static NotificationCompat.Builder foregroundNotification(Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager nm = context.getSystemService(NotificationManager.class);
+            if (nm.getNotificationChannel(CHANNEL_FOREGROUND) == null)
+                nm.createNotificationChannel(foregroundChannel(context));
+        }
+        return new NotificationCompat.Builder(context, CHANNEL_FOREGROUND);
+    }
+
+    static void ensureTrafficNotificationChannel(Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager nm = context.getSystemService(NotificationManager.class);
+            if (nm.getNotificationChannel(CHANNEL_NOTIFY) == null)
+                nm.createNotificationChannel(notifyChannel(context));
+        }
     }
 }

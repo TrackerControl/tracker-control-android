@@ -1551,7 +1551,7 @@ public class ServiceSinkhole extends VpnService {
             PendingIntent pi = PendingIntentCompat.getActivity(ServiceSinkhole.this, 0, main,
                     PendingIntent.FLAG_UPDATE_CURRENT);
 
-            NotificationCompat.Builder builder = new NotificationCompat.Builder(ServiceSinkhole.this, "notify");
+            NotificationCompat.Builder builder = new NotificationCompat.Builder(ServiceSinkhole.this, ApplicationEx.CHANNEL_NOTIFY);
             builder.setWhen(when)
                     .setSmallIcon(R.drawable.ic_equalizer_white_24dp)
                     .setContent(remoteViews)
@@ -1568,6 +1568,7 @@ public class ServiceSinkhole extends VpnService {
                     Log.d(TAG, "Stop foreground state=" + state.toString());
                     stopForeground(true);
                 }
+                ApplicationEx.ensureTrafficNotificationChannel(ServiceSinkhole.this);
                 startForeground(NOTIFY_TRAFFIC, builder.build());
                 state = State.stats;
                 Log.d(TAG, "Start foreground state=" + state.toString());
@@ -4376,7 +4377,7 @@ public class ServiceSinkhole extends VpnService {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ServiceSinkhole.this);
         int pause = getIntPref(prefs, "pause", 10);
 
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "foreground");
+        NotificationCompat.Builder builder = ApplicationEx.foregroundNotification(this);
         builder.setSmallIcon(R.drawable.ic_rocket_white)
                 .setContentIntent(pi)
                 .setColor(getResources().getColor(R.color.colorTrackerControl))
@@ -4447,7 +4448,7 @@ public class ServiceSinkhole extends VpnService {
         Intent main = new Intent(this, ActivityMain.class);
         PendingIntent pi = PendingIntentCompat.getActivity(this, 0, main, PendingIntent.FLAG_UPDATE_CURRENT);
 
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "foreground");
+        NotificationCompat.Builder builder = ApplicationEx.foregroundNotification(this);
         builder.setSmallIcon(R.drawable.ic_rocket_white)
                 .setContentIntent(pi)
                 .setColor(getResources().getColor(R.color.colorTrackerControl))
