@@ -185,7 +185,7 @@ public class ServiceSinkhole extends VpnService {
     private boolean registeredInteractiveState = false;
     private PhoneStateListener callStateListener = null;
 
-    private State state = State.none;
+    private volatile State state = State.none;
     private boolean user_foreground = true;
     private boolean last_connected = false;
     private boolean last_metered = true;
@@ -539,6 +539,9 @@ public class ServiceSinkhole extends VpnService {
 
     private final class CommandHandler extends Handler {
         public int queue = 0;
+        // Includes commands already executing, when the VPN descriptor may
+        // temporarily be null during establishment or replacement.
+        private volatile int pendingVpnCommands = 0;
 
         public CommandHandler(Looper looper) {
             super(looper);
@@ -551,11 +554,13 @@ public class ServiceSinkhole extends VpnService {
         }
 
         public void queue(Intent intent) {
+            Command cmd = (Command) intent.getSerializableExtra(EXTRA_COMMAND);
             synchronized (this) {
                 queue++;
+                if (cmd == Command.start || cmd == Command.reload)
+                    pendingVpnCommands++;
                 reportQueueSize();
             }
-            Command cmd = (Command) intent.getSerializableExtra(EXTRA_COMMAND);
             Message msg = commandHandler.obtainMessage();
             msg.obj = intent;
             msg.what = cmd.ordinal();
@@ -576,6 +581,8 @@ public class ServiceSinkhole extends VpnService {
             } finally {
                 synchronized (this) {
                     queue--;
+                    if (msg.what == Command.start.ordinal() || msg.what == Command.reload.ordinal())
+                        pendingVpnCommands--;
                     reportQueueSize();
                 }
                 try {
@@ -3784,16 +3791,9 @@ public class ServiceSinkhole extends VpnService {
     public void onCreate() {
         destroying = false;
         Log.i(TAG, "Create version=" + Util.getSelfVersionName(this) + "/" + Util.getSelfVersionCode(this));
-        try {
-            startForeground(NOTIFY_WAITING, getWaitingNotification());
-        } catch (Exception ex) {
-            Log.e(TAG, "Failed to start foreground service", ex);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                    ex instanceof android.app.ForegroundServiceStartNotAllowedException) {
-                stopSelf();
-                return;
-            }
-            throw ex;
+        if (!tryStartForeground(NOTIFY_WAITING, getWaitingNotification())) {
+            stopSelf();
+            return;
         }
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
@@ -4094,10 +4094,23 @@ public class ServiceSinkhole extends VpnService {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (state == State.enforcing)
-            startForeground(NOTIFY_ENFORCING, getEnforcingNotification(-1, -1, -1));
-        else
-            startForeground(NOTIFY_WAITING, getWaitingNotification());
+        // Android can still deliver a start command after onCreate has
+        // called stopSelf because foreground promotion was denied.
+        if (!initialized || destroying) {
+            stopSelf(startId);
+            return START_NOT_STICKY;
+        }
+
+        boolean foreground = state == State.enforcing
+                ? tryStartForeground(NOTIFY_ENFORCING, getEnforcingNotification(-1, -1, -1))
+                : tryStartForeground(NOTIFY_WAITING, getWaitingNotification());
+        // Do not tear down an existing VPN (or discard its queued stop/reload
+        // commands) merely because updating its foreground notification was
+        // denied. A fresh, rejected start must stop without a sticky restart.
+        if (!foreground && commandHandler.pendingVpnCommands == 0 && vpn == null) {
+            stopSelf(startId);
+            return START_NOT_STICKY;
+        }
 
         Log.i(TAG, "Received " + intent);
         Util.logExtras(intent);
@@ -4134,10 +4147,23 @@ public class ServiceSinkhole extends VpnService {
         Log.i(TAG, "Start intent=" + intent + " command=" + cmd + " reason=" + reason +
                 " vpn=" + (vpn != null) + " user=" + (Process.myUid() / 100000));
 
-        if (commandHandler != null)
-            commandHandler.queue(intent);
+        commandHandler.queue(intent);
 
         return START_STICKY;
+    }
+
+    private boolean tryStartForeground(int id, Notification notification) {
+        try {
+            startForeground(id, notification);
+            return true;
+        } catch (RuntimeException ex) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                    ex instanceof ForegroundServiceStartNotAllowedException) {
+                Log.w(TAG, "Foreground service start denied", ex);
+                return false;
+            }
+            throw ex;
+        }
     }
 
     private void set(Intent intent) {
