@@ -318,16 +318,10 @@ public class HostsDownloadWorker extends Worker {
     }
 
     private void showNotification(Context context, String message) {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-            android.app.NotificationManager nm = (android.app.NotificationManager) context
-                    .getSystemService(Context.NOTIFICATION_SERVICE);
-            android.app.NotificationChannel channel = new android.app.NotificationChannel("notify",
-                    context.getString(R.string.channel_notify), android.app.NotificationManager.IMPORTANCE_DEFAULT);
-            nm.createNotificationChannel(channel);
-        }
+        ApplicationEx.ensureTrafficNotificationChannel(context);
 
         androidx.core.app.NotificationCompat.Builder builder = new androidx.core.app.NotificationCompat.Builder(context,
-                "notify")
+                ApplicationEx.CHANNEL_NOTIFY)
                 .setSmallIcon(R.drawable.ic_shield_off)
                 .setContentTitle(context.getString(R.string.app_name))
                 .setContentText(message)
