@@ -177,8 +177,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Android-এর Private DNS ব্লক করুন</string>
     <string name="summary_block_dot">Android-এর Private DNS চালু থাকলে TC কোনও ট্র্যাকিং শনাক্ত করতে পারে না এবং সঠিকভাবে কাজ করে না।</string>
-    <string name="setting_stats_frequency">নমুনার ব্যবধান: %s ms</string>
-    <string name="setting_stats_samples">নমুনার সংখ্যা: %s s</string>
     <string name="setting_backup">ব্যাকআপ</string>
     <string name="setting_export">সেটিংস এক্সপোর্ট করুন</string>
     <string name="setting_import">সেটিংস ইমপোর্ট করুন</string>

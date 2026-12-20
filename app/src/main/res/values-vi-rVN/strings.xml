@@ -177,8 +177,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Chặn DNS riêng của Android</string>
     <string name="summary_block_dot">Khi DNS riêng của Android bật, TC không thể phát hiện việc theo dõi và không hoạt động đúng.</string>
-    <string name="setting_stats_frequency">Thời gian giữa mỗi lần lấy mẫu: %s ms</string>
-    <string name="setting_stats_samples">Số lượng các mẫu: %s s</string>
     <string name="setting_backup">Sao lưu</string>
     <string name="setting_export">Xuất cài đặt</string>
     <string name="setting_import">Nhập cài đặt</string>

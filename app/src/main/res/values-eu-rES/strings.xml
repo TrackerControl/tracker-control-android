@@ -180,8 +180,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Blokeatu Androiden DNS pribatua</string>
     <string name="summary_block_dot">Androiden DNS pribatua gaituta dagoenean, TC-k ezin du jarraipenik detektatu eta ez dabil behar bezala.</string>
-    <string name="setting_stats_frequency">Laginaren tartea: %s ms</string>
-    <string name="setting_stats_samples">Lagin kopurua: %s s</string>
     <string name="setting_backup">Segurtasun kopia</string>
     <string name="setting_export">Esportatu ezarpenak</string>
     <string name="setting_import">Inportatu ezarpenak</string>

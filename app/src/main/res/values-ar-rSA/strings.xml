@@ -196,8 +196,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">حظر DNS الخاص في Android</string>
     <string name="summary_block_dot">عند تفعيل DNS الخاص في Android، لا يستطيع TC اكتشاف أي تتبع ولا يعمل بشكل صحيح.</string>
-    <string name="setting_stats_frequency">فاصل العينة: %s مللي ثانية</string>
-    <string name="setting_stats_samples">عدد العينات: %s ثانية</string>
     <string name="setting_backup">نسخ احتياطي</string>
     <string name="setting_export">تصدير إعدادات</string>
     <string name="setting_import">استيراد الإعدادات</string>

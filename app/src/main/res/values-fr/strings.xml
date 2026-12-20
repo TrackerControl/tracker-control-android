@@ -181,8 +181,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Bloquer le DNS privé d\'Android</string>
     <string name="summary_block_dot">Avec l\'activation du DNS privé d\'Android, TC ne peut détecter aucun traqueur et ne fonctionne pas correctement.</string>
-    <string name="setting_stats_frequency">Intervalle d\'échantillonnage : %s ms</string>
-    <string name="setting_stats_samples">Nombre d\'échantillons: %s s</string>
     <string name="setting_backup">Sauvegarde</string>
     <string name="setting_export">Exporter les paramètres</string>
     <string name="setting_import">Importer les paramètres</string>

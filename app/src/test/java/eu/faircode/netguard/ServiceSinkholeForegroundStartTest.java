@@ -106,6 +106,8 @@ public class ServiceSinkholeForegroundStartTest {
     @Test
     public void deniedRestartAfterPermanentStopDoesNotQueueOrHoldWakeLock() {
         initialise();
+        // An older installation may still have the retired traffic notification enabled.
+        PreferenceManager.getDefaultSharedPreferences(service).edit().putBoolean("show_stats", true).commit();
         dispatch(command(ServiceSinkhole.Command.start));
         dispatch(command(ServiceSinkhole.Command.stop));
         assertTrue(shadow.isForegroundStopped());

@@ -181,8 +181,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">مسدود کردن DNS خصوصی اندروید</string>
     <string name="summary_block_dot">با فعال بودن DNS خصوصی اندروید، TC نمی‌تواند هیچ ردیابی را شناسایی کند و درست کار نمی‌کند.</string>
-    <string name="setting_stats_frequency">فاصلهٔ نمونه‌برداری: %s میلی‌ثانیه</string>
-    <string name="setting_stats_samples">تعداد نمونه‌ها: %s ثانیه</string>
     <string name="setting_backup">پشتیبان‌گیری</string>
     <string name="setting_export">خروجی گرفتن از تنظیمات</string>
     <string name="setting_import">درون‌ریزی تنظیمات</string>

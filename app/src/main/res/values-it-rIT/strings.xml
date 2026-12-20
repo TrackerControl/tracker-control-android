@@ -179,8 +179,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Blocca il DNS privato di Android</string>
     <string name="summary_block_dot">Con il DNS privato di Android attivo, TC non può rilevare alcun tracciamento e non funziona correttamente.</string>
-    <string name="setting_stats_frequency">Intervallo di campionamento: %s ms</string>
-    <string name="setting_stats_samples">Numero di campioni: %s s</string>
     <string name="setting_backup">Backup</string>
     <string name="setting_export">Esporta impostazioni</string>
     <string name="setting_import">Importa impostazioni</string>

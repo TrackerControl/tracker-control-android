@@ -180,8 +180,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Android Private DNSను నిరోధించు</string>
     <string name="summary_block_dot">Android Private DNS ప్రారంభించి ఉంటే TC ట్రాకింగ్‌ను గుర్తించలేదు, సరిగ్గా పనిచేయదు.</string>
-    <string name="setting_stats_frequency">నమూనా విరామం: %s ms</string>
-    <string name="setting_stats_samples">నమూనాల సంఖ్య: %s s</string>
     <string name="setting_backup">బ్యాకప్</string>
     <string name="setting_export">సెట్టింగ్‌లను ఎగుమతి చేయి</string>
     <string name="setting_import">సెట్టింగ్‌లను దిగుమతి చేయి</string>

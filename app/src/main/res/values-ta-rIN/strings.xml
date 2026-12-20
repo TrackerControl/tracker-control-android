@@ -177,8 +177,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Android-ன் Private DNS-ஐத் தடு</string>
     <string name="summary_block_dot">Android-ன் Private DNS இயக்கப்பட்டால், TC எந்தக் கண்காணிப்பையும் கண்டறிய முடியாது; சரியாகவும் செயல்படாது.</string>
-    <string name="setting_stats_frequency">மாதிரி இடைவெளி: %s ms</string>
-    <string name="setting_stats_samples">மாதிரிகளின் எண்ணிக்கை: %s வி</string>
     <string name="setting_backup">காப்புப்பிரதி</string>
     <string name="setting_export">அமைப்புகளை ஏற்றுமதி செய்</string>
     <string name="setting_import">அமைப்புகளை இறக்குமதி செய்</string>

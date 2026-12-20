@@ -180,8 +180,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Android’in Özel DNS’ini engelle</string>
     <string name="summary_block_dot">Android’in Özel DNS’i etkin olduğunda TC hiçbir izleyiciyi algılayamaz ve düzgün çalışmaz.</string>
-    <string name="setting_stats_frequency">Yenileme aralığı: %s ms</string>
-    <string name="setting_stats_samples">Yenileme geçmişi: %s s</string>
     <string name="setting_backup">Yedekle</string>
     <string name="setting_export">Ayarları dışa aktar</string>
     <string name="setting_import">Ayarları içe aktar</string>
