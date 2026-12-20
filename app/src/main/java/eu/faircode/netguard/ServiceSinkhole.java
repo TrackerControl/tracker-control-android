@@ -185,7 +185,7 @@ public class ServiceSinkhole extends VpnService {
     private boolean registeredInteractiveState = false;
     private PhoneStateListener callStateListener = null;
 
-    // Keep foreground changes atomic without blocking the main thread on tunnel setup.
+    // Serialise VPN notification changes between the main and command threads.
     private final Object foregroundLock = new Object();
     private volatile State state = State.none;
     private boolean user_foreground = true;
@@ -1324,12 +1324,12 @@ public class ServiceSinkhole extends VpnService {
             Log.i(TAG, "Stats stop");
             stats = false;
             this.removeMessages(MSG_STATS_UPDATE);
-            synchronized (foregroundLock) {
-                if (state == State.stats)
-                    leaveForeground();
-                else
-                    NotificationManagerCompat.from(ServiceSinkhole.this).cancel(NOTIFY_TRAFFIC);
-            }
+            if (state == State.stats) {
+                Log.d(TAG, "Stop foreground state=" + state.toString());
+                stopForeground(true);
+                state = State.none;
+            } else
+                NotificationManagerCompat.from(ServiceSinkhole.this).cancel(NOTIFY_TRAFFIC);
         }
 
         private void updateStats() {
@@ -1545,14 +1545,17 @@ public class ServiceSinkhole extends VpnService {
             builder.setCategory(NotificationCompat.CATEGORY_STATUS)
                     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
 
-            synchronized (foregroundLock) {
-                if (state == State.none || state == State.waiting) {
-                    ApplicationEx.ensureTrafficNotificationChannel(ServiceSinkhole.this);
-                    startForeground(NOTIFY_TRAFFIC, builder.build());
-                    state = State.stats;
-                } else {
-                    Util.notify(ServiceSinkhole.this, NOTIFY_TRAFFIC, builder.build());
+            if (state == State.none || state == State.waiting) {
+                if (state != State.none) {
+                    Log.d(TAG, "Stop foreground state=" + state.toString());
+                    stopForeground(true);
                 }
+                ApplicationEx.ensureTrafficNotificationChannel(ServiceSinkhole.this);
+                startForeground(NOTIFY_TRAFFIC, builder.build());
+                state = State.stats;
+                Log.d(TAG, "Start foreground state=" + state.toString());
+            } else {
+                Util.notify(ServiceSinkhole.this, NOTIFY_TRAFFIC, builder.build());
             }
         }
     }
@@ -4123,12 +4126,13 @@ public class ServiceSinkhole extends VpnService {
 
     private boolean setVpnForeground(State next) {
         synchronized (foregroundLock) {
-            if (state == next)
+            State current = state;
+            if (current == next)
                 return true;
 
             Notification notification = next == State.enforcing
                     ? getEnforcingNotification(-1, -1, -1) : getWaitingNotification();
-            if (state == State.waiting || state == State.enforcing) {
+            if (current == State.waiting || current == State.enforcing) {
                 Util.notify(this, NOTIFY_VPN, notification);
             } else {
                 try {
