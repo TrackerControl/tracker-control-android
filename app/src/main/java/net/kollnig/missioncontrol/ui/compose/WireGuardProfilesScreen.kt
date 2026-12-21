@@ -32,6 +32,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -46,6 +47,7 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -114,7 +116,8 @@ internal fun WireGuardProfilesScreenContent(
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+            .background(screenBackground()),
+        containerColor = screenBackground(),
         contentWindowInsets = WindowInsets.safeDrawing,
         floatingActionButton = {
             FloatingActionButton(
@@ -176,10 +179,12 @@ private fun WireGuardProfilesList(
             items = rows,
             key = { _, row -> row.id }
         ) { index, row ->
-            WireGuardProfileListItem(row, callbacks)
+            Column(Modifier.groupRow(first = index == 0, last = index == rows.lastIndex)) {
+                WireGuardProfileListItem(row, callbacks)
+            }
             if (index < rows.lastIndex) {
                 HorizontalDivider(
-                    modifier = Modifier.testTag("wg-profile-divider"),
+                    modifier = Modifier.padding(horizontal = 28.dp).testTag("wg-profile-divider"),
                     color = MaterialTheme.colorScheme.outlineVariant
                 )
             }
@@ -195,9 +200,11 @@ private fun WireGuardProfileListItem(
     val editDescription = stringResource(R.string.accessibility_wg_profile_edit, row.name)
     val deleteDescription = stringResource(R.string.accessibility_wg_profile_delete, row.name)
     ListItem(
+        colors = ListItemDefaults.colors(containerColor = rowSurface()),
         headlineContent = {
             Text(
                 text = row.name,
+                fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodyLarge

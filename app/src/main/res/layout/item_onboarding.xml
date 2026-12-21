@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:padding="12dp"
     android:fillViewport="true">
 
     <LinearLayout
@@ -11,12 +12,13 @@
         android:layout_height="wrap_content"
         android:gravity="start|center_vertical"
         android:orientation="vertical"
-        android:padding="32dp">
+        android:background="@drawable/group_surface"
+        android:padding="24dp">
 
         <ImageView
             android:id="@+id/ivIcon"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
             android:layout_marginBottom="24dp"
             android:layout_gravity="start"
             android:importantForAccessibility="no"

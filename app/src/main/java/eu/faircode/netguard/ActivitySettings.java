@@ -160,6 +160,7 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         // Pad the settings container by the bottom system bar inset so the last
         // preference is reachable above the navigation bar.
         View settingsContainer = findViewById(R.id.settings_container);
+        settingsContainer.setClipToOutline(true);
         final int containerInitialBottom = settingsContainer.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(settingsContainer, (v, insets) -> {
             Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

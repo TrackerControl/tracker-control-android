@@ -1,0 +1,12 @@
+<resources>
+    <style name="TrackerProviderAction" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="icon">@drawable/ic_chevron_right</item>
+        <item name="iconTint">?android:attr/textColorSecondary</item>
+        <item name="iconGravity">end</item>
+    </style>
+</resources>
