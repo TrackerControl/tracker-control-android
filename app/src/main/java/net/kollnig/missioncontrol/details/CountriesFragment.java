@@ -42,7 +42,6 @@ import com.maxmind.db.CHMCache;
 import com.maxmind.geoip2.DatabaseReader;
 import com.maxmind.geoip2.exception.GeoIp2Exception;
 import com.maxmind.geoip2.model.CountryResponse;
-import com.maxmind.geoip2.record.Country;
 
 import net.kollnig.missioncontrol.R;
 import net.kollnig.missioncontrol.ui.compose.CountriesScreen;
@@ -51,6 +50,7 @@ import net.kollnig.missioncontrol.ui.compose.CountriesScreenController;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
@@ -107,37 +107,36 @@ public class CountriesFragment extends Fragment {
         Map<String, Integer> countryToCount = new ArrayMap<>();
 
         DatabaseHelper dh = DatabaseHelper.getInstance(context);
-        try (Cursor cursor = dh.getHosts(uid)) {
-            InputStream database = context.getAssets().open("GeoLite2-Country.mmdb");
-            try (DatabaseReader reader = new DatabaseReader.Builder(database).withCache(new CHMCache()).build()) {
+        try (Cursor cursor = dh.getHosts(uid);
+             InputStream database = context.getAssets().open("GeoLite2-Country.mmdb");
+             DatabaseReader reader = new DatabaseReader.Builder(database).withCache(new CHMCache()).build()) {
+            int addressColumn = cursor.getColumnIndexOrThrow("daddr");
+            while (!Thread.currentThread().isInterrupted() && cursor.moveToNext()) {
+                String host = cursor.getString(addressColumn);
+                if (findTracker(host) == null)
+                    continue;
 
-                if (cursor.moveToFirst()) {
-                    do {
-                        String host = cursor.getString(cursor.getColumnIndexOrThrow("daddr"));
-                        if (findTracker(host) == null)
-                            continue;
-
-                        InetAddress ipAddress = InetAddress.getByName(host);
-                        CountryResponse response = reader.country(ipAddress);
-
-                        Country country = response.getCountry();
-                        String code = country.getIsoCode();
-                        if (code == null)
-                            continue;
-
-                        Integer count = countryToCount.get(code);
-                        if (count == null) {
-                            countryToCount.put(code, 1);
-                        } else {
-                            countryToCount.put(code, count + 1);
-                        }
-                    } while (cursor.moveToNext());
-                }
+                String code = countryCode(reader, host);
+                if (code != null)
+                    countryToCount.merge(code, 1, Integer::sum);
             }
         } catch (IOException | GeoIp2Exception e) {
             e.printStackTrace();
         }
         return countryToCount;
+    }
+
+    // A blocked hostname may not resolve, and private addresses have no
+    // GeoIP entry. Neither invalidates the other rows.
+    private static String countryCode(DatabaseReader reader, String host) throws IOException, GeoIp2Exception {
+        InetAddress address;
+        try {
+            address = InetAddress.getByName(host);
+        } catch (UnknownHostException e) {
+            return null;
+        }
+        CountryResponse response = reader.tryCountry(address).orElse(null);
+        return response == null ? null : response.getCountry().getIsoCode();
     }
 
     @Override
