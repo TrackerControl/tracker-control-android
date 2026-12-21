@@ -14,52 +14,110 @@
  */
 package net.kollnig.missioncontrol.ui.compose
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import net.kollnig.missioncontrol.R
 
 // DECISION: these are content-only primitives; Java/View hosts retain navigation
 // and window-inset ownership while the details screens migrate incrementally.
 
-/** A full-width, neutral section heading for detail-screen content. */
+internal val GroupBottom = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
+
 @Composable
-fun DetailsSectionHeading(
-    text: String,
-    modifier: Modifier = Modifier
+internal fun screenBackground() = colorResource(R.color.screen_background)
+
+@Composable
+internal fun rowSurface() = colorResource(R.color.row_surface)
+
+/** Adjacent lazy-list items share a surface without losing individual keys or click targets. */
+@Composable
+internal fun Modifier.groupRow(first: Boolean = true, last: Boolean = true): Modifier {
+    val top = if (first) 16.dp else 0.dp
+    val bottom = if (last) 16.dp else 0.dp
+    return padding(horizontal = 12.dp)
+        .clip(RoundedCornerShape(top, top, bottom, bottom))
+        .background(rowSurface())
+}
+
+@Composable
+internal fun CompactSwitch(
+    checked: Boolean,
+    enabled: Boolean,
+    contentDescription: String,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    category: Boolean = false
 ) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        tonalElevation = 0.dp
+    // Scale only the visual control. The whole target remains at least 48 dp.
+    Box(
+        modifier = modifier
+            .size(width = 52.dp, height = 48.dp)
+            .toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
+            .semantics { this.contentDescription = contentDescription },
+        contentAlignment = Alignment.Center
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .padding(horizontal = 16.dp, vertical = 12.dp)
-        ) {
-            // The heading flag belongs on the Text: this Row does not merge its
-            // descendants, so a flag set here would reach no TalkBack node.
-            Text(
-                text = text,
-                modifier = Modifier.semantics { heading() },
-                style = MaterialTheme.typography.titleMedium
+        Switch(
+            modifier = Modifier.scale(if (category) 0.78f else 0.65f),
+            checked = checked,
+            onCheckedChange = null,
+            enabled = enabled,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
+                checkedTrackColor = MaterialTheme.colorScheme.secondary,
+                uncheckedThumbColor = rowSurface(),
+                uncheckedTrackColor = MaterialTheme.colorScheme.outline,
+                uncheckedBorderColor = Color.Transparent
             )
-        }
+        )
     }
+}
+
+@Composable
+fun DetailsSectionHeading(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 8.dp)
+            .semantics { heading() },
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurface
+    )
 }
 
 /** A full-width, left-aligned text action with a Material button role. */
@@ -94,14 +152,64 @@ fun DetailsPrimaryAction(
     modifier: Modifier = Modifier,
     enabled: Boolean = true
 ) {
-    OutlinedButton(
+    TextButton(
         onClick = onClick,
         enabled = enabled,
-        shape = MaterialTheme.shapes.medium,
-        modifier = modifier
-            .padding(horizontal = 16.dp, vertical = 4.dp)
-            .heightIn(min = 48.dp)
+        shape = MaterialTheme.shapes.small,
+        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
     ) {
-        Text(text = text)
+        Text(text = text, modifier = Modifier.weight(1f), textAlign = TextAlign.Start)
+        Icon(
+            painter = painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.outline,
+            modifier = Modifier.size(20.dp)
+        )
+    }
+}
+
+@Composable
+internal fun SummaryMetrics(metrics: List<Pair<String, String>>) {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+        // Switch to label/value rows before long counts or enlarged text crowd the columns.
+        val fontScale = LocalDensity.current.fontScale
+        if (maxWidth < 300.dp * fontScale || metrics.any { it.first.length > 6 }) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                metrics.forEach { (value, label) ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = label,
+                            modifier = Modifier.weight(1f).padding(end = 12.dp),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(text = value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                metrics.forEachIndexed { index, (value, label) ->
+                    val last = index == metrics.lastIndex
+                    Column(
+                        modifier = (if (last) Modifier else Modifier.weight(1f))
+                            .semantics(mergeDescendants = true) {},
+                        horizontalAlignment = if (last) Alignment.End else Alignment.Start
+                    ) {
+                        Text(text = value, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
     }
 }

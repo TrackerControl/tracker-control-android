@@ -7,13 +7,9 @@
 
     <color name="colorAccent">#4db6ac</color>
 
-    <!-- colorRedOn feeds ?attr/colorOff, which is used as a *text* colour on
-         the near-black dark background (main.xml, legend.xml,
-         item_vpn_status.xml, item_vpn_empty.xml). The brand red only reaches
-         3.5:1 there, below WCAG AA for body text, so dark mode lightens it to
-         red 400 (6.0:1). The app bar keeps the true brand red via colorPrimary
-         above; this only affects text and state icons. -->
-    <color name="colorRedOn">#EF5350</color>
+    <!-- Small action labels need contrast on the lighter of the two dark
+         surfaces. Keep the toolbar's brand red separate. -->
+    <color name="colorRedOn">#FF7975</color>
 
     <!-- Brighter than colorAccent for low-contrast text links on the dark
          (near-black) surface, e.g. the "Manage WireGuard profiles" footer
@@ -26,4 +22,8 @@
     <style name="TrackerControlBottomNavActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/bottom_nav_active_indicator</item>
     </style>
+    <color name="screen_background">#0C1013</color>
+    <color name="row_surface">#262D33</color>
+    <color name="timeline_blocked">#FF9792</color>
+    <color name="timeline_allowed">#93D49A</color>
 </resources>

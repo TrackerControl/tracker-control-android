@@ -13,11 +13,11 @@ import android.widget.ImageView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -77,15 +77,17 @@ internal fun CountriesScreenContent(state: CountriesMapState) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(screenBackground())
+            .padding(vertical = 12.dp)
+            .groupRow()
     ) {
         DetailsSectionHeading(text = stringResource(R.string.countries))
         Text(
             text = stringResource(R.string.countries_explanation),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 16.dp),
-            style = MaterialTheme.typography.bodyLarge,
+                .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         when (state) {
@@ -101,14 +103,14 @@ internal fun CountriesScreenContent(state: CountriesMapState) {
                 text = stringResource(R.string.countries_loading_failed),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 16.dp),
+                    .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
                 style = MaterialTheme.typography.bodyMedium,
                 fontStyle = FontStyle.Italic,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             is CountriesMapState.Loaded -> {
                 Spacer(modifier = Modifier.height(8.dp))
-                CountryMap(state, Modifier.weight(1f).fillMaxWidth())
+                CountryMap(state, Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp))
             }
         }
     }
