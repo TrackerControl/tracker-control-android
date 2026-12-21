@@ -31,7 +31,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.TypedArray;
-import android.graphics.Color;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
 import android.net.Uri;
@@ -61,6 +60,8 @@ import net.kollnig.missioncontrol.DetailsActivity;
 import net.kollnig.missioncontrol.R;
 import net.kollnig.missioncontrol.data.AppProtectionState;
 import net.kollnig.missioncontrol.data.BlockingMode;
+import net.kollnig.missioncontrol.data.PausedApps;
+import net.kollnig.missioncontrol.data.TrackerBlocklist;
 import net.kollnig.missioncontrol.data.InternetBlocklist;
 
 import java.util.ArrayList;
@@ -76,7 +77,6 @@ public class AdapterRule extends RecyclerView.Adapter<AdapterRule.ViewHolder> im
     private LayoutInflater inflater;
     private RecyclerView rv;
     private int colorText;
-    private int colorChanged;
     private int colorOn;
     private int colorOff;
     private int colorGrayed;
@@ -104,12 +104,14 @@ public class AdapterRule extends RecyclerView.Adapter<AdapterRule.ViewHolder> im
     public static class ViewHolder extends RecyclerView.ViewHolder {
         public final ImageView ivIcon;
         public final TextView tvName;
+        public final ImageView ivException;
         public final TextView tvDetails;
 
         public ViewHolder(View itemView) {
             super(itemView);
             ivIcon = itemView.findViewById(R.id.ivIcon);
             tvName = itemView.findViewById(R.id.tvName);
+            ivException = itemView.findViewById(R.id.app_exception);
             tvDetails = itemView.findViewById(R.id.app_details);
         }
     }
@@ -119,12 +121,6 @@ public class AdapterRule extends RecyclerView.Adapter<AdapterRule.ViewHolder> im
         this.appContext = context.getApplicationContext();
         this.inflater = LayoutInflater.from(context);
         this.glideOptions = new RequestOptions().format(DecodeFormat.PREFER_RGB_565);
-
-        if (Common.isNight(context))
-            colorChanged = Color.argb(128, Color.red(Color.DKGRAY), Color.green(Color.DKGRAY),
-                    Color.blue(Color.DKGRAY));
-        else
-            colorChanged = Color.argb(128, 230, 230, 230);
 
         TypedArray ta = context.getTheme().obtainStyledAttributes(new int[] { android.R.attr.textColorPrimary });
         try {
@@ -244,6 +240,44 @@ public class AdapterRule extends RecyclerView.Adapter<AdapterRule.ViewHolder> im
         rv = null;
     }
 
+    private static int exceptionLabel(Context context, Rule rule, AppProtectionState state) {
+        if (!rule.internet)
+            return 0;
+        switch (state) {
+            case BYPASSED:
+                return PausedApps.isPaused(context, rule.packageName)
+                        ? R.string.app_protection_paused : R.string.app_bypasses_trackercontrol;
+            case NO_INTERNET:
+                return R.string.internet_blocked;
+            case TRACKERS_ALLOWED:
+                return R.string.app_state_trackers_allowed;
+            case MINIMAL_ONLY:
+                return R.string.app_state_essential_only;
+            default:
+                // Minimal mode ignores per-company and category overrides.
+                if (BlockingMode.isMinimalMode(context))
+                    return 0;
+                return TrackerBlocklist.getInstance(context).hasCustomRules(rule.uid, BlockingMode.isStrictMode(context))
+                        ? R.string.app_custom_tracker_rules : 0;
+        }
+    }
+
+    private static void bindException(ViewHolder holder, Rule rule, AppProtectionState state) {
+        ImageView icon = holder.ivException;
+        Context context = icon.getContext();
+        int label = exceptionLabel(context, rule, state);
+        icon.setVisibility(label == 0 ? View.GONE : View.VISIBLE);
+        if (label == 0) {
+            icon.setOnClickListener(null);
+            icon.setContentDescription(null);
+            return;
+        }
+        String explanation = context.getString(R.string.app_exception_description, rule.name, context.getString(label));
+        icon.setContentDescription(explanation);
+        icon.setOnClickListener(v -> Snackbar.make(v, explanation, Snackbar.LENGTH_LONG)
+                .setAnchorView(R.id.bottomNav).show());
+    }
+
     @Override
     public void onBindViewHolder(final ViewHolder holder, int position) {
         final Context context = holder.itemView.getContext();
@@ -254,18 +288,16 @@ public class AdapterRule extends RecyclerView.Adapter<AdapterRule.ViewHolder> im
         final boolean blockedInternet = internetBlocklist.blockedInternet(rule.uid);
         final SharedPreferences minimalOnlyPrefs =
                 context.getSharedPreferences("tracker_essential", Context.MODE_PRIVATE);
+        boolean minimalOnly = BlockingMode.isMinimalOnlyApp(context, minimalOnlyPrefs, rule.packageName);
         final AppProtectionState state = AppProtectionState.resolve(
-                rule.apply, rule.tracker_protect, blockedInternet,
-                BlockingMode.isMinimalOnlyApp(context, minimalOnlyPrefs, rule.packageName));
+                rule.apply, rule.tracker_protect, blockedInternet, minimalOnly);
+        bindException(holder, rule, state);
         // The Internet toggle below is available for every app TrackerControl
         // still sees. Reading it off the shared state model keeps the main list
         // and the details screen in agreement — in particular, an app with its
         // tracker protection turned off can still have its Internet blocked,
         // which the old apply && tracker_protect test denied outside Minimal.
         final boolean active = state != AppProtectionState.BYPASSED;
-
-        // Show if non default rules
-        holder.itemView.setBackgroundColor(rule.changed ? colorChanged : Color.TRANSPARENT);
 
         // Show application icon
         if (rule.icon <= 0)
@@ -308,6 +340,8 @@ public class AdapterRule extends RecyclerView.Adapter<AdapterRule.ViewHolder> im
                 internetBlocklist.block(context, rule.uid);
                 Toast.makeText(context, R.string.internet_blocked, Toast.LENGTH_SHORT).show();
             }
+            bindException(holder, rule, AppProtectionState.resolve(
+                    rule.apply, rule.tracker_protect, !wasBlocked, minimalOnly));
             setGreyscale(iv, !wasBlocked);
             updateToggleContentDescription(iv, context, rule, true, !wasBlocked);
         });

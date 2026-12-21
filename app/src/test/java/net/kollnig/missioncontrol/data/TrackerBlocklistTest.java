@@ -47,6 +47,24 @@ public class TrackerBlocklistTest {
     }
 
     @Test
+    public void exceptionMarkerFollowsTheCurrentModeAndClearsWhenDefaultsReturn() {
+        TrackerBlocklist blocklist = TrackerBlocklist.getInstance(null);
+        assertFalse(blocklist.hasCustomRules(UID, false));
+        blocklist.ensureDefaults(UID, false);
+        assertFalse(blocklist.hasCustomRules(UID, false));
+        blocklist.unblock(UID, "Analytics | Example");
+        assertTrue(blocklist.hasCustomRules(UID, false));
+        blocklist.block(UID, "Analytics | Example");
+        assertFalse(blocklist.hasCustomRules(UID, false));
+        blocklist.block(UID, TrackerBlocklist.NECESSARY_CATEGORY);
+        assertTrue(blocklist.hasCustomRules(UID, false));
+        assertFalse(blocklist.hasCustomRules(UID, true));
+        blocklist.unblock(UID, "Analytics");
+        assertTrue(blocklist.hasCustomRules(UID, true));
+        assertTrue(blocklist.hasCustomRules(UID, false));
+    }
+
+    @Test
     public void ensureDefaultsAddsContentForNonStrictMode() {
         TrackerBlocklist blocklist = TrackerBlocklist.getInstance(null);
 
