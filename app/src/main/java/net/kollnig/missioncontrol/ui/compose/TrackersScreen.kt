@@ -6,15 +6,19 @@
  */
 package net.kollnig.missioncontrol.ui.compose
 
-import android.os.Build
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,12 +34,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
@@ -52,7 +56,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.kollnig.missioncontrol.R
 
-private val TrackerContentStartPadding = 48.dp
+private val TrackerContentStartPadding = 44.dp
+private val GroupBottom = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
+
+@Composable
+private fun rowSurface() = if (MaterialTheme.colorScheme.background.luminance() > 0.5f)
+    Color.White else MaterialTheme.colorScheme.surfaceVariant
 
 /** Immutable presentation state calculated by the Java tracker controller. */
 data class TrackersScreenModel(
@@ -164,7 +173,6 @@ internal fun TrackersScreenContent(
         onRefresh = callbacks::onRefresh,
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
     ) {
         TrackersList(model, callbacks)
     }
@@ -178,7 +186,7 @@ private fun TrackersList(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(if (MaterialTheme.colorScheme.background.luminance() > 0.5f) Color(0xFFF3F5F6) else MaterialTheme.colorScheme.background)
     ) {
         item(key = "header") {
             TrackersHeader(
@@ -241,38 +249,65 @@ private fun TrackersHeader(
             }
         }
 
-        DetailsSectionHeading(
-            text = androidx.compose.ui.res.stringResource(R.string.block_tracking)
+        val help = rememberSaveable { mutableStateOf(false) }
+        val helpState = androidx.compose.ui.res.stringResource(
+            if (help.value) R.string.feed_company_expanded else R.string.feed_company_collapsed
         )
-        Text(
-            text = androidx.compose.ui.res.stringResource(R.string.block_tracking_description),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 16.dp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.bodyLarge
-        )
-
-        TrackerSummaryRow(
-            title = model.appStateTitle,
-            value = model.appStateValue,
-            hint = model.appStateHint,
-            hintColour = if (model.appStateHintAccent) {
-                colorResource(R.color.colorAccent)
-            } else {
-                MaterialTheme.colorScheme.primary
-            },
-            onClick = onAppStateClick
-        )
-        HeaderDivider()
-        TrackerSummaryRow(
-            title = androidx.compose.ui.res.stringResource(R.string.libraries_row_heading),
-            value = model.librarySummary,
-            hint = null,
-            hintColour = MaterialTheme.colorScheme.onSurface,
-            onClick = onLibrariesClick
-        )
-        Spacer(modifier = Modifier.height(8.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .clickable(role = Role.Button) { help.value = !help.value }
+                .semantics { stateDescription = helpState }
+                .padding(horizontal = 20.dp)
+                .heightIn(min = 52.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = androidx.compose.ui.res.stringResource(R.string.block_tracking),
+                modifier = Modifier.weight(1f).semantics { heading() },
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onBackground,
+                fontWeight = FontWeight.SemiBold
+            )
+            Icon(
+                painterResource(R.drawable.ic_tracker_info),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(21.dp)
+            )
+        }
+        if (help.value) {
+            Text(
+                text = androidx.compose.ui.res.stringResource(R.string.block_tracking_description),
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+        Column(
+            modifier = Modifier.padding(horizontal = 12.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(rowSurface())
+        ) {
+            TrackerSummaryRow(
+                title = model.appStateTitle,
+                value = model.appStateValue,
+                hint = model.appStateHint,
+                hintColour = if (model.appStateHintAccent) {
+                    colorResource(R.color.colorAccent)
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                onClick = onAppStateClick
+            )
+            HeaderDivider()
+            TrackerSummaryRow(
+                title = androidx.compose.ui.res.stringResource(R.string.libraries_row_heading),
+                value = model.librarySummary,
+                hint = null,
+                hintColour = MaterialTheme.colorScheme.onSurface,
+                onClick = onLibrariesClick
+            )
+        }
     }
 }
 
@@ -332,7 +367,7 @@ private fun TrackerSummaryRow(
 private fun HeaderDivider() {
     HorizontalDivider(
         modifier = Modifier.padding(horizontal = 16.dp),
-        color = MaterialTheme.colorScheme.outlineVariant,
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
         thickness = 1.dp
     )
 }
@@ -342,32 +377,22 @@ private fun TrackerSectionRow(
     row: TrackersRow.Section,
     onToggle: (Boolean) -> Unit
 ) {
-    val configuration = LocalConfiguration.current
-    @Suppress("DEPRECATION")
-    val locale = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-        configuration.locales[0]
-    } else {
-        configuration.locale
-    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .heightIn(min = 48.dp)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(start = 12.dp, end = 12.dp, top = 12.dp)
+            .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+            .background(rowSurface())
+            .background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.07f))
+            .padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            // TalkBack spells real uppercase out letter by letter, so keep the
-            // visual casing but announce the untouched title.
             Text(
-                text = row.title.uppercase(locale),
-                modifier = Modifier.semantics {
-                    heading()
-                    contentDescription = row.title
-                },
-                color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.labelMedium,
+                text = row.title,
+                modifier = Modifier.semantics { heading(); contentDescription = row.title },
+                color = MaterialTheme.colorScheme.secondary,
+                style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
             if (!row.lastContact.isNullOrEmpty()) {
@@ -389,6 +414,7 @@ private fun TrackerSectionRow(
         }
         TrackerSwitch(
             checked = row.switchChecked,
+            category = true,
             enabled = row.switchEnabled,
             contentDescription = row.switchDescription,
             onCheckedChange = onToggle
@@ -405,14 +431,17 @@ private fun TrackerCompanyRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = 12.dp)
+            .clip(if (row.showDivider) RectangleShape else GroupBottom)
+            .background(rowSurface())
             .clickable(onClick = onClick)
             .semantics {
                 stateDescription = if (row.expanded) row.expandedDescription else row.collapsedDescription
             }
-            .padding(end = 16.dp, top = 8.dp, bottom = 8.dp)
+            .padding(end = 8.dp)
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 5.dp, bottom = 5.dp).heightIn(min = 48.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
@@ -422,8 +451,8 @@ private fun TrackerCompanyRow(
                     R.drawable.ic_expand_more_black_24dp
                 }),
                 contentDescription = null,
-                modifier = Modifier.size(20.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                modifier = Modifier.size(16.dp),
+                tint = MaterialTheme.colorScheme.outline
             )
             Column(
                 modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp)
@@ -432,25 +461,13 @@ private fun TrackerCompanyRow(
                     text = row.name,
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Medium
                 )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (!row.lastSeen.isNullOrEmpty()) {
-                        Text(
-                            text = row.lastSeen,
-                            modifier = Modifier.weight(1f).padding(end = 4.dp),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                    }
-                    Text(
-                        text = row.status,
-                        color = if (row.statusBlocked) MaterialTheme.colorScheme.primary
-                            else colorResource(R.color.colorAccent),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+                Text(
+                    text = listOfNotNull(row.status, row.lastSeen?.takeIf { it.isNotBlank() }).joinToString("  ·  "),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
             if (row.showBlockSwitch) {
                 TrackerSwitch(
@@ -466,10 +483,11 @@ private fun TrackerCompanyRow(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = TrackerContentStartPadding, top = 8.dp)
+                    .padding(start = TrackerContentStartPadding, end = 12.dp, bottom = 12.dp)
             ) {
                 Text(
                     text = row.hosts,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 if (row.uncertain) {
@@ -493,8 +511,8 @@ private fun TrackerCompanyRow(
         }
         if (row.showDivider) {
             HorizontalDivider(
-                modifier = Modifier.padding(start = 16.dp, top = 8.dp),
-                color = MaterialTheme.colorScheme.outlineVariant,
+                modifier = Modifier.padding(start = TrackerContentStartPadding, end = 8.dp),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
                 thickness = 1.dp
             )
         }
@@ -506,21 +524,31 @@ private fun TrackerSwitch(
     checked: Boolean,
     enabled: Boolean,
     contentDescription: String,
-    onCheckedChange: (Boolean) -> Unit
+    onCheckedChange: (Boolean) -> Unit,
+    category: Boolean = false
 ) {
-    Switch(
-        modifier = Modifier.semantics { this.contentDescription = contentDescription },
-        checked = checked,
-        onCheckedChange = onCheckedChange,
-        enabled = enabled,
-        colors = SwitchDefaults.colors(
-            checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
-            checkedTrackColor = MaterialTheme.colorScheme.secondary,
-            uncheckedThumbColor = MaterialTheme.colorScheme.outline,
-            uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-            uncheckedBorderColor = MaterialTheme.colorScheme.outline
+    // Scale only the visual control. The whole target remains at least 48 dp.
+    Box(
+        modifier = Modifier
+            .size(width = 52.dp, height = 48.dp)
+            .toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
+            .semantics { this.contentDescription = contentDescription },
+        contentAlignment = Alignment.Center
+    ) {
+        Switch(
+            modifier = Modifier.scale(if (category) 0.78f else 0.65f),
+            checked = checked,
+            onCheckedChange = null,
+            enabled = enabled,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
+                checkedTrackColor = MaterialTheme.colorScheme.secondary,
+                uncheckedThumbColor = rowSurface(),
+                uncheckedTrackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.44f),
+                uncheckedBorderColor = Color.Transparent
+            )
         )
-    )
+    }
 }
 
 @Composable
@@ -532,6 +560,9 @@ private fun TrackerShowMoreRow(
         text = row.text,
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = 12.dp)
+            .clip(GroupBottom)
+            .background(rowSurface())
             .heightIn(min = 48.dp)
             .clickable(onClick = onClick)
             .padding(start = TrackerContentStartPadding, end = 16.dp, top = 12.dp, bottom = 12.dp),
