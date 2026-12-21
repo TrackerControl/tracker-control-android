@@ -386,12 +386,15 @@ public class LibrariesActivity extends AppCompatActivity {
                         website == null ? null : website.toString()));
             }
 
-            String rawResult = trackerNames.isEmpty()
-                    ? getString(R.string.detected_trackers, currentTrackerResult)
-                    : null;
-            String disclaimer = getString(R.string.trackers_static_disclaimer);
+            String rawResult = null;
+            if (trackerNames.isEmpty())
+                rawResult = getString(R.string.none).equals(currentTrackerResult)
+                        ? getString(R.string.libraries_none_found)
+                        : getString(R.string.detected_trackers, currentTrackerResult);
+            String disclaimer = trackerNames.isEmpty() ? null : getString(R.string.trackers_static_disclaimer);
             if (currentTrackerResultStale)
-                disclaimer += getString(R.string.analysis_outdated_version);
+                disclaimer = disclaimer == null ? getString(R.string.analysis_outdated_version).trim()
+                        : disclaimer + getString(R.string.analysis_outdated_version);
             result = new LibrariesResult(Collections.unmodifiableList(libraries), rawResult,
                     disclaimer);
         }

@@ -718,9 +718,9 @@ Sincerely,\n\n]]></string>
     <string name="detected_trackers">Detected tracker libraries: %s</string>
     <string name="analyzing_classes_progress">Analysing classes… %d%%</string>
     <string name="none">None</string>
-    <string name="trackers_static_explanation">TrackerControl detects tracking in the code (\'libraries\') and network traffic of apps.\n\nTracking that is detected in the network traffic can be blocked with TrackerControl.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl detects tracking in the code (\'libraries\') and network traffic of apps.</string>
-    <string name="trackers_static_disclaimer">Note: Detection of tracker library code does not mean it is actively being used. Some apps may have removed or disabled these libraries, but traces can still be detected.</string>
+    <string name="trackers_static_explanation">TrackerControl scans the app code for known tracker libraries. You can block their network requests in the Trackers tab.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl scans the app code for known tracker libraries.</string>
+    <string name="trackers_static_disclaimer">A library can be present without being active. Check the Trackers tab to see which companies the app contacted.</string>
     <string name="analyze_tracker_libraries">Analyse tracker libraries</string>
     <string name="update_analysis">Update analysis</string>
     <string name="analysis_outdated_version">\n\nNote: Analysis is of a previous app version. This might have changed integrated tracking libraries.</string>

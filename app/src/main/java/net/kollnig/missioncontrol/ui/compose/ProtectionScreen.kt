@@ -6,10 +6,12 @@
  */
 package net.kollnig.missioncontrol.ui.compose
 
-import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,22 +20,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -42,17 +41,13 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.kollnig.missioncontrol.R
 import net.kollnig.missioncontrol.data.AppProtectionState
-
-/** Material 3's disabled-content opacity, used for rows that cannot be tapped. */
-private const val DISABLED_ROW_ALPHA = 0.38f
 
 /** Immutable pause presentation calculated by ProtectionActivity. */
 data class PauseSection(
@@ -171,7 +166,8 @@ internal fun ProtectionScreenContent(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(screenBackground()),
+        contentPadding = PaddingValues(bottom = 16.dp)
     ) {
         model.pause?.let { pause ->
             item(key = "pause") {
@@ -210,14 +206,14 @@ internal fun ProtectionScreenContent(
                     items = category.companies,
                     key = { _, company -> "company:${category.key}:${company.blockingKey}" }
                 ) { index, company ->
-                    CompanyRow(company, callbacks::onCompanyClick)
-                    if (index < category.companies.lastIndex) {
+                    Column(Modifier.groupRow(first = false, last = index == category.companies.lastIndex)) {
                         HorizontalDivider(
-                            modifier = Modifier
-                                .padding(horizontal = 16.dp)
-                                .testTag("protection-company-divider"),
-                            color = MaterialTheme.colorScheme.outlineVariant
+                            modifier = Modifier.padding(horizontal = 16.dp).then(
+                                if (index > 0) Modifier.testTag("protection-company-divider") else Modifier
+                            ),
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
                         )
+                        CompanyRow(company, callbacks::onCompanyClick)
                     }
                 }
             }
@@ -228,9 +224,11 @@ internal fun ProtectionScreenContent(
                 text = androidx.compose.ui.res.stringResource(R.string.app_state_heading)
             )
         }
-        model.stateOptions.filter { it.show }.forEach { option ->
+        val options = model.stateOptions.filter { it.show }
+        options.forEachIndexed { index, option ->
             item(key = "state:${option.value}") {
                 OptionRow(
+                    modifier = Modifier.groupRow(index == 0, index == options.lastIndex),
                     title = option.title,
                     description = option.description,
                     selected = option.selected,
@@ -252,9 +250,10 @@ internal fun ProtectionScreenContent(
                 EmptyMessage(route.message)
             }
 
-            is RouteModel.Available -> route.options.forEach { option ->
+            is RouteModel.Available -> route.options.forEachIndexed { index, option ->
                 item(key = "route:${option.tunnelled}") {
                     OptionRow(
+                        modifier = Modifier.groupRow(index == 0, index == route.options.lastIndex),
                         title = option.title,
                         description = option.description,
                         selected = option.selected,
@@ -277,14 +276,29 @@ private fun PauseContent(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp)
+            .padding(top = 12.dp)
+            .groupRow()
+            .padding(horizontal = 16.dp, vertical = 6.dp)
     ) {
-        Text(
-            text = pause.status,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground
-        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = pause.status,
+                modifier = Modifier.align(Alignment.CenterVertically).padding(vertical = 8.dp),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            TextButton(
+                onClick = onPauseResume,
+                contentPadding = PaddingValues(horizontal = 4.dp),
+                modifier = Modifier.heightIn(min = 48.dp)
+            ) {
+                Text(text = pause.actionText)
+            }
+        }
         pause.sharedUidText?.let { sharedUidText ->
             Text(
                 text = sharedUidText,
@@ -292,14 +306,6 @@ private fun PauseContent(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-        }
-        Button(
-            onClick = onPauseResume,
-            modifier = Modifier
-                .padding(top = 8.dp)
-                .heightIn(min = 48.dp)
-        ) {
-            Text(text = pause.actionText)
         }
         pause.lockdownText?.let { lockdownText ->
             Text(
@@ -317,7 +323,7 @@ private fun EmptyMessage(message: String) {
     Text(
         text = message,
         modifier = Modifier
-            .fillMaxWidth()
+            .fillMaxWidth().groupRow()
             .padding(16.dp),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -329,33 +335,25 @@ private fun CategoryRow(
     category: CategoryModel,
     onToggle: (Boolean) -> Unit
 ) {
-    val configuration = LocalConfiguration.current
-    @Suppress("DEPRECATION")
-    val locale = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-        configuration.locales[0]
-    } else {
-        configuration.locale
-    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(top = 6.dp)
+            .groupRow(last = category.companies.isEmpty())
             .heightIn(min = 48.dp)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            // TalkBack spells real uppercase out letter by letter, so keep the
-            // visual casing but announce the untouched title.
             Text(
-                text = category.title.uppercase(locale),
+                text = category.title,
                 modifier = Modifier.semantics {
                     heading()
                     contentDescription = category.title
                 },
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground
+                color = MaterialTheme.colorScheme.onSurface
             )
             category.lastContact?.let { lastContact ->
                 Text(
@@ -388,20 +386,12 @@ private fun CategoryRow(
                 MaterialTheme.colorScheme.onSurfaceVariant
             }
         )
-        Switch(
+        CompactSwitch(
             checked = category.switchChecked,
-            onCheckedChange = onToggle,
             enabled = category.switchEnabled,
-            modifier = Modifier.semantics {
-                contentDescription = category.switchDescription
-            },
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
-                checkedTrackColor = MaterialTheme.colorScheme.secondary,
-                uncheckedThumbColor = MaterialTheme.colorScheme.outline,
-                uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                uncheckedBorderColor = MaterialTheme.colorScheme.outline
-            )
+            contentDescription = category.switchDescription,
+            onCheckedChange = onToggle,
+            category = true
         )
     }
 }
@@ -424,57 +414,35 @@ private fun CompanyRow(
                 role = Role.Button
             }
     } else {
-        // The chips this row replaced were disabled here, which greyed them
-        // out; keep that "you cannot act on this" cue.
-        Modifier
-            .fillMaxWidth()
-            .alpha(DISABLED_ROW_ALPHA)
+        // A read-only row still carries useful status and last-seen information.
+        Modifier.fillMaxWidth()
     }
     Column(
-        modifier = rowModifier.padding(horizontal = 16.dp, vertical = 8.dp)
+        modifier = rowModifier.padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 10.dp)
     ) {
         Text(
             text = company.name,
             style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground
+            color = MaterialTheme.colorScheme.onSurface
         )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 2.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = company.lastSeen.orEmpty(),
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                text = company.status,
-                modifier = Modifier.weight(1f),
-                textAlign = TextAlign.End,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                color = if (company.statusBlocked) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.secondary
-                }
-            )
-        }
+        Text(
+            text = listOfNotNull(company.status, company.lastSeen?.takeIf { it.isNotBlank() }).joinToString("  ·  "),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
 @Composable
 private fun OptionRow(
+    modifier: Modifier,
     title: String,
     description: String,
     selected: Boolean,
     onClick: () -> Unit
 ) {
     ListItem(
+        colors = ListItemDefaults.colors(containerColor = rowSurface()),
         headlineContent = {
             Text(
                 text = title,
@@ -494,7 +462,7 @@ private fun OptionRow(
                 onClick = null
             )
         },
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .selectable(

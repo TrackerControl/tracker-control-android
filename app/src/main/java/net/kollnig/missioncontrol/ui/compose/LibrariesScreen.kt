@@ -9,6 +9,7 @@ package net.kollnig.missioncontrol.ui.compose
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,35 +20,34 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import net.kollnig.missioncontrol.R
-
-/** Opacity the pre-Compose list used for a library with no website to open. */
-private const val LINKLESS_LIBRARY_ALPHA = 0.72f
 
 /** Immutable presentation state calculated by the Java activity controller. */
 data class LibrariesScreenModel(
@@ -119,142 +119,116 @@ internal fun LibrariesScreenContent(
     model: LibrariesScreenModel,
     callbacks: LibrariesScreenCallbacks
 ) {
+    val result = model.result
+    val libraries = result?.libraries.orEmpty()
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+        modifier = Modifier.fillMaxSize().background(screenBackground()),
+        contentPadding = PaddingValues(vertical = 12.dp)
     ) {
-        item(key = "explanation") {
-            Text(
-                text = model.explanation,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 16.dp),
-                style = MaterialTheme.typography.bodyLarge
-            )
-        }
-
-        model.result?.let { result ->
-            if (result.libraries.isNotEmpty()) {
-                item(key = "result-heading") {
-                    DetailsSectionHeading(
-                        text = stringResource(R.string.detected_tracker_libraries_heading),
-                        modifier = Modifier.padding(top = 28.dp)
-                    )
-                }
-                item(key = "result-source") {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = stringResource(R.string.tracker_libraries_source),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+        item(key = "summary") {
+            Column(modifier = Modifier.fillMaxWidth().groupRow()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    val summary = when {
+                        model.progress != null -> model.progress.text
+                        libraries.isNotEmpty() -> pluralStringResource(
+                            R.plurals.libraries_found, libraries.size, libraries.size
                         )
-                        if (model.metadataLoading) {
-                            Spacer(modifier = Modifier.width(8.dp))
-                            CircularProgressIndicator(
-                                modifier = Modifier
-                                    .size(16.dp)
-                                    .testTag("libraries-metadata-loading"),
-                                strokeWidth = 2.dp
+                        result?.rawText != null -> result.rawText
+                        else -> stringResource(R.string.libraries_not_analysed)
+                    }
+                    Text(
+                        text = summary,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    model.progress?.let { progress ->
+                        val bar = Modifier.fillMaxWidth().padding(top = 12.dp)
+                        if (progress.percent == null) {
+                            LinearProgressIndicator(modifier = bar)
+                        } else {
+                            LinearProgressIndicator(
+                                progress = { progress.percent.coerceIn(0, 100) / 100f },
+                                modifier = bar
                             )
                         }
                     }
-                }
-                itemsIndexed(
-                    items = result.libraries,
-                    key = { index, library -> "${library.name}:$index" }
-                ) { index, library ->
-                    LibraryListItem(library, callbacks::onWebsiteClick)
-                    if (index < result.libraries.lastIndex) {
-                        HorizontalDivider(
-                            modifier = Modifier
-                                .padding(horizontal = 16.dp)
-                                .testTag("libraries-divider"),
-                            color = MaterialTheme.colorScheme.outlineVariant
-                        )
-                    }
-                }
-            } else if (result.rawText != null) {
-                item(key = "raw-result") {
                     Text(
-                        text = result.rawText,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 16.dp)
-                            .padding(top = 12.dp),
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                }
-            }
-
-            if (result.disclaimer != null) {
-                item(key = "disclaimer") {
-                    Text(
-                        text = result.disclaimer,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 16.dp),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-        }
-
-        model.progress?.let { progress ->
-            item(key = "progress") {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 28.dp)
-                ) {
-                    Text(
-                        text = progress.text,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp),
+                        text = model.explanation,
+                        modifier = Modifier.padding(top = 8.dp),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    if (progress.percent == null) {
-                        LinearProgressIndicator(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp)
-                                .padding(top = 8.dp)
+                }
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                )
+                TextButton(
+                    onClick = callbacks::onAnalyse,
+                    enabled = model.actionEnabled,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_scan_code),
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(text = model.actionText, modifier = Modifier.weight(1f))
+                }
+            }
+        }
+
+        if (libraries.isNotEmpty()) {
+            item(key = "result-heading") {
+                DetailsSectionHeading(text = stringResource(R.string.detected_tracker_libraries_heading))
+            }
+            itemsIndexed(
+                items = libraries,
+                key = { index, library -> "${library.name}:$index" }
+            ) { index, library ->
+                val last = index == libraries.lastIndex
+                Column(Modifier.groupRow(first = index == 0, last = last)) {
+                    LibraryListItem(library, callbacks::onWebsiteClick)
+                    if (!last) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(horizontal = 16.dp).testTag("libraries-divider"),
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                         )
-                    } else {
-                        LinearProgressIndicator(
-                            progress = { progress.percent.coerceIn(0, 100) / 100f },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp)
-                                .padding(top = 8.dp)
+                    }
+                }
+            }
+            item(key = "result-source") {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.tracker_libraries_source),
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    if (model.metadataLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(16.dp).testTag("libraries-metadata-loading"),
+                            strokeWidth = 2.dp
                         )
                     }
                 }
             }
         }
 
-        item(key = "action") {
-            Button(
-                onClick = callbacks::onAnalyse,
-                enabled = model.actionEnabled,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .padding(start = 16.dp, top = 24.dp, end = 16.dp, bottom = 32.dp)
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_scan_code),
-                    contentDescription = null
+        result?.disclaimer?.let { disclaimer ->
+            item(key = "disclaimer") {
+                Text(
+                    text = disclaimer,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(text = model.actionText)
             }
         }
     }
@@ -280,18 +254,15 @@ private fun LibraryListItem(
                 role = Role.Button
             }
     } else {
-        // The pre-Compose row faded a library with no website to 72% so the
-        // missing link icon did not read as a row that failed to load.
-        Modifier
-            .fillMaxWidth()
-            .alpha(LINKLESS_LIBRARY_ALPHA)
+        Modifier.fillMaxWidth()
     }
     ListItem(
+        colors = ListItemDefaults.colors(containerColor = rowSurface()),
         headlineContent = {
             Text(
                 text = library.name,
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface
+                color = if (website == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
             )
         },
         trailingContent = if (website != null) {
@@ -299,7 +270,8 @@ private fun LibraryListItem(
                 Icon(
                     painter = painterResource(R.drawable.ic_open_in_new_24),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp)
                 )
             }
         } else {
