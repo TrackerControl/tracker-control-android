@@ -100,7 +100,7 @@ public class ServiceSinkholeCnameEvidenceTest {
             for (String host : new String[] {
                     "imap.gmail.com", "smtp.gmail.com", "OAuth2.GoogleApis.Com.",
                     "login.microsoftonline.com", "login.live.com",
-                    "api.login.yahoo.com", "imap.mail.yahoo.com"
+                    "api.login.yahoo.com", "imap.mail.yahoo.com", "smtp.mail.yahoo.com"
             }) {
                 assertNull(host, TrackerList.findTracker(host));
                 assertNull(host, TrackerList.findMinimalTracker(host));

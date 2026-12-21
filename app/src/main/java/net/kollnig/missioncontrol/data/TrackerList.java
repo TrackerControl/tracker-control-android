@@ -79,7 +79,8 @@ public class TrackerList {
             "login.microsoftonline.com",
             "login.live.com",
             "api.login.yahoo.com",
-            "imap.mail.yahoo.com"));
+            "imap.mail.yahoo.com",
+            "smtp.mail.yahoo.com"));
     // Bootstrap snapshot: never published by a load, so its mode is a
     // placeholder rather than the user's. getBlockingMode falls back to the
     // preference while this is still current.
