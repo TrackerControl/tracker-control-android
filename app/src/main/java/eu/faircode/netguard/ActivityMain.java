@@ -252,12 +252,13 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         // Upgrade
         ReceiverAutostart.upgrade(initialized, this);
 
-        if (!getIntent().hasExtra(EXTRA_APPROVE)) {
-            if (enabled)
-                ServiceSinkhole.start("UI", this, true);
-            else
-                ServiceSinkhole.stop("UI", this, false);
-        }
+        // Android can restore the original launch intent after a user switch.
+        // Only a fresh request should override the saved protection setting.
+        boolean approve = consumeApproval(getIntent()) && savedInstanceState == null;
+        if (enabled)
+            ServiceSinkhole.start("UI", this, true);
+        else if (!approve)
+            ServiceSinkhole.stop("UI", this, false);
 
         // Action bar
         final View actionView = getLayoutInflater().inflate(R.layout.actionmain, toolbar, false);
@@ -587,8 +588,8 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         // Fill application list
         updateApplicationList(getIntent().getStringExtra(EXTRA_SEARCH));
 
-        // Handle intent
-        checkExtras(getIntent());
+        if (approve)
+            swEnabled.setChecked(true);
 
         updateResearchModeNotice();
     }
@@ -608,7 +609,8 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
             updateApplicationList(intent.getStringExtra(EXTRA_SEARCH));
         else
             updateSearch(intent.getStringExtra(EXTRA_SEARCH));
-        checkExtras(intent);
+        if (consumeApproval(intent))
+            swEnabled.setChecked(true);
     }
 
     @Override
@@ -1402,12 +1404,10 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         });
     }
 
-    private void checkExtras(Intent intent) {
-        // Approve request
-        if (intent.hasExtra(EXTRA_APPROVE)) {
-            Log.i(TAG, "Requesting VPN approval");
-            swEnabled.toggle();
-        }
+    private static boolean consumeApproval(Intent intent) {
+        boolean approve = intent.getBooleanExtra(EXTRA_APPROVE, false);
+        intent.removeExtra(EXTRA_APPROVE);
+        return approve;
     }
 
     // This bounded rule query gates all UI work with running; migrating the
