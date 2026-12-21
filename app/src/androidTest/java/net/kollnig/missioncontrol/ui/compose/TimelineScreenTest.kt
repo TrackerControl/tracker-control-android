@@ -6,12 +6,14 @@
  */
 package net.kollnig.missioncontrol.ui.compose
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertRangeInfoEquals
-import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -34,6 +36,22 @@ import java.text.NumberFormat
 class TimelineScreenTest {
     @get:Rule
     val composeRule = createComposeRule()
+
+    @Test
+    fun largeTextStacksMetricsWithoutHidingValues() {
+        composeRule.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 2f)) {
+                TrackerControlTheme {
+                    SummaryMetrics(listOf("12" to "Tracker hosts contacted", "4" to "Tracking companies"))
+                }
+            }
+        }
+        val first = composeRule.onNodeWithText("12").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val second = composeRule.onNodeWithText("4").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        org.junit.Assert.assertTrue(second.top >= first.bottom)
+        composeRule.onNodeWithText("Tracker hosts contacted").assertIsDisplayed()
+        composeRule.onNodeWithText("Tracking companies").assertIsDisplayed()
+    }
 
     @Test
     fun loadingAndPopulatedInsightsForwardActions() {
@@ -127,13 +145,15 @@ class TimelineScreenTest {
         composeRule.onNodeWithText("+1 more").performScrollTo().assertExists()
         composeRule.onAllNodes(hasTestTag("timeline-divider"), useUnmergedTree = true)
             .assertCountEquals(1)
-        val rootBounds = composeRule.onRoot(useUnmergedTree = true).getUnclippedBoundsInRoot()
+        // Compare pixels before a dp conversion can round the two margins differently.
+        val rootBounds = composeRule.onRoot(useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
         val dividerBounds = composeRule
             .onNodeWithTag("timeline-divider", useUnmergedTree = true)
-            .getUnclippedBoundsInRoot()
+            .fetchSemanticsNode().boundsInRoot
         assertEquals(
             dividerBounds.left - rootBounds.left,
-            rootBounds.right - dividerBounds.right
+            rootBounds.right - dividerBounds.right,
+            0f
         )
         composeRule.runOnIdle {
             assertEquals(1, callbacks.dismissHint)

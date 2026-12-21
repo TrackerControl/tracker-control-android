@@ -34,7 +34,7 @@
     <string name="menu_about">About</string>
 
     <string name="timeline_empty_disabled_title">TrackerControl is off</string>
-    <string name="timeline_empty_disabled_subtitle">Enable TrackerControl using the switch at the top right. Tracker activity from your apps will then appear here.</string>
+    <string name="timeline_empty_disabled_subtitle">Enable TrackerControl using the switch in the toolbar. Tracker activity from your apps will then appear here.</string>
     <string name="timeline_empty_enabled_title">Watching for trackers…</string>
     <string name="timeline_empty_enabled_subtitle">Most apps only contact trackers while you use them. Open an app, then come back — its tracker activity will appear here.</string>
     <string name="timeline_empty_recording_off_title">Tracker recording is off</string>
@@ -798,7 +798,7 @@ Sincerely,\n\n]]></string>
     <string name="onboarding_action_granted">Granted</string>
 
     <!-- Insights Screen -->
-    <string name="insights_title">Your Privacy Insights</string>
+    <string name="insights_title">Privacy insights</string>
     <string name="insights_subtitle_7days">Last 7 days</string>
     <string name="insights_tracking_attempts">Tracker hosts contacted</string>
     <string name="insights_blocked">Blocked</string>

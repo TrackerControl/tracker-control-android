@@ -18,14 +18,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -35,8 +35,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -50,31 +50,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.viewinterop.AndroidView
+import java.text.NumberFormat
 import net.kollnig.missioncontrol.R
 import net.kollnig.missioncontrol.data.InsightsData
 import net.kollnig.missioncontrol.data.TimelineEntry
 import net.kollnig.missioncontrol.data.TrackerCategory
-import java.text.NumberFormat
 
 /** The four reasons an empty Timeline can be shown. */
 enum class TimelineEmptyState {
@@ -276,7 +274,7 @@ internal fun TimelineScreenContent(
             onRefresh = callbacks::onRefresh,
             modifier = Modifier
                 .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
+                .background(screenBackground())
         ) {
             TimelineList(model, callbacks)
         }
@@ -291,7 +289,7 @@ private fun TimelineList(
     LazyColumn(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.background),
+            .background(screenBackground()),
         contentPadding = PaddingValues(bottom = 16.dp)
     ) {
         item(key = "insights-summary") {
@@ -320,6 +318,7 @@ private fun TimelineList(
                             next.sectionKey == row.sectionKey
                         TimelineAppRow(
                             row = row,
+                            first = model.rows.getOrNull(index - 1) !is TimelineRow.App,
                             showDivider = showDivider,
                             onClick = {
                                 row.packageName?.let { packageName ->
@@ -344,11 +343,11 @@ private fun TimelineInsightsCard(
         TimelineInsightsState.Loading -> Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .padding(start = 12.dp, end = 12.dp, top = 12.dp)
                 .semantics { contentDescription = insightsTitle },
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant
+                containerColor = rowSurface()
             )
         ) {
             Box(
@@ -375,21 +374,10 @@ private fun TimelineInsightsCard(
             val blockedPercentageText = percentFormat.format(data.blockedPercentage / 100f)
             val seeMoreLabel = stringResource(R.string.insights_see_more)
             val shareLabel = stringResource(R.string.insights_share)
-            val totalDescription = stringResource(
-                R.string.accessibility_stat_description,
-                totalText,
-                stringResource(R.string.insights_tracking_attempts)
-            )
-            val companiesText = numberFormat.format(data.uniqueTrackerCompanies)
-            val companiesDescription = stringResource(
-                R.string.accessibility_stat_description,
-                companiesText,
-                stringResource(R.string.insights_tracker_companies)
-            )
-            val percentageDescription = stringResource(
-                R.string.accessibility_stat_description,
-                blockedPercentageText,
-                stringResource(R.string.insights_blocked)
+            val metrics = listOf(
+                totalText to stringResource(R.string.insights_tracking_attempts),
+                numberFormat.format(data.uniqueTrackerCompanies) to stringResource(R.string.insights_tracker_companies),
+                blockedPercentageText to stringResource(R.string.insights_blocked)
             )
             val statusText = stringResource(
                 R.string.timeline_insights_status,
@@ -402,19 +390,20 @@ private fun TimelineInsightsCard(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .padding(start = 12.dp, end = 12.dp, top = 12.dp)
                     .clickable(
                         role = Role.Button,
+                        onClickLabel = insightsTitle,
                         onClick = callbacks::onOpenInsights
                     )
                     .testTag("timeline-insights-card"),
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    containerColor = rowSurface(),
                     contentColor = MaterialTheme.colorScheme.onSurface
                 )
             ) {
-                Column(modifier = Modifier.padding(16.dp)) {
+                Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp, top = 4.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
@@ -431,7 +420,7 @@ private fun TimelineInsightsCard(
                                 .weight(1f)
                                 .padding(start = 8.dp),
                             color = MaterialTheme.colorScheme.onSurface,
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold
                         )
                         // No size() here: IconButton's own 48dp minimum touch
@@ -449,72 +438,7 @@ private fun TimelineInsightsCard(
                         }
                     }
 
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 10.dp),
-                        verticalAlignment = Alignment.Bottom
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .semantics(mergeDescendants = true) {
-                                    contentDescription = totalDescription
-                                }
-                        ) {
-                            Text(
-                                text = totalText,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                style = MaterialTheme.typography.headlineLarge,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = stringResource(R.string.insights_tracking_attempts),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                        // Middle stat of the pre-Compose hero row: how many
-                        // distinct tracking companies the week's contacts came
-                        // from, between the attempt count and the blocked share.
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .semantics(mergeDescendants = true) {
-                                    contentDescription = companiesDescription
-                                }
-                        ) {
-                            Text(
-                                text = companiesText,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                style = MaterialTheme.typography.headlineLarge,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = stringResource(R.string.insights_tracker_companies),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                        Column(
-                            modifier = Modifier.semantics(mergeDescendants = true) {
-                                contentDescription = percentageDescription
-                            },
-                            horizontalAlignment = Alignment.End
-                        ) {
-                            Text(
-                                text = blockedPercentageText,
-                                color = MaterialTheme.colorScheme.primary,
-                                style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = stringResource(R.string.insights_blocked),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.labelMedium
-                            )
-                        }
-                    }
+                    SummaryMetrics(metrics)
 
                     TimelineProgressBar(
                         progress = data.blockedPercentage / 100f,
@@ -524,7 +448,7 @@ private fun TimelineInsightsCard(
                             .height(6.dp)
                             .testTag("timeline-insights-progress"),
                         indicatorColor = MaterialTheme.colorScheme.primary,
-                        trackColor = MaterialTheme.colorScheme.surface
+                        trackColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
                     )
                     Row(
                         modifier = Modifier
@@ -534,9 +458,7 @@ private fun TimelineInsightsCard(
                     ) {
                         Text(
                             text = statusText,
-                            modifier = Modifier
-                                .weight(1f)
-                                .semantics { contentDescription = statusText },
+                            modifier = Modifier.weight(1f),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.labelSmall
                         )
@@ -602,8 +524,7 @@ private fun TimelineEmptyContent(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 32.dp, vertical = 28.dp)
-            .semantics { contentDescription = "$title. $subtitle" },
+            .padding(horizontal = 32.dp, vertical = 28.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -643,31 +564,24 @@ private fun TimelineEmptyContent(
 @Composable
 private fun TimelineHintContent(callbacks: TimelineScreenCallbacks) {
     val hintText = stringResource(R.string.timeline_hint_tap_entry)
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 8.dp, vertical = 8.dp)
-            .semantics { contentDescription = hintText },
-        shape = RoundedCornerShape(8.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
-        )
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .padding(top = 8.dp)
+            .groupRow()
+            .padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = stringResource(R.string.timeline_hint_tap_entry),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            OutlinedButton(
-                onClick = callbacks::onDismissHint,
-                modifier = Modifier
-                    .align(Alignment.End)
-                    .padding(top = 8.dp)
-                    .testTag("timeline-hint-dismiss")
-            ) {
-                Text(stringResource(R.string.timeline_hint_dismiss))
-            }
+        Text(
+            text = hintText,
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        TextButton(
+            onClick = callbacks::onDismissHint,
+            modifier = Modifier.testTag("timeline-hint-dismiss")
+        ) {
+            Text(stringResource(R.string.timeline_hint_dismiss), color = MaterialTheme.colorScheme.primary)
         }
     }
 }
@@ -675,11 +589,13 @@ private fun TimelineHintContent(callbacks: TimelineScreenCallbacks) {
 @Composable
 private fun TimelineAppRow(
     row: TimelineRow.App,
+    first: Boolean,
     showDivider: Boolean,
     onClick: () -> Unit
 ) {
     val rowModifier = Modifier
         .fillMaxWidth()
+        .groupRow(first, !showDivider)
         .then(
             if (row.clickable) {
                 Modifier.clickable(role = Role.Button, onClick = onClick)
@@ -694,7 +610,7 @@ private fun TimelineAppRow(
     Column(
         modifier = rowModifier
             .testTag("timeline-app-${row.uid}")
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = if (showDivider) 0.dp else 12.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -703,10 +619,11 @@ private fun TimelineAppRow(
             TimelineAppIcon(row.packageName)
             Text(
                 text = row.appName,
+                fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
                     .weight(1f)
                     .padding(start = 12.dp),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface
@@ -772,8 +689,6 @@ private fun TimelineTrackerRow(contact: TimelineTrackerContact) {
         )
         Text(
             text = contact.displayName,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurface
         )

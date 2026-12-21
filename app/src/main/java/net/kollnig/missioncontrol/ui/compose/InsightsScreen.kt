@@ -13,8 +13,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -37,8 +38,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -49,13 +53,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.platform.LocalLocale
+import java.text.NumberFormat
 import net.kollnig.missioncontrol.R
 import net.kollnig.missioncontrol.data.InsightsData
-import java.text.NumberFormat
 
 /** One immutable row in a pervasive-tracker or domain summary. */
 @Immutable
@@ -167,7 +167,7 @@ internal fun InsightsScreenContent(
         modifier = Modifier
             .fillMaxSize()
             .navigationBarsPadding()
-            .background(MaterialTheme.colorScheme.background)
+            .background(screenBackground())
     ) {
         when (val state = model.state) {
             InsightsUiState.Loading -> LoadingContent()
@@ -220,20 +220,20 @@ private fun PopulatedContent(
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
+        contentPadding = PaddingValues(vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item(key = "overview") {
             InsightsOverviewCard(
                 data = data,
                 onShare = callbacks::onShare,
-                modifier = Modifier.padding(horizontal = 16.dp)
+                modifier = Modifier.padding(horizontal = 12.dp)
             )
         }
         item(key = "reach") {
             InsightsReachCard(
                 data = data,
-                modifier = Modifier.padding(horizontal = 16.dp)
+                modifier = Modifier.padding(horizontal = 12.dp)
             )
         }
         item(key = "pervasive-heading") {
@@ -245,7 +245,7 @@ private fun PopulatedContent(
                 showAsAppCount = true,
                 progressColor = MaterialTheme.colorScheme.primary,
                 progressTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp)
+                modifier = Modifier.padding(horizontal = 12.dp)
             )
         }
         item(key = "domains-heading") {
@@ -257,7 +257,7 @@ private fun PopulatedContent(
                 showAsAppCount = true,
                 progressColor = MaterialTheme.colorScheme.primary,
                 progressTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp)
+                modifier = Modifier.padding(horizontal = 12.dp)
             )
         }
         item(key = "bottom-spacer") {
@@ -293,9 +293,9 @@ private fun InsightsOverviewCard(
         modifier = modifier
             .fillMaxWidth()
             .testTag("insights-hero"),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            containerColor = rowSurface(),
             contentColor = MaterialTheme.colorScheme.onSurface
         )
     ) {
@@ -337,39 +337,12 @@ private fun InsightsOverviewCard(
                     )
                 }
             }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 16.dp),
-                verticalAlignment = Alignment.Bottom
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = formatNumber(data.totalTrackingAttempts),
-                        style = MaterialTheme.typography.displayMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = stringResource(R.string.insights_tracking_attempts),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(
-                        text = formatPercentage(data.blockedPercentage),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = stringResource(R.string.insights_blocked),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
+            SummaryMetrics(
+                listOf(
+                    formatNumber(data.totalTrackingAttempts) to stringResource(R.string.insights_tracking_attempts),
+                    formatPercentage(data.blockedPercentage) to stringResource(R.string.insights_blocked)
+                )
+            )
             InsightsProgressBar(
                 progress = data.blockedPercentage / 100f,
                 modifier = Modifier
@@ -378,7 +351,7 @@ private fun InsightsOverviewCard(
                     .height(6.dp)
                     .testTag("insights-blocked-progress"),
                 indicatorColor = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surface
+                trackColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
             )
             Text(
                 text = statusText,
@@ -412,10 +385,10 @@ private fun InsightsReachCard(
             .fillMaxWidth()
             .testTag("insights-reach-card"),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface,
+            containerColor = rowSurface(),
             contentColor = MaterialTheme.colorScheme.onSurface
         ),
-        shape = RoundedCornerShape(20.dp)
+        shape = RoundedCornerShape(16.dp)
     ) {
         Row(
             modifier = Modifier
@@ -491,7 +464,7 @@ private fun InsightsListCard(
     Card(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = rowSurface()
         ),
         shape = RoundedCornerShape(16.dp)
     ) {
@@ -504,7 +477,7 @@ private fun InsightsListCard(
             )
         } else {
             val maxCount = items.maxOf { it.count }.coerceAtLeast(1)
-            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+            Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
                 items.forEachIndexed { index, item ->
                     InsightListRow(
                         item = item,
