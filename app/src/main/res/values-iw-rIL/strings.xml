@@ -184,8 +184,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">חסום את ה-DNS הפרטי של Android</string>
     <string name="summary_block_dot">כאשר ה-DNS הפרטי של Android מופעל, TC אינה יכולה לזהות מעקב ואינה פועלת כראוי.</string>
-    <string name="setting_stats_frequency">מרווח הדגימה: %s מ\"ש</string>
-    <string name="setting_stats_samples">מספר דגימות: %s s</string>
     <string name="setting_backup">גיבוי</string>
     <string name="setting_export">ייצוא הגדרות</string>
     <string name="setting_import">ייבוא הגדרות</string>

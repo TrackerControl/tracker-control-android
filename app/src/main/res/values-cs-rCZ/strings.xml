@@ -188,8 +188,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Blokovat soukromý DNS systému Android</string>
     <string name="summary_block_dot">Je-li zapnutý soukromý DNS systému Android, TC nedokáže zjistit žádné sledování a nefunguje správně.</string>
-    <string name="setting_stats_frequency">Interval vzorkování: %s ms</string>
-    <string name="setting_stats_samples">Počet vzorků: %s</string>
     <string name="setting_backup">Záloha</string>
     <string name="setting_export">Export nastavení</string>
     <string name="setting_import">Import nastavení</string>

@@ -180,8 +180,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Blokeeri Androidi privaatne nimelahendus</string>
     <string name="summary_block_dot">Kui Androidi privaatne nimelahendus on kasutusel, siis TrackerControl ei suuda ühtegi jälitamist tuvastada ega seega tööta korralikult.</string>
-    <string name="setting_stats_frequency">Proovivõtu intervall: %s ms</string>
-    <string name="setting_stats_samples">Proovide arv: %s s</string>
     <string name="setting_backup">Varundus</string>
     <string name="setting_export">Ekspordi seaded</string>
     <string name="setting_import">Impordi seadistused</string>

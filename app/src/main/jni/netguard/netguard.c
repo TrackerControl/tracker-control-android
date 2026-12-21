@@ -267,54 +267,6 @@ Java_eu_faircode_netguard_ServiceSinkhole_jni_1get_1mtu(JNIEnv *env, jobject ins
     return get_mtu();
 }
 
-JNIEXPORT jintArray JNICALL
-Java_eu_faircode_netguard_ServiceSinkhole_jni_1get_1stats(
-        JNIEnv *env, jobject instance, jlong context) {
-    struct context *ctx = (struct context *) context;
-
-    if (pthread_mutex_lock(&ctx->lock))
-        log_android(ANDROID_LOG_ERROR, "pthread_mutex_lock failed");
-
-    jintArray jarray = (*env)->NewIntArray(env, 5);
-    jint *jcount = (*env)->GetIntArrayElements(env, jarray, NULL);
-
-    struct ng_session *s = ctx->ng_session;
-    while (s != NULL) {
-        if (s->protocol == IPPROTO_ICMP || s->protocol == IPPROTO_ICMPV6) {
-            if (!s->icmp.stop)
-                jcount[0]++;
-        } else if (s->protocol == IPPROTO_UDP) {
-            if (s->udp.state == UDP_ACTIVE)
-                jcount[1]++;
-        } else if (s->protocol == IPPROTO_TCP) {
-            if (s->tcp.state != TCP_CLOSING && s->tcp.state != TCP_CLOSE)
-                jcount[2]++;
-        }
-        s = s->next;
-    }
-
-    if (pthread_mutex_unlock(&ctx->lock))
-        log_android(ANDROID_LOG_ERROR, "pthread_mutex_unlock failed");
-
-    jcount[3] = 0;
-    DIR *d = opendir("/proc/self/fd");
-    if (d) {
-        struct dirent *dir;
-        while ((dir = readdir(d)) != NULL)
-            if (dir->d_type != DT_DIR)
-                jcount[3]++;
-        closedir(d);
-    }
-
-    struct rlimit rlim;
-    memset(&rlim, 0, sizeof(struct rlimit));
-    getrlimit(RLIMIT_NOFILE, &rlim);
-    jcount[4] = (jint) rlim.rlim_cur;
-
-    (*env)->ReleaseIntArrayElements(env, jarray, jcount, 0);
-    return jarray;
-}
-
 JNIEXPORT void JNICALL
 Java_eu_faircode_netguard_ServiceSinkhole_jni_1pcap(
         JNIEnv *env, jclass type,

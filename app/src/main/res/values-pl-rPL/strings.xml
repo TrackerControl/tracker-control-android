@@ -188,8 +188,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Blokuj prywatny DNS Androida</string>
     <string name="summary_block_dot">Przy włączonym prywatnym DNS Androida TC nie może wykrywać śledzenia i nie działa prawidłowo.</string>
-    <string name="setting_stats_frequency">Przedział czasowy próby: %s ms</string>
-    <string name="setting_stats_samples">Liczba próbek: %s s</string>
     <string name="setting_backup">Kopia zapasowa</string>
     <string name="setting_export">Eksportuj ustawienia</string>
     <string name="setting_import">Importuj ustawienia</string>

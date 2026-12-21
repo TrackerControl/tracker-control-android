@@ -181,8 +181,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Blokkeer Android\'s Privé-DNS</string>
     <string name="summary_block_dot">Als Android\'s Privé-DNS ingeschakeld is, kan TC geen tracking detecteren en werkt het niet goed.</string>
-    <string name="setting_stats_frequency">Voorbeeldinterval: %s ms</string>
-    <string name="setting_stats_samples">Aantal monsters: %s s</string>
     <string name="setting_backup">Backup</string>
     <string name="setting_export">Instellingen exporteren</string>
     <string name="setting_import">Instellingen importeren</string>

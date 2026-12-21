@@ -32,7 +32,7 @@ wgbridge-rs/                 Rust crate embedding gotatun (Mullvad WireGuard)
   - `WidgetAdmin.java` — pause/resume alarms (`INTENT_ON`). `ServiceTileMain.java`
     — Quick-Settings tile. `ReceiverAutostart.java` — boot/always-on restart.
   - `VpnRoutes.java` — the tun route set (RFC1918/CGNAT excludes).
-  - Policy helpers: `InteractiveStatePolicy`, `NativeFailureRecoveryPolicy`,
+  - Policy helpers: `NativeFailureRecoveryPolicy`,
     `NetworkReloadPolicy`, `VpnReplacementSequencer`, `VpnRestartPolicy`
     (whether `VpnRestartWorker`, the periodic out-of-process check, should bring
     a killed VPN back).

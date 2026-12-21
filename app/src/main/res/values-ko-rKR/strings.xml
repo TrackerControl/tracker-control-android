@@ -173,8 +173,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Android의 비공개 DNS 차단</string>
     <string name="summary_block_dot">Android의 비공개 DNS가 활성화되어 있으면 TC가 추적을 감지할 수 없고 제대로 작동하지 않습니다.</string>
-    <string name="setting_stats_frequency">샘플 간격: %sms</string>
-    <string name="setting_stats_samples">샘플 수: %ss</string>
     <string name="setting_backup">백업</string>
     <string name="setting_export">설정 내보내기</string>
     <string name="setting_import">설정 불러오기</string>

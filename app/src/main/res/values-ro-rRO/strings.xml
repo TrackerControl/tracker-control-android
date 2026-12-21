@@ -183,8 +183,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Blochează DNS-ul privat al Android</string>
     <string name="summary_block_dot">Cu DNS-ul privat Android activat, TC nu poate detecta urmărirea și nu funcționează corect.</string>
-    <string name="setting_stats_frequency">Interval de eșantionare: %s ms</string>
-    <string name="setting_stats_samples">Număr de eșantioane: %s s</string>
     <string name="setting_backup">Copie de siguranță</string>
     <string name="setting_export">Exportă setările</string>
     <string name="setting_import">Importă setări</string>

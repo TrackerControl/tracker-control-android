@@ -204,8 +204,6 @@
     <string name="setting_block_dot">Block Android\'s Private DNS</string>
     <string name="summary_block_dot">With Android\'s Private DNS enabled, TC cannot detect any tracking and does not work properly.</string>
 
-    <string name="setting_stats_frequency">Sample interval: %s ms</string>
-    <string name="setting_stats_samples">Number of samples: %s s</string>
 
     <string name="setting_backup">Backup</string>
     <string name="setting_export">Export settings</string>
@@ -368,8 +366,6 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="msg_doh_unreachable">Secure DNS (DoH) cannot be reached even though you have an active internet connection. If this happens repeatedly, consider disabling it in the Network settings.</string>
     <string name="msg_start_failed">Android refused to start the VPN service at this moment. This is likely because of a bug in your Android version.</string>
     <string name="msg_try">Try TrackerControl</string>
-    <string name="msg_kbsec" translatable="false">%7.3f KB/s</string>
-    <string name="msg_mbsec" translatable="false">%7.3f MB/s</string>
     <string name="msg_kb" translatable="false">%1$7.3f&#9650; %2$7.3f&#9660; KB</string>
     <string name="msg_mb" translatable="false">%1$7.3f&#9650; %2$7.3f&#9660; MB</string>
     <string name="msg_gb" translatable="false">%1$7.3f&#9650; %2$7.3f&#9660; GB</string>

@@ -182,8 +182,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Az Android privát DNS-ének blokkolása</string>
     <string name="summary_block_dot">Ha az Android privát DNS-e engedélyezve van, a TC nem tud észlelni semmilyen nyomkövetést, és nem működik megfelelően.</string>
-    <string name="setting_stats_frequency">Mintavétel időköze: %s ms</string>
-    <string name="setting_stats_samples">Minták száma: %s s</string>
     <string name="setting_backup">Biztonsági mentés</string>
     <string name="setting_export">Beállítások exportálása</string>
     <string name="setting_import">Beállítások importálása</string>

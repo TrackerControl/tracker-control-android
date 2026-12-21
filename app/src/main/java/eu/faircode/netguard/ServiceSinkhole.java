@@ -36,14 +36,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.net.ConnectivityManager;
 import android.net.IpPrefix;
 import android.net.LinkProperties;
@@ -51,7 +45,6 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.net.NetworkRequest;
-import android.net.TrafficStats;
 import android.net.Uri;
 import android.net.VpnService;
 import android.os.Build;
@@ -69,8 +62,6 @@ import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import android.util.Log;
 import android.util.Pair;
-import android.util.TypedValue;
-import android.widget.RemoteViews;
 
 import androidx.annotation.RequiresApi;
 import androidx.core.app.NotificationCompat;
@@ -109,7 +100,6 @@ import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -117,7 +107,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -234,10 +223,8 @@ public class ServiceSinkhole extends VpnService {
 
     private volatile Looper commandLooper;
     private volatile Looper logLooper;
-    private volatile Looper statsLooper;
     private volatile CommandHandler commandHandler;
     private volatile LogHandler logHandler;
-    private volatile StatsHandler statsHandler;
 
     // Set at the very end of a fully successful onCreate. onCreate can
     // stopSelf()+return early (e.g. startForeground denied on Android 12+,
@@ -369,7 +356,6 @@ public class ServiceSinkhole extends VpnService {
     private static final int NOTIFY_DISABLED = 3;
     private static final int NOTIFY_AUTOSTART = 5;
     private static final int NOTIFY_ERROR = 6;
-    private static final int NOTIFY_TRAFFIC = 7;
     private static final int NOTIFY_UPDATE = 8;
     public static final int NOTIFY_EXTERNAL = 9;
     private static final int NOTIFY_DOH_ERROR = 11;
@@ -403,18 +389,18 @@ public class ServiceSinkhole extends VpnService {
     private static final String EXTRA_USER_INITIATED = "UserInitiated";
     private static final String PREF_STOPPED_CLEANLY = "vpn_stopped_cleanly";
 
-    private static final int MSG_STATS_START = 1;
-    private static final int MSG_STATS_STOP = 2;
-    private static final int MSG_STATS_UPDATE = 3;
     private static final int MSG_PACKET = 4;
     private static final int MSG_USAGE = 5;
 
     private enum State {
-        none, waiting, enforcing, stats
+        none, waiting, enforcing
     }
 
     public enum Command {
-        run, start, reload, stop, stats, set, householding, doh_error
+        start, reload, stop, set, householding, doh_error;
+
+        // Handler uses zero for posted callbacks, including delayed VPN recovery.
+        final int messageId = ordinal() + 1;
     }
 
     private static volatile PowerManager.WakeLock wlInstance = null;
@@ -457,8 +443,6 @@ public class ServiceSinkhole extends VpnService {
     private native void jni_clear(long context);
 
     private native int jni_get_mtu();
-
-    private native int[] jni_get_stats(long context);
 
     private static native void jni_pcap(String name, int record_size, int file_size);
 
@@ -560,7 +544,7 @@ public class ServiceSinkhole extends VpnService {
             Command cmd = (Command) intent.getSerializableExtra(EXTRA_COMMAND);
             Message msg = commandHandler.obtainMessage();
             msg.obj = intent;
-            msg.what = cmd.ordinal();
+            msg.what = cmd.messageId;
             commandHandler.sendMessage(msg);
         }
 
@@ -694,9 +678,6 @@ public class ServiceSinkhole extends VpnService {
 
             try {
                 switch (cmd) {
-                    case run:
-                        break;
-
                     case start:
                         if (vpn == null)
                             cancelNativeRecovery(true);
@@ -722,11 +703,6 @@ public class ServiceSinkhole extends VpnService {
                         cancelVpnReplacementRecovery(true);
                         cancelWireGuardStartupRecovery(true);
                         stop(temporarilyStopped);
-                        break;
-
-                    case stats:
-                        statsHandler.sendEmptyMessage(MSG_STATS_STOP);
-                        statsHandler.sendEmptyMessage(MSG_STATS_START);
                         break;
 
                     case householding:
@@ -757,10 +733,9 @@ public class ServiceSinkhole extends VpnService {
                 }
 
                 // Stop service if needed
-                if (!commandHandler.hasMessages(Command.start.ordinal()) &&
-                        !commandHandler.hasMessages(Command.reload.ordinal()) &&
-                        !prefs.getBoolean("enabled", false) &&
-                        !prefs.getBoolean("show_stats", false))
+                if (!commandHandler.hasMessages(Command.start.messageId) &&
+                        !commandHandler.hasMessages(Command.reload.messageId) &&
+                        !prefs.getBoolean("enabled", false))
                     leaveForeground();
             } catch (Throwable ex) {
                 if (wireGuardStartupRetry)
@@ -931,14 +906,9 @@ public class ServiceSinkhole extends VpnService {
                 last_blocked = -1;
                 last_hosts = -1;
 
-                SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ServiceSinkhole.this);
-                if (prefs.getBoolean("show_stats", false)) {
-                    setVpnForeground(State.waiting);
-                } else {
-                    leaveForeground();
-                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O)
-                        stopSelf();
-                }
+                leaveForeground();
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O)
+                    stopSelf();
             }
         }
 
@@ -1256,306 +1226,6 @@ public class ServiceSinkhole extends VpnService {
                     Log.i(TAG, "Usage account " + usage + " dname=" + dname);
                     dh.updateUsage(usage, dname);
                 }
-            }
-        }
-    }
-
-    private final class StatsHandler extends Handler {
-        private boolean stats = false;
-        private long when;
-
-        private long t = -1;
-        private long tx = -1;
-        private long rx = -1;
-
-        private List<Long> gt = new ArrayList<>();
-        private List<Float> gtx = new ArrayList<>();
-        private List<Float> grx = new ArrayList<>();
-
-        private HashMap<Integer, Long> mapUidBytes = new HashMap<>();
-
-        public StatsHandler(Looper looper) {
-            super(looper);
-        }
-
-        @Override
-        public void handleMessage(Message msg) {
-            try {
-                switch (msg.what) {
-                    case MSG_STATS_START:
-                        startStats();
-                        break;
-
-                    case MSG_STATS_STOP:
-                        stopStats();
-                        break;
-
-                    case MSG_STATS_UPDATE:
-                        updateStats();
-                        break;
-
-                    default:
-                        Log.e(TAG, "Unknown stats message=" + msg.what);
-                }
-            } catch (Throwable ex) {
-                Log.e(TAG, ex.toString() + "\n" + Log.getStackTraceString(ex));
-            }
-        }
-
-        private void startStats() {
-            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ServiceSinkhole.this);
-            boolean enabled = (!stats && prefs.getBoolean("show_stats", false));
-            Log.i(TAG, "Stats start enabled=" + enabled);
-            if (enabled) {
-                when = new Date().getTime();
-                t = -1;
-                tx = -1;
-                rx = -1;
-                gt.clear();
-                gtx.clear();
-                grx.clear();
-                mapUidBytes.clear();
-                stats = true;
-                updateStats();
-            }
-        }
-
-        private void stopStats() {
-            Log.i(TAG, "Stats stop");
-            stats = false;
-            this.removeMessages(MSG_STATS_UPDATE);
-            if (state == State.stats) {
-                Log.d(TAG, "Stop foreground state=" + state.toString());
-                stopForeground(true);
-                state = State.none;
-            } else
-                NotificationManagerCompat.from(ServiceSinkhole.this).cancel(NOTIFY_TRAFFIC);
-        }
-
-        private void updateStats() {
-            // Stop the stats loop if stats were stopped (e.g. screen turned off)
-            if (!stats) {
-                return;
-            }
-
-            // Skip stats updates when screen is off to save battery
-            if (!last_interactive) {
-                return;
-            }
-
-            RemoteViews remoteViews = new RemoteViews(getPackageName(), R.layout.traffic);
-            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ServiceSinkhole.this);
-            long frequency = Long.parseLong(prefs.getString("stats_frequency", "2000"));
-            long samples = Long.parseLong(prefs.getString("stats_samples", "90"));
-            boolean show_top = prefs.getBoolean("show_top", false);
-            int loglevel = Integer.parseInt(prefs.getString("loglevel", Integer.toString(Log.WARN)));
-
-            // Schedule next update
-            this.sendEmptyMessageDelayed(MSG_STATS_UPDATE, frequency);
-
-            long ct = SystemClock.elapsedRealtime();
-
-            // Cleanup
-            while (gt.size() > 0 && ct - gt.get(0) > samples * 1000) {
-                gt.remove(0);
-                gtx.remove(0);
-                grx.remove(0);
-            }
-
-            // Calculate network speed
-            float txsec = 0;
-            float rxsec = 0;
-            long ttx = TrafficStats.getTotalTxBytes();
-            long trx = TrafficStats.getTotalRxBytes();
-            ttx -= TrafficStats.getUidTxBytes(Process.myUid());
-            trx -= TrafficStats.getUidRxBytes(Process.myUid());
-            if (ttx < 0)
-                ttx = 0;
-            if (trx < 0)
-                trx = 0;
-            if (t > 0 && tx > 0 && rx > 0) {
-                float dt = (ct - t) / 1000f;
-                txsec = (ttx - tx) / dt;
-                rxsec = (trx - rx) / dt;
-                gt.add(ct);
-                gtx.add(txsec);
-                grx.add(rxsec);
-            }
-
-            // Calculate application speeds
-            if (show_top) {
-                if (mapUidBytes.size() == 0) {
-                    for (ApplicationInfo ainfo : getPackageManager().getInstalledApplications(0))
-                        if (ainfo.uid != Process.myUid())
-                            mapUidBytes.put(ainfo.uid,
-                                    TrafficStats.getUidTxBytes(ainfo.uid) + TrafficStats.getUidRxBytes(ainfo.uid));
-
-                } else if (t > 0) {
-                    TreeMap<Float, Integer> mapSpeedUid = new TreeMap<>(new Comparator<Float>() {
-                        @Override
-                        public int compare(Float value, Float other) {
-                            return -value.compareTo(other);
-                        }
-                    });
-                    float dt = (ct - t) / 1000f;
-                    for (int uid : mapUidBytes.keySet()) {
-                        long bytes = TrafficStats.getUidTxBytes(uid) + TrafficStats.getUidRxBytes(uid);
-                        float speed = (bytes - mapUidBytes.get(uid)) / dt;
-                        if (speed > 0) {
-                            mapSpeedUid.put(speed, uid);
-                            mapUidBytes.put(uid, bytes);
-                        }
-                    }
-
-                    StringBuilder sb = new StringBuilder();
-                    int i = 0;
-                    for (float speed : mapSpeedUid.keySet()) {
-                        if (i++ >= 3)
-                            break;
-                        if (speed < 1000 * 1000)
-                            sb.append(getString(R.string.msg_kbsec, speed / 1000));
-                        else
-                            sb.append(getString(R.string.msg_mbsec, speed / 1000 / 1000));
-                        sb.append(' ');
-                        List<String> apps = Util.getApplicationNames(mapSpeedUid.get(speed), ServiceSinkhole.this);
-                        sb.append(apps.size() > 0 ? apps.get(0) : "?");
-                        sb.append("\r\n");
-                    }
-                    if (sb.length() > 0)
-                        sb.setLength(sb.length() - 2);
-                    remoteViews.setTextViewText(R.id.tvTop, sb.toString());
-                }
-            }
-
-            t = ct;
-            tx = ttx;
-            rx = trx;
-
-            // Create bitmap
-            int height = Util.dips2pixels(96, ServiceSinkhole.this);
-            int width = Util.dips2pixels(96 * 5, ServiceSinkhole.this);
-            Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-
-            // Create canvas
-            Canvas canvas = new Canvas(bitmap);
-            canvas.drawColor(Color.TRANSPARENT);
-
-            // Determine max
-            float max = 0;
-            long xmax = 0;
-            float ymax = 0;
-            for (int i = 0; i < gt.size(); i++) {
-                long t = gt.get(i);
-                float tx = gtx.get(i);
-                float rx = grx.get(i);
-                if (t > xmax)
-                    xmax = t;
-                if (tx > max)
-                    max = tx;
-                if (rx > max)
-                    max = rx;
-                if (tx > ymax)
-                    ymax = tx;
-                if (rx > ymax)
-                    ymax = rx;
-            }
-
-            // Build paths
-            Path ptx = new Path();
-            Path prx = new Path();
-            for (int i = 0; i < gtx.size(); i++) {
-                float x = width - width * (xmax - gt.get(i)) / 1000f / samples;
-                float ytx = height - height * gtx.get(i) / ymax;
-                float yrx = height - height * grx.get(i) / ymax;
-                if (i == 0) {
-                    ptx.moveTo(x, ytx);
-                    prx.moveTo(x, yrx);
-                } else {
-                    ptx.lineTo(x, ytx);
-                    prx.lineTo(x, yrx);
-                }
-            }
-
-            // Build paint
-            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            paint.setStyle(Paint.Style.STROKE);
-
-            // Draw scale line
-            paint.setStrokeWidth(Util.dips2pixels(1, ServiceSinkhole.this));
-            paint.setColor(ContextCompat.getColor(ServiceSinkhole.this, R.color.colorGrayed));
-            float y = height / 2;
-            canvas.drawLine(0, y, width, y, paint);
-
-            // Draw paths
-            paint.setStrokeWidth(Util.dips2pixels(2, ServiceSinkhole.this));
-            paint.setColor(ContextCompat.getColor(ServiceSinkhole.this, R.color.colorSend));
-            canvas.drawPath(ptx, paint);
-            paint.setColor(ContextCompat.getColor(ServiceSinkhole.this, R.color.colorReceive));
-            canvas.drawPath(prx, paint);
-
-            // Update remote view
-            remoteViews.setImageViewBitmap(R.id.ivTraffic, bitmap);
-            if (txsec < 1000 * 1000)
-                remoteViews.setTextViewText(R.id.tvTx, getString(R.string.msg_kbsec, txsec / 1000));
-            else
-                remoteViews.setTextViewText(R.id.tvTx, getString(R.string.msg_mbsec, txsec / 1000 / 1000));
-
-            if (rxsec < 1000 * 1000)
-                remoteViews.setTextViewText(R.id.tvRx, getString(R.string.msg_kbsec, rxsec / 1000));
-            else
-                remoteViews.setTextViewText(R.id.tvRx, getString(R.string.msg_mbsec, rxsec / 1000 / 1000));
-
-            if (max < 1000 * 1000)
-                remoteViews.setTextViewText(R.id.tvMax, getString(R.string.msg_kbsec, max / 2 / 1000));
-            else
-                remoteViews.setTextViewText(R.id.tvMax, getString(R.string.msg_mbsec, max / 2 / 1000 / 1000));
-
-            // Show session/file count
-            if (loglevel <= Log.WARN) {
-                // jni_lock: onDestroy can free the context while this tick is
-                // in flight; a stale pointer here would crash natively
-                int[] count = null;
-                synchronized (jni_lock) {
-                    if (jni_context != 0)
-                        count = jni_get_stats(jni_context);
-                }
-                if (count != null) {
-                    remoteViews.setTextViewText(R.id.tvSessions, count[0] + "/" + count[1] + "/" + count[2]);
-                    remoteViews.setTextViewText(R.id.tvFiles, count[3] + "/" + count[4]);
-                }
-            } else {
-                remoteViews.setTextViewText(R.id.tvSessions, "");
-                remoteViews.setTextViewText(R.id.tvFiles, "");
-            }
-
-            // Show notification
-            Intent main = new Intent(ServiceSinkhole.this, ActivityMain.class);
-            PendingIntent pi = PendingIntentCompat.getActivity(ServiceSinkhole.this, 0, main,
-                    PendingIntent.FLAG_UPDATE_CURRENT);
-
-            NotificationCompat.Builder builder = new NotificationCompat.Builder(ServiceSinkhole.this, ApplicationEx.CHANNEL_NOTIFY);
-            builder.setWhen(when)
-                    .setSmallIcon(R.drawable.ic_equalizer_white_24dp)
-                    .setContent(remoteViews)
-                    .setContentIntent(pi)
-                    .setColor(getResources().getColor(R.color.colorTrackerControl))
-                    .setOngoing(true)
-                    .setAutoCancel(false);
-
-            builder.setCategory(NotificationCompat.CATEGORY_STATUS)
-                    .setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
-
-            if (state == State.none || state == State.waiting) {
-                if (state != State.none) {
-                    Log.d(TAG, "Stop foreground state=" + state.toString());
-                    stopForeground(true);
-                }
-                ApplicationEx.ensureTrafficNotificationChannel(ServiceSinkhole.this);
-                startForeground(NOTIFY_TRAFFIC, builder.build());
-                state = State.stats;
-                Log.d(TAG, "Start foreground state=" + state.toString());
-            } else {
-                Util.notify(ServiceSinkhole.this, NOTIFY_TRAFFIC, builder.build());
             }
         }
     }
@@ -3254,20 +2924,7 @@ public class ServiceSinkhole extends VpnService {
                     public void run() {
                         try {
                             last_interactive = Intent.ACTION_SCREEN_ON.equals(intent.getAction());
-                            InteractiveStatePolicy.onScreenStateChanged(
-                                    last_interactive,
-                                    Util.isInteractive(ServiceSinkhole.this),
-                                    new InteractiveStatePolicy.Callbacks() {
-                                        @Override
-                                        public void onWireGuardInteractiveStateChanged(boolean interactive) {
-                                            updateWireGuardInteractiveState(interactive);
-                                        }
-
-                                        @Override
-                                        public void onStatsInteractiveStateChanged(boolean interactive) {
-                                            statsHandler.sendEmptyMessage(interactive ? MSG_STATS_START : MSG_STATS_STOP);
-                                        }
-                                    });
+                            updateWireGuardInteractiveState(last_interactive);
 
                             // Screen state gates the DoH battery policy: while the
                             // screen is off the proxy drops retries and idle
@@ -3795,19 +3452,14 @@ public class ServiceSinkhole extends VpnService {
                 Process.THREAD_PRIORITY_FOREGROUND);
         HandlerThread logThread = new HandlerThread(getString(R.string.app_name) + " log",
                 Process.THREAD_PRIORITY_BACKGROUND);
-        HandlerThread statsThread = new HandlerThread(getString(R.string.app_name) + " stats",
-                Process.THREAD_PRIORITY_BACKGROUND);
         commandThread.start();
         logThread.start();
-        statsThread.start();
 
         commandLooper = commandThread.getLooper();
         logLooper = logThread.getLooper();
-        statsLooper = statsThread.getLooper();
 
         commandHandler = new CommandHandler(commandLooper);
         logHandler = new LogHandler(logLooper);
-        statsHandler = new StatsHandler(statsLooper);
         prefs.registerOnSharedPreferenceChangeListener(privateDnsPreferenceListener);
 
         net.kollnig.missioncontrol.wg.WgEgress.INSTANCE.addStateListener(wgStateListener);
@@ -4126,13 +3778,12 @@ public class ServiceSinkhole extends VpnService {
 
     private boolean setVpnForeground(State next) {
         synchronized (foregroundLock) {
-            State current = state;
-            if (current == next)
+            if (state == next)
                 return true;
 
             Notification notification = next == State.enforcing
                     ? getEnforcingNotification(-1, -1, -1) : getWaitingNotification();
-            if (current == State.waiting || current == State.enforcing) {
+            if (state != State.none) {
                 Util.notify(this, NOTIFY_VPN, notification);
             } else {
                 try {
@@ -4282,10 +3933,9 @@ public class ServiceSinkhole extends VpnService {
             if (initialized) {
                 commandLooper.quit();
                 logLooper.quit();
-                statsLooper.quit();
 
                 for (Command command : Command.values())
-                    commandHandler.removeMessages(command.ordinal());
+                    commandHandler.removeMessages(command.messageId);
             }
             releaseLock(this);
 
@@ -5058,24 +4708,6 @@ public class ServiceSinkhole extends VpnService {
         }
     }
 
-    public static void run(String reason, Context context) {
-        Intent intent = new Intent(context, ServiceSinkhole.class);
-        intent.putExtra(EXTRA_COMMAND, Command.run);
-        intent.putExtra(EXTRA_REASON, reason);
-
-        try {
-            ContextCompat.startForegroundService(context, intent);
-        } catch (Throwable ex) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                    ex instanceof ForegroundServiceStartNotAllowedException)
-                try {
-                    context.startService(intent);
-                } catch (Throwable exex) {
-                    Log.e(TAG, exex + "\n" + Log.getStackTraceString(exex));
-                }
-        }
-    }
-
     public static void start(String reason, Context context) {
         start(reason, context, false);
     }
@@ -5125,23 +4757,6 @@ public class ServiceSinkhole extends VpnService {
         intent.putExtra(EXTRA_COMMAND, Command.stop);
         intent.putExtra(EXTRA_REASON, reason);
         intent.putExtra(EXTRA_TEMPORARY, vpnonly);
-        try {
-            ContextCompat.startForegroundService(context, intent);
-        } catch (Throwable ex) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                    ex instanceof ForegroundServiceStartNotAllowedException)
-                try {
-                    context.startService(intent);
-                } catch (Throwable exex) {
-                    Log.e(TAG, exex + "\n" + Log.getStackTraceString(exex));
-                }
-        }
-    }
-
-    public static void reloadStats(String reason, Context context) {
-        Intent intent = new Intent(context, ServiceSinkhole.class);
-        intent.putExtra(EXTRA_COMMAND, Command.stats);
-        intent.putExtra(EXTRA_REASON, reason);
         try {
             ContextCompat.startForegroundService(context, intent);
         } catch (Throwable ex) {

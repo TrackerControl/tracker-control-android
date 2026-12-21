@@ -180,8 +180,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Αποκλεισμός του Ιδιωτικού DNS του Android</string>
     <string name="summary_block_dot">Όταν είναι ενεργό το Ιδιωτικό DNS του Android, το TC δεν μπορεί να εντοπίσει καμία παρακολούθηση και δεν λειτουργεί σωστά.</string>
-    <string name="setting_stats_frequency">Δείγμα διαστήματος: %s ms</string>
-    <string name="setting_stats_samples">Αριθμός δειγμάτων: %s s</string>
     <string name="setting_backup">Αντίγραφο Ασφαλείας</string>
     <string name="setting_export">Εξαγωγή ρυθμίσεων</string>
     <string name="setting_import">Εισαγωγή ρυθμίσεων</string>

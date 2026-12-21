@@ -670,10 +670,6 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
 
     @Override
     public void onSharedPreferenceChanged(SharedPreferences prefs, String name) {
-        if ("show_stats".equals(name)) {
-            ((TwoStatePreference) getPreferenceScreen().findPreference(name)).setChecked(prefs.getBoolean(name, false));
-        }
-
         Object value = prefs.getAll().get(name);
         if (value instanceof String && "".equals(value))
             prefs.edit().remove(name).apply();
@@ -936,18 +932,7 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
             if (prefs.getBoolean("pcap", false))
                 ServiceSinkhole.setPcap(true, this);
 
-        } else if ("show_stats".equals(name))
-            ServiceSinkhole.reloadStats("changed " + name, this);
-
-        else if ("stats_frequency".equals(name))
-            getPreferenceScreen().findPreference(name)
-                    .setTitle(getString(R.string.setting_stats_frequency, prefs.getString(name, "1000")));
-
-        else if ("stats_samples".equals(name))
-            getPreferenceScreen().findPreference(name)
-                    .setTitle(getString(R.string.setting_stats_samples, prefs.getString(name, "90")));
-
-        else if ("hosts_last_download".equals(name)) {
+        } else if ("hosts_last_download".equals(name)) {
             String last = prefs.getString(name, null);
             if (last != null) {
                 Preference pref = getPreferenceScreen().findPreference("hosts_download");
@@ -1301,7 +1286,6 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
                 if (running) {
                     if (ex == null) {
                         Toast.makeText(ActivitySettings.this, R.string.msg_completed, Toast.LENGTH_LONG).show();
-                        ServiceSinkhole.reloadStats("import", ActivitySettings.this);
                         // Update theme, request permissions
                         recreate();
                     } else

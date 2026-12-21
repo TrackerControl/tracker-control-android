@@ -205,8 +205,6 @@
     <string name="summary_doh_dns_fallback">Nota hefðbundið (ódulkóðað) DNS þegar DoH bregst. Varaleiðin gæti notað annan DNS-veitanda. Ef slökkt er á þessu geta forrit hætt að virka ef DoH-þjónninn er niðri.</string>
     <string name="setting_block_dot">Útiloka einka DNS í Android</string>
     <string name="summary_block_dot">Þegar einka DNS í Android er virkt getur TC ekki greint neina rakningu og virkar ekki rétt.</string>
-    <string name="setting_stats_frequency">Sýnatökubil: %s ms</string>
-    <string name="setting_stats_samples">Fjöldi sýna: %s s</string>
     <string name="setting_backup">Öryggisafrit</string>
     <string name="setting_export">Flytja út stillingar</string>
     <string name="setting_import">Flytja inn stillingar</string>

@@ -205,8 +205,6 @@
     <string name="summary_doh_dns_fallback">Använd standard (okrypterad) DNS när DoH inte är tillgängligt. Reserven kan använda en annan DNS-leverantör. Inaktivering kan bryta appar om DoH-servern är nere.</string>
     <string name="setting_block_dot">Blockera Androids privata DNS</string>
     <string name="summary_block_dot">Med Androids privata DNS aktiverat kan TC inte upptäcka någon spårning och fungerar inte korrekt.</string>
-    <string name="setting_stats_frequency">Exempelintervall: %s ms</string>
-    <string name="setting_stats_samples">Antal prover: %s s</string>
     <string name="setting_backup">Säkerhetskopiering</string>
     <string name="setting_export">Exportera inställningar</string>
     <string name="setting_import">Importera inställningar</string>

@@ -177,8 +177,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Android のプライベート DNS をブロック</string>
     <string name="summary_block_dot">Android のプライベート DNS が有効だと、TC はトラッキングを検出できず、正しく動作しません。</string>
-    <string name="setting_stats_frequency">サンプリング間隔: %s ミリ秒</string>
-    <string name="setting_stats_samples">サンプル数: %s 秒</string>
     <string name="setting_backup">バックアップ</string>
     <string name="setting_export">設定をエクスポート</string>
     <string name="setting_import">設定をインポート</string>

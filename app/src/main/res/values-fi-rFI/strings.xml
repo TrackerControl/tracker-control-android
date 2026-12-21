@@ -180,8 +180,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Estä Androidin yksityinen DNS</string>
     <string name="summary_block_dot">Kun Androidin yksityinen DNS on käytössä, TC ei voi havaita mitään seurantaa eikä toimi kunnolla.</string>
-    <string name="setting_stats_frequency">Näyteväli: %s ms</string>
-    <string name="setting_stats_samples">Näytteiden lukumäärä: %s s</string>
     <string name="setting_backup">Varmuuskopioi</string>
     <string name="setting_export">Vie asetukset</string>
     <string name="setting_import">Tuo asetukset</string>

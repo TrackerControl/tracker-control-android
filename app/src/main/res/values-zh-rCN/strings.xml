@@ -180,8 +180,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">阻止Android的私人DNS</string>
     <string name="summary_block_dot">启用Android的私人DNS后，TC 无法检测到任何跟踪，无法正常工作。</string>
-    <string name="setting_stats_frequency">采样间隔： %s 毫秒</string>
-    <string name="setting_stats_samples">样本数: %s s</string>
     <string name="setting_backup">备份</string>
     <string name="setting_export">导出设置</string>
     <string name="setting_import">导入设定</string>

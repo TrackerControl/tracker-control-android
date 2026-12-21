@@ -192,8 +192,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Блокування приватного DNS Android</string>
     <string name="summary_block_dot">Якщо увімкнено приватний DNS Android, TC не може виявити жодного відстеження і не працює належним чином.</string>
-    <string name="setting_stats_frequency">Інтервал вибірки: %s мс</string>
-    <string name="setting_stats_samples">Кількість зразків: %s s</string>
     <string name="setting_backup">Резервне копіювання</string>
     <string name="setting_export">Експорт налаштувань</string>
     <string name="setting_import">Імпортувати параметри</string>

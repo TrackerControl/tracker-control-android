@@ -176,8 +176,6 @@
     <!-- Block DNS-over-TLS (DoT) -->
     <string name="setting_block_dot">Bloker Androids Private DNS</string>
     <string name="summary_block_dot">Når Androids Private DNS er aktiveret, kan TC ikke registrere sporing og fungerer ikke korrekt.</string>
-    <string name="setting_stats_frequency">Prøveinterval: %s ms</string>
-    <string name="setting_stats_samples">Antal prøver: %s s</string>
     <string name="setting_backup">Sikkerhedskopi</string>
     <string name="setting_export">Eksportér indstillinger</string>
     <string name="setting_import">Importér indstillinger</string>

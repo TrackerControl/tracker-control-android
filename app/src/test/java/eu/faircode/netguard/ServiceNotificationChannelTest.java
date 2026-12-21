@@ -63,7 +63,7 @@ public class ServiceNotificationChannelTest {
     }
 
     @Test
-    public void trafficPromotionRestoresOnlyTheMissingTrafficChannel() {
+    public void restoresOnlyTheMissingGeneralNotificationChannel() {
         manager.deleteNotificationChannel("notify");
         removeForegroundChannel();
         ApplicationEx.ensureTrafficNotificationChannel(service);
