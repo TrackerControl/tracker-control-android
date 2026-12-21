@@ -76,8 +76,8 @@ class TrackersScreenTest {
     private fun categoryDescription(displayName: String) =
         context.getString(R.string.toggle_block_category_description, displayName)
 
-    private fun allowLabel(companyName: String) =
-        context.getString(R.string.feed_allow_company_in_app, companyName, "Example App")
+    private fun blockLabel(companyName: String) =
+        context.getString(R.string.feed_block_company_in_app, companyName, "Example App")
 
     private fun model(rows: List<TrackersRow>) = TrackersScreenModel(
         browserWarning = false,
@@ -112,8 +112,7 @@ class TrackersScreenTest {
         statusBlocked: Boolean,
         expanded: Boolean,
         hosts: String = "",
-        allowChecked: Boolean = !statusBlocked,
-        allowEnabled: Boolean = true,
+        blockEnabled: Boolean = true,
         sharedIpNote: String? = null,
         showDivider: Boolean = false
     ) = TrackersRow.Company(
@@ -126,10 +125,9 @@ class TrackersScreenTest {
         expanded = expanded,
         hosts = if (expanded) hosts else "",
         uncertain = false,
-        showAllowSwitch = expanded,
-        allowSwitchLabel = allowLabel(name),
-        allowSwitchChecked = allowChecked,
-        allowSwitchEnabled = allowEnabled,
+        showBlockSwitch = true,
+        blockSwitchLabel = blockLabel(name),
+        blockSwitchEnabled = blockEnabled,
         sharedIpNote = sharedIpNote,
         showDivider = showDivider,
         expandedDescription = context.getString(R.string.feed_company_expanded),
@@ -231,7 +229,7 @@ class TrackersScreenTest {
     }
 
     @Test
-    fun companyAllowSwitchForwardsBlockingKeyWhenAllowingABlockedCompany() {
+    fun switchingOffAllowsACollapsedCompany() {
         val callbacks = RecordingCallbacks()
         setContent(
             listOf(
@@ -241,23 +239,24 @@ class TrackersScreenTest {
                     blockingKey = "example-analytics",
                     name = "Example Analytics",
                     statusBlocked = true,
-                    expanded = true,
+                    expanded = false,
                     hosts = "tracker.example"
                 )
             ),
             callbacks
         )
 
-        val allow = hasContentDescription(allowLabel("Example Analytics"))
-        scrollTo(allow)
-        composeRule.onNode(allow).assertIsOff().performClick()
+        val block = hasContentDescription(blockLabel("Example Analytics"))
+        scrollTo(block)
+        composeRule.onNode(block).assertIsOn().performClick()
         composeRule.runOnIdle {
-            assertEquals("example-analytics" to true, callbacks.companyToggle)
+            assertEquals("example-analytics" to false, callbacks.companyToggle)
+            assertNull(callbacks.companyClicked)
         }
     }
 
     @Test
-    fun companyAllowSwitchForwardsBlockingKeyWhenBlockingAnAllowedCompany() {
+    fun switchingOnBlocksACollapsedCompany() {
         val callbacks = RecordingCallbacks()
         setContent(
             listOf(
@@ -267,23 +266,24 @@ class TrackersScreenTest {
                     blockingKey = "example-ads",
                     name = "Example Ads",
                     statusBlocked = false,
-                    expanded = true,
+                    expanded = false,
                     hosts = "ads.example"
                 )
             ),
             callbacks
         )
 
-        val allow = hasContentDescription(allowLabel("Example Ads"))
-        scrollTo(allow)
-        composeRule.onNode(allow).assertIsOn().performClick()
+        val block = hasContentDescription(blockLabel("Example Ads"))
+        scrollTo(block)
+        composeRule.onNode(block).assertIsOff().performClick()
         composeRule.runOnIdle {
-            assertEquals("example-ads" to false, callbacks.companyToggle)
+            assertEquals("example-ads" to true, callbacks.companyToggle)
+            assertNull(callbacks.companyClicked)
         }
     }
 
     @Test
-    fun disabledCompanyAllowSwitchDoesNotForwardToggle() {
+    fun disabledCompanyBlockSwitchDoesNotForwardToggle() {
         val callbacks = RecordingCallbacks()
         setContent(
             listOf(
@@ -296,16 +296,16 @@ class TrackersScreenTest {
                     statusBlocked = false,
                     expanded = true,
                     hosts = "frozen.example",
-                    allowEnabled = false,
+                    blockEnabled = false,
                     sharedIpNote = context.getString(R.string.category_unblocked_warning)
                 )
             ),
             callbacks
         )
 
-        val allow = hasContentDescription(allowLabel("Frozen Co"))
-        scrollTo(allow)
-        composeRule.onNode(allow).assertIsNotEnabled().performClick()
+        val block = hasContentDescription(blockLabel("Frozen Co"))
+        scrollTo(block)
+        composeRule.onNode(block).assertIsNotEnabled().performClick()
         composeRule.runOnIdle { assertNull(callbacks.companyToggle) }
     }
 
@@ -322,15 +322,15 @@ class TrackersScreenTest {
                     statusBlocked = true,
                     expanded = true,
                     hosts = "offline.example",
-                    allowEnabled = false
+                    blockEnabled = false
                 )
             ),
             callbacks
         )
 
-        val allow = hasContentDescription(allowLabel("No Internet Co"))
-        scrollTo(allow)
-        composeRule.onNode(allow).assertIsNotEnabled().performClick()
+        val block = hasContentDescription(blockLabel("No Internet Co"))
+        scrollTo(block)
+        composeRule.onNode(block).assertIsNotEnabled().performClick()
         val category = hasContentDescription(categoryDescription("Analytics"))
         scrollTo(category)
         composeRule.onNode(category).assertIsNotEnabled().performClick()
@@ -341,7 +341,7 @@ class TrackersScreenTest {
     }
 
     @Test
-    fun expandedCompanyShowsHostsAndAllowSwitchWhileCollapsedCompanyHidesThem() {
+    fun onlyHostsDependOnCompanyExpansion() {
         val callbacks = RecordingCallbacks()
         setContent(
             listOf(
@@ -369,10 +369,9 @@ class TrackersScreenTest {
 
         scrollTo(hasText("tracker.example"))
         composeRule.onNodeWithText("tracker.example").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription(allowLabel("Example Analytics")).assertExists()
+        composeRule.onNodeWithContentDescription(blockLabel("Example Analytics")).assertExists()
         composeRule.onNodeWithText("ads.example").assertDoesNotExist()
-        composeRule.onAllNodes(hasContentDescription(allowLabel("Example Ads")))
-            .assertCountEquals(0)
+        composeRule.onNodeWithContentDescription(blockLabel("Example Ads")).assertIsOff()
     }
 
     @Test

@@ -485,11 +485,10 @@ public class TrackersFragment extends Fragment {
         String lastSeen = tracker.lastSeen != null && tracker.lastSeen != 0
                 ? Util.relativeTime(tracker.lastSeen).toString() : null;
         String sharedIpNote = null;
-        boolean showAllowSwitch = row.isExpanded();
+
         if (row.isExpanded()) {
             if (status.getStatus() == TrackerStatusLogic.Status.ALLOWED_SHARED_IP) {
                 sharedIpNote = context.getString(R.string.allowed_shared_ip);
-                showAllowSwitch = false;
             } else if (status.getStatus() == TrackerStatusLogic.Status.MONITORED) {
                 sharedIpNote = context.getString(R.string.tracker_monitored_minimal);
             } else if (status.getStatus() == TrackerStatusLogic.Status.ALLOWED
@@ -497,10 +496,7 @@ public class TrackersFragment extends Fragment {
                 sharedIpNote = context.getString(R.string.category_unblocked_warning);
             }
         }
-        String displayName = tracker.getName();
-        if (TrackerList.TRACKER_HOSTLIST.equals(displayName))
-            displayName = context.getString(R.string.tracker_hostlist);
-        boolean allowEnabled = status.getInteractivity() == TrackerStatusLogic.Interactivity.TOGGLEABLE
+        boolean switchEnabled = status.getInteractivity() == TrackerStatusLogic.Interactivity.TOGGLEABLE
                 && state == AppProtectionState.PROTECTED
                 && categoryBlocked
                 && !internetBlocked;
@@ -520,11 +516,9 @@ public class TrackersFragment extends Fragment {
                 row.isExpanded(),
                 hosts,
                 row.isExpanded() && tracker.isUncertain(),
-                showAllowSwitch,
-                String.format(context.getString(R.string.feed_allow_company_in_app), displayName,
-                        mAppName),
-                status.getStatus() != TrackerStatusLogic.Status.BLOCKED,
-                allowEnabled,
+                status.getStatus() != TrackerStatusLogic.Status.ALLOWED_SHARED_IP,
+                context.getString(R.string.feed_block_company_in_app, companyName, mAppName),
+                switchEnabled,
                 sharedIpNote,
                 showDivider,
                 context.getString(R.string.feed_company_expanded),
@@ -560,9 +554,9 @@ public class TrackersFragment extends Fragment {
             return;
         TrackerBlocklist blocklist = TrackerBlocklist.getInstance(context);
         if (checked)
-            blocklist.unblock(mAppUid, tracker);
-        else
             blocklist.block(mAppUid, tracker);
+        else
+            blocklist.unblock(mAppUid, tracker);
         render();
     }
 

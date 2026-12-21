@@ -115,7 +115,7 @@ public final class TrackerStatusLogic {
         }
 
         // A category whitelist is the controlling user choice. Its company
-        // switches are therefore read-only and shown checked/allowed.
+        // blocking switches are therefore read-only and off.
         return new Result(Status.ALLOWED, Interactivity.READ_ONLY);
     }
 }

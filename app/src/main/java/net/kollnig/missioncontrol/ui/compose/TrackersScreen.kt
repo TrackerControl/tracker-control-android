@@ -9,8 +9,6 @@ package net.kollnig.missioncontrol.ui.compose
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -49,7 +47,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -95,10 +92,9 @@ sealed interface TrackersRow {
         val expanded: Boolean,
         val hosts: String,
         val uncertain: Boolean,
-        val showAllowSwitch: Boolean,
-        val allowSwitchLabel: String,
-        val allowSwitchChecked: Boolean,
-        val allowSwitchEnabled: Boolean,
+        val showBlockSwitch: Boolean,
+        val blockSwitchLabel: String,
+        val blockSwitchEnabled: Boolean,
         val sharedIpNote: String?,
         val showDivider: Boolean,
         val expandedDescription: String,
@@ -416,18 +412,9 @@ private fun TrackerCompanyRow(
             .padding(end = 16.dp, top = 8.dp, bottom = 8.dp)
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = TrackerContentStartPadding),
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = row.name,
-                modifier = Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Bold
-            )
             Icon(
                 painter = painterResource(if (row.expanded) {
                     R.drawable.ic_expand_less_black_24dp
@@ -435,40 +422,44 @@ private fun TrackerCompanyRow(
                     R.drawable.ic_expand_more_black_24dp
                 }),
                 contentDescription = null,
-                modifier = Modifier
-                    .padding(start = 8.dp)
-                    .size(20.dp),
+                modifier = Modifier.size(20.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
-        }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = TrackerContentStartPadding, top = 2.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if (!row.lastSeen.isNullOrEmpty()) {
+            Column(
+                modifier = Modifier.weight(1f).padding(start = 12.dp, end = 12.dp)
+            ) {
                 Text(
-                    text = row.lastSeen,
-                    modifier = Modifier.weight(1f),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall
+                    text = row.name,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Bold
                 )
-            } else {
-                Spacer(modifier = Modifier.weight(1f))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (!row.lastSeen.isNullOrEmpty()) {
+                        Text(
+                            text = row.lastSeen,
+                            modifier = Modifier.weight(1f).padding(end = 4.dp),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                    Text(
+                        text = row.status,
+                        color = if (row.statusBlocked) MaterialTheme.colorScheme.primary
+                            else colorResource(R.color.colorAccent),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
-            Text(
-                text = row.status,
-                modifier = Modifier.weight(1f),
-                color = if (row.statusBlocked) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    colorResource(R.color.colorAccent)
-                },
-                textAlign = TextAlign.End,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold
-            )
+            if (row.showBlockSwitch) {
+                TrackerSwitch(
+                    checked = row.statusBlocked,
+                    enabled = row.blockSwitchEnabled,
+                    contentDescription = row.blockSwitchLabel,
+                    onCheckedChange = onToggle
+                )
+            }
         }
 
         if (row.expanded) {
@@ -489,18 +480,6 @@ private fun TrackerCompanyRow(
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Normal,
                         fontStyle = FontStyle.Italic
-                    )
-                }
-                if (row.showAllowSwitch) {
-                    TrackerSwitch(
-                        checked = row.allowSwitchChecked,
-                        enabled = row.allowSwitchEnabled,
-                        contentDescription = row.allowSwitchLabel,
-                        onCheckedChange = onToggle,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 4.dp),
-                        label = row.allowSwitchLabel
                     )
                 }
                 if (!row.sharedIpNote.isNullOrEmpty()) {
@@ -527,41 +506,21 @@ private fun TrackerSwitch(
     checked: Boolean,
     enabled: Boolean,
     contentDescription: String,
-    onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-    label: String? = null
+    onCheckedChange: (Boolean) -> Unit
 ) {
-    Row(
-        modifier = modifier
-            .toggleable(
-                value = checked,
-                enabled = enabled,
-                role = Role.Switch,
-                onValueChange = onCheckedChange
-            )
-            .semantics { this.contentDescription = contentDescription },
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (!label.isNullOrEmpty()) {
-            Text(
-                text = label,
-                modifier = Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.onBackground
-            )
-        }
-        Switch(
-            checked = checked,
-            onCheckedChange = null,
-            enabled = enabled,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
-                checkedTrackColor = MaterialTheme.colorScheme.secondary,
-                uncheckedThumbColor = MaterialTheme.colorScheme.outline,
-                uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                uncheckedBorderColor = MaterialTheme.colorScheme.outline
-            )
+    Switch(
+        modifier = Modifier.semantics { this.contentDescription = contentDescription },
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        enabled = enabled,
+        colors = SwitchDefaults.colors(
+            checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
+            checkedTrackColor = MaterialTheme.colorScheme.secondary,
+            uncheckedThumbColor = MaterialTheme.colorScheme.outline,
+            uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant,
+            uncheckedBorderColor = MaterialTheme.colorScheme.outline
         )
-    }
+    )
 }
 
 @Composable
@@ -613,10 +572,9 @@ private fun TrackersScreenPreview() {
                         expanded = false,
                         hosts = "tracker.example",
                         uncertain = false,
-                        showAllowSwitch = false,
-                        allowSwitchLabel = "Allow Example Analytics",
-                        allowSwitchChecked = false,
-                        allowSwitchEnabled = true,
+                        showBlockSwitch = true,
+                        blockSwitchLabel = "Block Example Analytics",
+                        blockSwitchEnabled = true,
                         sharedIpNote = null,
                         showDivider = false,
                         expandedDescription = "Collapse Example Analytics",
