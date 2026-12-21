@@ -185,7 +185,9 @@ public class ServiceSinkhole extends VpnService {
     private boolean registeredInteractiveState = false;
     private PhoneStateListener callStateListener = null;
 
-    private State state = State.none;
+    // Serialise VPN notification changes between the main and command threads.
+    private final Object foregroundLock = new Object();
+    private volatile State state = State.none;
     private boolean user_foreground = true;
     private boolean last_connected = false;
     private boolean last_metered = true;
@@ -362,8 +364,8 @@ public class ServiceSinkhole extends VpnService {
     private volatile SharedPreferences cachedMinimalOnlyPrefs;
     private volatile boolean cachedManageSystem;
 
-    private static final int NOTIFY_ENFORCING = 1;
-    private static final int NOTIFY_WAITING = 2;
+    // Waiting and enforcing update the same notification without re-promoting.
+    private static final int NOTIFY_VPN = 1;
     private static final int NOTIFY_DISABLED = 3;
     private static final int NOTIFY_AUTOSTART = 5;
     private static final int NOTIFY_ERROR = 6;
@@ -537,7 +539,7 @@ public class ServiceSinkhole extends VpnService {
         }
     }
 
-    private final class CommandHandler extends Handler {
+    class CommandHandler extends Handler {
         public int queue = 0;
 
         public CommandHandler(Looper looper) {
@@ -759,7 +761,7 @@ public class ServiceSinkhole extends VpnService {
                         !commandHandler.hasMessages(Command.reload.ordinal()) &&
                         !prefs.getBoolean("enabled", false) &&
                         !prefs.getBoolean("show_stats", false))
-                    stopForeground(true);
+                    leaveForeground();
             } catch (Throwable ex) {
                 if (wireGuardStartupRetry)
                     cancelWireGuardStartupRecovery(true);
@@ -796,32 +798,27 @@ public class ServiceSinkhole extends VpnService {
             // Expired pauses must be resolved before the first rule snapshot is
             // built; the service command handler already runs off the UI thread.
             PausedApps.sweep(ServiceSinkhole.this);
-            if (vpn == null) {
-                if (state != State.none) {
-                    Log.d(TAG, "Stop foreground state=" + state.toString());
-                    stopForeground(true);
-                }
-                startForeground(NOTIFY_ENFORCING, getEnforcingNotification(-1, -1, -1));
-                state = State.enforcing;
-                Log.d(TAG, "Start foreground state=" + state.toString());
+            if (vpn == null && setVpnForeground(State.enforcing))
+                establishTunnel();
+        }
 
-                List<Rule> listRule = Rule.getRules(true, ServiceSinkhole.this);
-                List<Rule> listAllowed = getAllowedRules(listRule);
+        void establishTunnel() {
+            List<Rule> listRule = Rule.getRules(true, ServiceSinkhole.this);
+            List<Rule> listAllowed = getAllowedRules(listRule);
 
-                last_builder = getBuilder(listAllowed, listRule);
-                vpn = startVPN(last_builder);
-                if (vpn == null)
-                    throw new StartFailedException(getString((R.string.msg_start_failed)));
+            last_builder = getBuilder(listAllowed, listRule);
+            vpn = startVPN(last_builder);
+            if (vpn == null)
+                throw new StartFailedException(getString((R.string.msg_start_failed)));
 
-                if (!startNative(vpn, listAllowed, listRule))
-                    return;
+            if (!startNative(vpn, listAllowed, listRule))
+                return;
 
-                // Start DoH proxy if enabled and not superseded by WireGuard DNS.
-                updateDnsProxyState();
+            // Start DoH proxy if enabled and not superseded by WireGuard DNS.
+            updateDnsProxyState();
 
-                removeWarningNotifications();
-                updateEnforcingNotification(listAllowed.size(), listRule.size());
-            }
+            removeWarningNotifications();
+            updateEnforcingNotification(listAllowed.size(), listRule.size());
         }
 
         private void reload(boolean interactive) {
@@ -835,15 +832,8 @@ public class ServiceSinkhole extends VpnService {
             cachedMinimalOnlyPrefs = getSharedPreferences("tracker_essential", Context.MODE_PRIVATE);
             cachedManageSystem = prefs.getBoolean("manage_system", false);
 
-            if (state != State.enforcing) {
-                if (state != State.none) {
-                    Log.d(TAG, "Stop foreground state=" + state.toString());
-                    stopForeground(true);
-                }
-                startForeground(NOTIFY_ENFORCING, getEnforcingNotification(-1, -1, -1));
-                state = State.enforcing;
-                Log.d(TAG, "Start foreground state=" + state.toString());
-            }
+            if (!setVpnForeground(State.enforcing))
+                return;
 
             List<Rule> listAllowed = getAllowedRules(listRule);
             ServiceSinkhole.Builder builder = getBuilder(listAllowed, listRule);
@@ -941,21 +931,13 @@ public class ServiceSinkhole extends VpnService {
                 last_blocked = -1;
                 last_hosts = -1;
 
-                stopForeground(true);
-
                 SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ServiceSinkhole.this);
                 if (prefs.getBoolean("show_stats", false)) {
-                    startForeground(NOTIFY_WAITING, getWaitingNotification());
-                    state = State.waiting;
-                    Log.d(TAG, "Start foreground state=" + state.toString());
+                    setVpnForeground(State.waiting);
                 } else {
-                    state = State.none;
-
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        stopForeground(true);
-                    } else {
+                    leaveForeground();
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O)
                         stopSelf();
-                    }
                 }
             }
         }
@@ -3784,16 +3766,9 @@ public class ServiceSinkhole extends VpnService {
     public void onCreate() {
         destroying = false;
         Log.i(TAG, "Create version=" + Util.getSelfVersionName(this) + "/" + Util.getSelfVersionCode(this));
-        try {
-            startForeground(NOTIFY_WAITING, getWaitingNotification());
-        } catch (Exception ex) {
-            Log.e(TAG, "Failed to start foreground service", ex);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                    ex instanceof android.app.ForegroundServiceStartNotAllowedException) {
-                stopSelf();
-                return;
-            }
-            throw ex;
+        if (!ensureForeground()) {
+            stopSelf();
+            return;
         }
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
@@ -4094,10 +4069,12 @@ public class ServiceSinkhole extends VpnService {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (state == State.enforcing)
-            startForeground(NOTIFY_ENFORCING, getEnforcingNotification(-1, -1, -1));
-        else
-            startForeground(NOTIFY_WAITING, getWaitingNotification());
+        // A command can arrive after onCreate stopped early. Reject it before
+        // taking a wake lock or accessing the uninitialised command handler.
+        if (!initialized || destroying || !ensureForeground()) {
+            stopSelf(startId);
+            return START_NOT_STICKY;
+        }
 
         Log.i(TAG, "Received " + intent);
         Util.logExtras(intent);
@@ -4138,6 +4115,48 @@ public class ServiceSinkhole extends VpnService {
             commandHandler.queue(intent);
 
         return START_STICKY;
+    }
+
+    private boolean ensureForeground() {
+        synchronized (foregroundLock) {
+            // A call or user switch temporarily releases the VPN, not the notification.
+            return state != State.none || setVpnForeground(State.waiting);
+        }
+    }
+
+    private boolean setVpnForeground(State next) {
+        synchronized (foregroundLock) {
+            State current = state;
+            if (current == next)
+                return true;
+
+            Notification notification = next == State.enforcing
+                    ? getEnforcingNotification(-1, -1, -1) : getWaitingNotification();
+            if (current == State.waiting || current == State.enforcing) {
+                Util.notify(this, NOTIFY_VPN, notification);
+            } else {
+                try {
+                    startForeground(NOTIFY_VPN, notification);
+                } catch (RuntimeException ex) {
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+                            !(ex instanceof ForegroundServiceStartNotAllowedException))
+                        throw ex;
+                    Log.w(TAG, "Foreground service start denied", ex);
+                    return false;
+                }
+            }
+            state = next;
+            return true;
+        }
+    }
+
+    private void leaveForeground() {
+        synchronized (foregroundLock) {
+            if (state != State.none) {
+                stopForeground(true);
+                state = State.none;
+            }
+        }
     }
 
     private void set(Intent intent) {
@@ -4441,7 +4460,7 @@ public class ServiceSinkhole extends VpnService {
         Notification notification = getEnforcingNotification(allowed, total - allowed, mapHostsBlocked.size());
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (Util.canNotify(this))
-            nm.notify(NOTIFY_ENFORCING, notification);
+            nm.notify(NOTIFY_VPN, notification);
     }
 
     private Notification getWaitingNotification() {
