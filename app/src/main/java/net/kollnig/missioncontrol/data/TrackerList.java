@@ -72,7 +72,7 @@ public class TrackerList {
             "cloudflare.com"));
     // Mail and sign-in endpoints can inherit a tracker classification from a
     // provider's parent domain. Exempt only the exact service names (#487).
-    private static final Set<String> MAIL_SERVICE_HOSTS = new HashSet<>(Arrays.asList(
+    private static final Set<String> EXCLUDED_TRACKER_HOSTS = new HashSet<>(Arrays.asList(
             "imap.gmail.com",
             "smtp.gmail.com",
             "oauth2.googleapis.com",
@@ -184,13 +184,7 @@ public class TrackerList {
         return ignoreDomains.contains(domain);
     }
 
-    /**
-     * Identifies tracker hosts
-     *
-     * @param hostname A hostname of interest
-     * @return A {@link Tracker} object, if host is null, null otherwise
-     */
-    public static Tracker findTracker(@NonNull String hostname) {
+    private static String normaliseHost(String hostname) {
         // DNS is case-insensitive, but the tracker/hosts lists are keyed in
         // lowercase and qnames are stored as they appear on the wire. Without
         // normalising here, a query for Graph.Facebook.Com — whether a
@@ -198,12 +192,20 @@ public class TrackerList {
         // would slip past detection and blocking. A trailing root-zone dot is
         // stripped too, so a hosts entry written as "ads.example." still
         // matches – the DNS parser never hands back a qname carrying one.
-        hostname = HostsBlocklistLogic.stripTrailingDot(hostname.toLowerCase(Locale.ROOT));
+        return HostsBlocklistLogic.stripTrailingDot(hostname.toLowerCase(Locale.ROOT));
+    }
 
+    public static Tracker findTracker(@NonNull String hostname) {
+        return lookupTracker(normaliseHost(hostname), false);
+    }
+
+    private static Tracker lookupTracker(String hostname, boolean minimal) {
         TrackerSnapshot snapshot = trackerSnapshot;
+        if (minimal)
+            return lookupHost(snapshot.minimalHostnameToTracker, hostname);
+
         Map<String, Tracker> hostnameToTracker = snapshot.hostnameToTracker;
-        boolean mailService = MAIL_SERVICE_HOSTS.contains(hostname);
-        Tracker t = mailService ? null : lookupHost(hostnameToTracker, hostname);
+        Tracker t = lookupHost(hostnameToTracker, hostname);
 
         // In minimal mode, skip hosts-file based lookups: the hosts list is a
         // blocking feature of unattributed single-domain entries, not curated
@@ -212,7 +214,7 @@ public class TrackerList {
                 && ServiceSinkhole.mapHostsBlocked.containsKey(hostname))
             if (snapshot.domainBasedBlocking)
                 return hostlistTracker;
-            else if (mailService)
+            else if (EXCLUDED_TRACKER_HOSTS.contains(hostname))
                 // Honor an explicit hosts-file entry without caching it as a
                 // parent-domain match or reusing an existing feed entry.
                 return new Tracker(hostname, UNCATEGORISED);
@@ -229,6 +231,9 @@ public class TrackerList {
      * Find a hostname in a tracker map, including its parent domains.
      */
     private static Tracker lookupHost(Map<String, Tracker> hostnameToTracker, String hostname) {
+        if (EXCLUDED_TRACKER_HOSTS.contains(hostname))
+            return null;
+
         Tracker t = hostnameToTracker.get(hostname);
         if (t != null)
             return t;
@@ -249,14 +254,30 @@ public class TrackerList {
      * never consults or mutates the hosts-file map.
      */
     public static Tracker findMinimalTracker(@NonNull String hostname) {
-        hostname = HostsBlocklistLogic.stripTrailingDot(hostname.toLowerCase(Locale.ROOT));
-        return MAIL_SERVICE_HOSTS.contains(hostname)
-                ? null : lookupHost(trackerSnapshot.minimalHostnameToTracker, hostname);
+        return lookupTracker(normaliseHost(hostname), true);
     }
 
-    public static boolean isMailServiceHost(String hostname) {
-        return hostname != null && MAIL_SERVICE_HOSTS.contains(
-                HostsBlocklistLogic.stripTrailingDot(hostname.toLowerCase(Locale.ROOT)));
+    private static final android.util.Pair<Tracker, String> NO_MATCH = new android.util.Pair<>(null, null);
+
+    /**
+     * Resolve tracker evidence from a DNS question and its CNAME target.
+     * The original question takes precedence, including explicit hosts-file entries.
+     * Exact hostname exclusions also suppress matches through CNAME targets.
+     */
+    public static android.util.Pair<Tracker, String> findResolvedTracker(
+            String question, String target, boolean minimal) {
+        if (question != null) {
+            String host = normaliseHost(question);
+            Tracker tracker = lookupTracker(host, minimal);
+            if (tracker != null)
+                return new android.util.Pair<>(tracker, question);
+            if (EXCLUDED_TRACKER_HOSTS.contains(host))
+                return NO_MATCH;
+        }
+        if (target == null)
+            return NO_MATCH;
+        Tracker alias = lookupTracker(normaliseHost(target), minimal);
+        return alias == null ? NO_MATCH : new android.util.Pair<>(alias, target);
     }
 
     /**
