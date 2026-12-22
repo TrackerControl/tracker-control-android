@@ -694,6 +694,9 @@ object WgEgress {
 
     fun isRunning(): Boolean = tunnel != null
 
+    // Preferences change before the service replaces the previous tunnel.
+    fun isRunningFor(config: String): Boolean = tunnel != null && currentConfig == config
+
     fun getLastError(): String? = lastError
 
     /**

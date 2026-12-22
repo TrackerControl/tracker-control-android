@@ -81,6 +81,7 @@ import net.kollnig.missioncontrol.data.PackageUids;
 import net.kollnig.missioncontrol.data.PausedApps;
 import net.kollnig.missioncontrol.data.TrackerBlocklist;
 import net.kollnig.missioncontrol.data.TrackerList;
+import net.kollnig.missioncontrol.vpn.VpnStatus;
 import net.kollnig.missioncontrol.wg.WgProfileManager;
 
 import org.xml.sax.Attributes;
@@ -1046,29 +1047,7 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
     }
 
     private CharSequence getWireGuardStatusSummary(SharedPreferences prefs) {
-        if (!prefs.getBoolean("wg_enabled", false))
-            return getString(R.string.summary_wg_status_off);
-
-        if (TextUtils.isEmpty(prefs.getString("wg_config", "")))
-            return getString(R.string.summary_wg_status_missing_config);
-
-        String error = net.kollnig.missioncontrol.wg.WgEgress.INSTANCE.getLastError();
-        if (!TextUtils.isEmpty(error))
-            return getString(R.string.summary_wg_status_blocked, error);
-
-        if (net.kollnig.missioncontrol.wg.WgEgress.INSTANCE.isRunning()) {
-            // The engine being up is not the same as a working tunnel:
-            // WireGuard handshakes lazily on the first packet, so "running"
-            // can mean "no peer has ever answered". Only claim "Connected"
-            // once an actual handshake has completed; otherwise the user sees
-            // "Connected" even with a wrong endpoint until traffic fails.
-            Long handshake = net.kollnig.missioncontrol.wg.WgEgress.INSTANCE.latestHandshakeMillisOrNull();
-            if (handshake != null && handshake > 0)
-                return getString(R.string.summary_wg_status_connected);
-            return getString(R.string.summary_wg_status_handshaking);
-        }
-
-        return getString(R.string.summary_wg_status_starting);
+        return VpnStatus.summary(this, prefs);
     }
 
     private void updateWireGuardStatus() {
