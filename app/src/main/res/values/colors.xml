@@ -42,6 +42,7 @@
     <color name="m3_surface_container_highest">#DEE3E9</color>
     <color name="m3_outline">#72787F</color>
     <color name="m3_outline_variant">#C2C7CE</color>
+    <color name="m3_on_primary">#FFFFFF</color>
     <color name="m3_on_secondary">#FFFFFF</color>
     <color name="m3_secondary_container">#FFCDD2</color>
     <color name="m3_on_secondary_container">#410006</color>
