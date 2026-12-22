@@ -38,6 +38,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.Settings;
 import androidx.preference.EditTextPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
@@ -252,6 +253,13 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
             cat_advanced = (PreferenceGroup) screen.findPreference("category_advanced_options");
 
         PreferenceGroup cat_backup = (PreferenceGroup) screen.findPreference("category_backup");
+
+        Preference notifications = screen.findPreference("notification_settings");
+        if (notifications != null)
+            notifications.setOnPreferenceClickListener(pref -> {
+                openNotificationSettings();
+                return true;
+            });
 
         // Handle pause
         Preference pref_pause = screen.findPreference("pause");
@@ -1043,6 +1051,24 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
                 return true;
         }
         return false;
+    }
+
+    private void openNotificationSettings() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            try {
+                startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
+                return;
+            } catch (ActivityNotFoundException | SecurityException ex) {
+                Log.w(TAG, "Notification settings unavailable", ex);
+            }
+        }
+        try {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", getPackageName(), null)));
+        } catch (ActivityNotFoundException | SecurityException ex) {
+            Toast.makeText(this, R.string.msg_notification_settings_unavailable, Toast.LENGTH_LONG).show();
+        }
     }
 
     private CharSequence getWireGuardStatusSummary(SharedPreferences prefs) {

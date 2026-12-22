@@ -3330,7 +3330,7 @@ public class ServiceSinkhole extends VpnService {
             main.putExtra(INTENT_EXTRA_APP_UID, uid);
             PendingIntent pi = PendingIntentCompat.getActivity(this, 0, main, PendingIntent.FLAG_UPDATE_CURRENT);
 
-            NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "notify");
+            NotificationCompat.Builder builder = ApplicationEx.installNotification(this);
             builder.setSmallIcon(R.drawable.ic_rocket_white)
                     .setContentIntent(pi)
                     .addAction(0, getString(R.string.title_activity_detail), pi)

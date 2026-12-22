@@ -66,6 +66,7 @@ public class ApplicationEx extends Application {
     private static final String TAG = "TrackerControl.App";
     private static final String CHANNEL_FOREGROUND = "foreground";
     static final String CHANNEL_NOTIFY = "notify";
+    private static final String CHANNEL_INSTALLS = "installs";
 
     @Override
     protected void attachBaseContext(Context base) {
@@ -303,11 +304,31 @@ public class ApplicationEx extends Application {
         nm.createNotificationChannel(foregroundChannel(this));
         nm.createNotificationChannel(notifyChannel(this));
 
-        NotificationChannel access = new NotificationChannel("access", getString(R.string.channel_access),
-                NotificationManager.IMPORTANCE_DEFAULT);
-        access.setSound(null, Notification.AUDIO_ATTRIBUTES_DEFAULT);
-        access.setBypassDnd(true);
-        nm.createNotificationChannel(access);
+        createInstallChannel(this, nm);
+        if (nm.getNotificationChannel("access") != null)
+            nm.deleteNotificationChannel("access");
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    static void createInstallChannel(Context context, NotificationManager nm) {
+        // Inherit a mute on upgrade, but keep the two channels independent afterwards.
+        NotificationChannel previous = nm.getNotificationChannel(CHANNEL_INSTALLS);
+        if (previous == null)
+            previous = nm.getNotificationChannel(CHANNEL_NOTIFY);
+        NotificationChannel installs = new NotificationChannel(CHANNEL_INSTALLS,
+                context.getString(R.string.channel_installs),
+                previous == null ? NotificationManager.IMPORTANCE_DEFAULT : previous.getImportance());
+        installs.setSound(null, Notification.AUDIO_ATTRIBUTES_DEFAULT);
+        nm.createNotificationChannel(installs);
+    }
+
+    public static NotificationCompat.Builder installNotification(Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager nm = context.getSystemService(NotificationManager.class);
+            if (nm.getNotificationChannel(CHANNEL_INSTALLS) == null)
+                createInstallChannel(context, nm);
+        }
+        return new NotificationCompat.Builder(context, CHANNEL_INSTALLS);
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -321,7 +342,7 @@ public class ApplicationEx extends Application {
     @RequiresApi(Build.VERSION_CODES.O)
     private static NotificationChannel notifyChannel(Context context) {
         NotificationChannel notify = new NotificationChannel(CHANNEL_NOTIFY,
-                context.getString(R.string.channel_notify), NotificationManager.IMPORTANCE_DEFAULT);
+                context.getString(R.string.channel_warnings), NotificationManager.IMPORTANCE_DEFAULT);
         notify.setSound(null, Notification.AUDIO_ATTRIBUTES_DEFAULT);
         notify.setBypassDnd(true);
         return notify;

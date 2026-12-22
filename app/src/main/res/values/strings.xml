@@ -8,8 +8,11 @@
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl is also available for iOS</a></string>
 
     <string name="channel_foreground">Running services</string>
-    <string name="channel_notify">General notifications</string>
-    <string name="channel_access">Access notifications</string>
+    <string name="channel_warnings">Warnings and errors</string>
+    <string name="channel_installs">New app installations</string>
+    <string name="setting_notifications">Notifications</string>
+    <string name="summary_notifications">Choose which notifications to show in Android settings</string>
+    <string name="msg_notification_settings_unavailable">Could not open Android notification settings.</string>
 
     <string name="menu_search">Search for app</string>
     <string name="menu_filter">Filter apps</string>
