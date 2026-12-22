@@ -88,6 +88,7 @@ import net.kollnig.missioncontrol.Common;
 import net.kollnig.missioncontrol.LocalNetworkAccess;
 import net.kollnig.missioncontrol.R;
 import net.kollnig.missioncontrol.TimelineFragment;
+import net.kollnig.missioncontrol.data.BlockingMode;
 import net.kollnig.missioncontrol.data.Tracker;
 import net.kollnig.missioncontrol.data.TrackerList;
 import net.kollnig.missioncontrol.vpn.VpnFragment;
@@ -473,10 +474,6 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         bottomNav.setSelectedItemId(initialTab);
         selectTab(initialTab);
 
-        // Disabled warning
-        TextView tvDisabled = findViewById(R.id.tvDisabled);
-        tvDisabled.setVisibility(enabled ? View.GONE : View.VISIBLE);
-
         // Notification permissions
         TextView tvNotifications = findViewById(R.id.tvNotifications);
         tvNotifications.setVisibility(View.GONE);
@@ -625,6 +622,12 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
             return;
         }
 
+        int mode = BlockingMode.isMinimalMode(this) ? R.string.blocking_mode_minimal
+                : BlockingMode.isStrictMode(this) ? R.string.blocking_mode_strict : R.string.blocking_mode_standard;
+        TextView heading = findViewById(R.id.app_default_mode);
+        heading.setText(getString(R.string.apps_default_mode, getString(mode)));
+        boolean enabled = PreferenceManager.getDefaultSharedPreferences(this).getBoolean("enabled", false);
+        findViewById(R.id.tvDisabled).setVisibility(enabled ? View.GONE : View.VISIBLE);
         DatabaseHelper.getInstance(this).addAccessChangedListener(accessChangedListener);
         if (adapter != null)
             adapter.notifyDataSetChanged();
@@ -653,10 +656,8 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         // not blocked and a pinned resolver works fine.
         TextView tvPrivateDns = findViewById(R.id.tvPrivateDns);
         if (tvPrivateDns != null) {
-            boolean vpnEnabled = PreferenceManager.getDefaultSharedPreferences(this)
-                    .getBoolean("enabled", false);
             tvPrivateDns.setVisibility(
-                    vpnEnabled && Util.isPrivateDnsBlocked(this) ? View.VISIBLE : View.GONE);
+                    enabled && Util.isPrivateDnsBlocked(this) ? View.VISIBLE : View.GONE);
         }
         refreshPrivateDnsBypassBanner();
         updateResearchModeNotice();
@@ -1006,9 +1007,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
             // Get enabled
             boolean enabled = prefs.getBoolean(name, false);
 
-            // Display disabled warning
-            TextView tvDisabled = findViewById(R.id.tvDisabled);
-            tvDisabled.setVisibility(enabled ? View.GONE : View.VISIBLE);
+            findViewById(R.id.tvDisabled).setVisibility(enabled ? View.GONE : View.VISIBLE);
 
             // Check switch state
             MaterialSwitch swEnabled = getSupportActionBar().getCustomView().findViewById(R.id.swEnabled);

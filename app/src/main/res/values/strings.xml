@@ -349,7 +349,7 @@
     <string name="msg_sure">Are you sure?</string>
     <string name="msg_started">Looking for trackers…</string>
     <string name="msg_waiting">Waiting for event</string>
-    <string name="msg_disabled">Use the switch above to enable TrackerControl.</string>
+    <string name="msg_disabled">TrackerControl is off. Showing saved rules.</string>
     <string name="msg_revoked">TrackerControl was disconnected, likely by another VPN app or the system. Tap to reconnect.</string>
     <string name="msg_installed">Problems with %1$s?</string>
     <string name="msg_installed_description">Allow app to contact companies</string>
@@ -498,12 +498,12 @@ Your internet traffic is not being sent to a remote VPN server.</string>
     <string name="accessibility_tracker_blocking_enabled">Tracker blocking enabled</string>
     <string name="accessibility_tracker_blocking_disabled">Tracker blocking disabled</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">contacted %d company last week</item>
-        <item quantity="other">contacted %d companies last week</item>
+        <item quantity="one">%d company in the last 7 days</item>
+        <item quantity="other">%d companies in the last 7 days</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">contacted %d company all time</item>
-        <item quantity="other">contacted %d companies all time</item>
+        <item quantity="one">%d company all time</item>
+        <item quantity="other">%d companies all time</item>
     </plurals>
     
     <string name="confirm_ipinfo_title">Retrieve organisation info?</string>
@@ -648,6 +648,12 @@ Sincerely,\n\n]]></string>
     <string name="app_route_unavailable_partial_routes">Your remote VPN does not carry all traffic (its AllowedIPs is not a full tunnel). Per-app routing needs a full tunnel, because routes are shared by every app.</string>
 
     <!-- Per-app protection state -->
+    <string name="apps_default_mode">Default: %1$s</string>
+    <string name="apps_exceptions">Tap this icon to see app-specific rules.</string>
+    <string name="app_custom_tracker_rules">Custom tracker rules</string>
+    <string name="app_exception_description">%1$s · %2$s</string>
+    <string name="app_bypasses_trackercontrol">Bypasses TrackerControl</string>
+    <string name="app_protection_paused">Protection paused</string>
     <string name="app_state_heading">Blocking mode</string>
     <string name="app_state_title_minimal">Minimal blocking</string>
     <string name="app_state_title_standard">Standard blocking</string>

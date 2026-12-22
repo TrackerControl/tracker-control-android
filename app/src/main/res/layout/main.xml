@@ -126,6 +126,7 @@
 
         <LinearLayout
             android:id="@+id/llApps"
+            android:background="@color/screen_background"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
@@ -138,22 +139,49 @@
             android:paddingTop="@dimen/activity_vertical_margin">
 
             <LinearLayout
-                android:visibility="gone"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="12dp">
+
                 <TextView
-                    android:gravity="center_horizontal"
-                    android:id="@+id/tvDisabled"
-                    android:layout_width="match_parent"
+                    android:id="@+id/app_default_mode"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:padding="8dp"
-                    android:paddingStart="?listPreferredItemPaddingLeft"
-                    android:paddingEnd="?listPreferredItemPaddingRight"
-                    android:text="@string/msg_disabled"
-                    android:textAppearance="@style/TextMedium"
-                    android:textColor="?attr/colorOff"
+                    android:layout_marginEnd="8dp"
+                    android:textAppearance="@style/TextSmall"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:id="@+id/tvDisabled"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:textAlignment="viewEnd"
+                    android:text="@string/timeline_empty_disabled_title"
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                    android:textColor="?android:attr/textColorPrimary"
                     android:visibility="gone" />
             </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="6dp"
+                app:drawableStartCompat="@drawable/ic_rule_exception"
+                app:drawableTint="?android:attr/textColorPrimary"
+                android:drawablePadding="8dp"
+                android:gravity="center_vertical"
+                android:text="@string/apps_exceptions"
+                android:textAppearance="@style/TextSmall"
+                android:textColor="?android:attr/textColorSecondary" />
 
             <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
                 android:id="@+id/swipeRefresh"
@@ -163,6 +191,8 @@
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvApplication"
+                    android:padding="12dp"
+                    android:clipToPadding="false"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scrollbarStyle="insideOverlay"

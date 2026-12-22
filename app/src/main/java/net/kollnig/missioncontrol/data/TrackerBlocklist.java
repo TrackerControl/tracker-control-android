@@ -189,6 +189,15 @@ public class TrackerBlocklist extends UidKeyedStore<Set<String>> {
         return blockmap.containsKey(uid);
     }
 
+    /** Standard mode allows Content by default. Strict mode has no default exceptions. */
+    public synchronized boolean hasCustomRules(int uid, boolean strictBlocking) {
+        Set<String> allowed = blockmap.get(uid);
+        if (allowed == null)
+            return false;
+        return strictBlocking ? !allowed.isEmpty()
+                : allowed.size() != 1 || !allowed.contains(NECESSARY_CATEGORY);
+    }
+
     public synchronized boolean ensureDefaults(int uid, boolean strictBlocking) {
         if (blockmap.containsKey(uid))
             return false;
