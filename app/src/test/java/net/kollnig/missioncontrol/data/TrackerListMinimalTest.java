@@ -75,6 +75,23 @@ public class TrackerListMinimalTest {
     }
 
     @Test
+    public void mailExceptionStillHonorsAnExplicitHostsFileEntry() {
+        assertNull(TrackerList.findTracker("imap.gmail.com"));
+        assertNotNull(TrackerList.findTracker("gmail.com"));
+
+        ServiceSinkhole.mapHostsBlocked.put("imap.gmail.com", true);
+        assertEquals("imap.gmail.com", TrackerList.findTracker("imap.gmail.com").getName());
+        assertEquals("imap.gmail.com", TrackerList.findResolvedTracker(
+                "imap.gmail.com", "2mdn.net", false).second);
+        assertNull(TrackerList.findResolvedTracker("imap.gmail.com", "2mdn.net", true).first);
+        assertNull(TrackerList.findMinimalTracker("imap.gmail.com"));
+
+        ServiceSinkhole.mapHostsBlocked.remove("imap.gmail.com");
+        assertNull(TrackerList.findTracker("imap.gmail.com"));
+        assertNull(TrackerList.findResolvedTracker("imap.gmail.com", "2mdn.net", false).first);
+    }
+
+    @Test
     public void minimalModeDetectsWithEveryListButKeepsTheDdgMapForBlocking() {
         switchToMinimalMode();
 

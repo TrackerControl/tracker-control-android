@@ -1116,7 +1116,7 @@ public class ServiceSinkhole extends VpnService {
                             originalDname = dname;
 
                             String aname = lookup.getString(lookup.getColumnIndexOrThrow("aname"));
-                            Pair<Tracker, String> p = getDecloakedTracker(dname, aname);
+                            Pair<Tracker, String> p = TrackerList.findResolvedTracker(dname, aname, false);
 
                             if (foundTracker.first == NO_TRACKER
                                     && p.first != null) { // store found tracker
@@ -1195,24 +1195,7 @@ public class ServiceSinkhole extends VpnService {
                     aname = lookup.getString(lookup.getColumnIndexOrThrow("aname"));
                 lookup.close();
             }
-            return getDecloakedTracker(qname, aname);
-        }
-
-        private Pair<Tracker, String> getDecloakedTracker(String qname, String aname) {
-            String foundDname = null;
-            Tracker t = TrackerList.findTracker(qname);
-
-            if (t != null) {
-                foundDname = qname;
-            } else { // DNS uncloaking
-                if (aname != null) {
-                    t = TrackerList.findTracker(aname);
-                    if (t != null)
-                        foundDname = aname;
-                }
-            }
-
-            return new Pair<>(t, foundDname);
+            return TrackerList.findResolvedTracker(qname, aname, false);
         }
 
         private void usage(Usage usage) {
@@ -2437,11 +2420,9 @@ public class ServiceSinkhole extends VpnService {
                 result.questions.add(question);
                 // All targets from a resolution retain its original question.
                 // A benign target within it is not an independent shared host.
-                if (TrackerList.findTracker(question) != null
-                        || (target != null && TrackerList.findTracker(target) != null))
+                if (TrackerList.findResolvedTracker(question, target, false).first != null)
                     result.trackerQuestions.add(question);
-                if (TrackerList.findMinimalTracker(question) != null
-                        || (target != null && TrackerList.findMinimalTracker(target) != null))
+                if (TrackerList.findResolvedTracker(question, target, true).first != null)
                     result.minimalTrackerQuestions.add(question);
             }
             cursor.moveToPosition(-1);
@@ -2738,30 +2719,21 @@ public class ServiceSinkhole extends VpnService {
                         // Check tracker
                         String aname = lookup.getString(lookup.getColumnIndexOrThrow("aname"));
                         String qname = lookup.getString(lookup.getColumnIndexOrThrow("qname"));
-                        String candidateDname = qname;
-                        Tracker candidateTracker = TrackerList.findTracker(qname);
+                        Pair<Tracker, String> candidate =
+                                TrackerList.findResolvedTracker(qname, aname, false);
+                        Tracker candidateTracker = candidate.first;
+                        String candidateDname = candidate.second;
 
                         if (dname == null && qname != null)
                             dname = qname;
 
-                        // If no tracker found, try DNS uncloaking
-                        if (candidateTracker == null
-                                && aname != null) {
-                            candidateTracker = TrackerList.findTracker(aname);
-
-                            if (candidateTracker != null) {
-                                candidateDname = aname;
-                                Log.d(TAG, "Uncloaked: " + qname + " -> " + aname);
-                            }
-                        }
+                        if (candidateTracker != null && !Objects.equals(qname, candidateDname))
+                            Log.d(TAG, "Uncloaked: " + qname + " -> " + aname);
 
                         // Resolve the DDG verdict here, while both names are in
                         // hand: a later lookup by the cached hostname alone would
                         // miss a DDG match on an uncloaked CNAME target.
-                        Tracker candidateMinimal = qname == null
-                                ? null : TrackerList.findMinimalTracker(qname);
-                        if (candidateMinimal == null && aname != null)
-                            candidateMinimal = TrackerList.findMinimalTracker(aname);
+                        Tracker candidateMinimal = TrackerList.findResolvedTracker(qname, aname, true).first;
 
                         if (candidateMinimal != null) {
                             sawMinimalTrackerEvidence = true;
