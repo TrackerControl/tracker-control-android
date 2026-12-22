@@ -115,6 +115,9 @@ import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParserFactory;
 
 public class ActivitySettings extends AppCompatActivity implements SharedPreferences.OnSharedPreferenceChangeListener, PreferenceFragmentCompat.OnPreferenceStartScreenCallback {
+    /** Opens the blocking mode choice straight away, for shortcuts from other screens. */
+    static final String EXTRA_CHOOSE_BLOCKING_MODE = "ChooseBlockingMode";
+
     private static final String TAG = "TrackerControl.Settings";
 
     private boolean running = false;
@@ -170,11 +173,20 @@ public class ActivitySettings extends AppCompatActivity implements SharedPrefere
         });
 
         getSupportFragmentManager().registerFragmentLifecycleCallbacks(new FragmentManager.FragmentLifecycleCallbacks() {
+            private boolean chooseBlockingMode = savedInstanceState == null
+                    && getIntent().getBooleanExtra(EXTRA_CHOOSE_BLOCKING_MODE, false);
+
             @Override
             public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
                 super.onFragmentResumed(fm, f);
                 if (f instanceof FragmentSettings) {
                     configurePreferences();
+                    if (chooseBlockingMode) {
+                        chooseBlockingMode = false;
+                        Preference mode = ((FragmentSettings) f).findPreference("blocking_mode");
+                        if (mode != null && mode.isEnabled())
+                            ((FragmentSettings) f).onDisplayPreferenceDialog(mode);
+                    }
                 }
             }
         }, false);

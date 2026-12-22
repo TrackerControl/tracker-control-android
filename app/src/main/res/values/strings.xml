@@ -648,7 +648,8 @@ Sincerely,\n\n]]></string>
     <string name="app_route_unavailable_partial_routes">Your remote VPN does not carry all traffic (its AllowedIPs is not a full tunnel). Per-app routing needs a full tunnel, because routes are shared by every app.</string>
 
     <!-- Per-app protection state -->
-    <string name="apps_default_mode">Default: %1$s</string>
+    <string name="apps_default_mode">Default blocking: %1$s</string>
+    <string name="apps_change_default_mode">change the default blocking mode</string>
     <string name="apps_exceptions">Tap this icon to see app-specific rules.</string>
     <string name="app_custom_tracker_rules">Custom tracker rules</string>
     <string name="app_exception_description">%1$s · %2$s</string>
