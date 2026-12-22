@@ -25,11 +25,11 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.MutableState
@@ -44,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -117,7 +118,8 @@ internal fun BlocklistsScreenContent(
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+            .background(screenBackground()),
+        containerColor = screenBackground(),
         contentWindowInsets = WindowInsets.safeDrawing,
         floatingActionButton = {
             FloatingActionButton(
@@ -218,10 +220,12 @@ private fun BlocklistsList(
             items = rows,
             key = { _, row -> row.uuid }
         ) { index, row ->
-            BlocklistListItem(row, callbacks, enabled)
+            Column(Modifier.groupRow(first = index == 0, last = index == rows.lastIndex)) {
+                BlocklistListItem(row, callbacks, enabled)
+            }
             if (index < rows.lastIndex) {
                 HorizontalDivider(
-                    modifier = Modifier.testTag("blocklist-divider"),
+                    modifier = Modifier.padding(horizontal = 28.dp).testTag("blocklist-divider"),
                     color = MaterialTheme.colorScheme.outlineVariant
                 )
             }
@@ -236,9 +240,11 @@ private fun BlocklistListItem(
     enabled: Boolean
 ) {
     ListItem(
+        colors = ListItemDefaults.colors(containerColor = rowSurface()),
         headlineContent = {
             Text(
                 text = row.url,
+                fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodyLarge
@@ -270,17 +276,12 @@ private fun BlocklistListItem(
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Switch(
+                CompactSwitch(
                     checked = row.enabled,
                     enabled = enabled,
-                    onCheckedChange = { enabled ->
-                        callbacks.onEnabledChanged(row.uuid, enabled)
-                    },
-                    modifier = Modifier
-                        .testTag("blocklist-switch-${row.uuid}")
-                        .semantics {
-                            contentDescription = row.enableContentDescription
-                        }
+                    onCheckedChange = { callbacks.onEnabledChanged(row.uuid, it) },
+                    modifier = Modifier.testTag("blocklist-switch-${row.uuid}"),
+                    contentDescription = row.enableContentDescription
                 )
                 IconButton(
                     onClick = { callbacks.onDelete(row.uuid) },

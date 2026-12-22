@@ -1,5 +1,5 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
-    <PreferenceCategory
+    <PreferenceCategory android:layout="@layout/settings_heading"
         android:key="category_options"
         android:title="@string/setting_options">
         <ListPreference
@@ -21,7 +21,7 @@
             android:title="@string/setting_call" />
     </PreferenceCategory>
 
-    <PreferenceCategory
+    <PreferenceCategory android:layout="@layout/settings_heading"
         android:key="category_backup"
         android:title="@string/setting_backup">
         <Preference
@@ -32,13 +32,13 @@
             android:title="@string/setting_import" />
     </PreferenceCategory>
 
-    <PreferenceCategory
+    <PreferenceCategory android:layout="@layout/settings_heading"
         android:title="@string/setting_further_options">
 
     <PreferenceScreen
         android:key="screen_advanced_options"
         android:title="@string/setting_advanced_options">
-        <PreferenceCategory
+        <PreferenceCategory android:layout="@layout/settings_heading"
             android:key="category_advanced_options"
             android:title="@string/setting_advanced_options">
             <EditTextPreference
@@ -195,7 +195,7 @@
     <PreferenceScreen
         android:key="screen_wireguard"
         android:title="@string/setting_wireguard">
-        <PreferenceCategory
+        <PreferenceCategory android:layout="@layout/settings_heading"
             android:key="category_wireguard"
             android:title="@string/setting_wireguard">
             <Preference
@@ -233,7 +233,7 @@
     <PreferenceScreen
         android:key="screen_development"
         android:title="Development">
-        <PreferenceCategory
+        <PreferenceCategory android:layout="@layout/settings_heading"
             android:key="category_development"
             android:title="Development">
             <ListPreference

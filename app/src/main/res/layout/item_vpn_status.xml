@@ -2,7 +2,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="8dp"
+    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@color/row_surface"
+    app:strokeWidth="0dp"
     app:cardUseCompatPadding="false">
 
     <LinearLayout
@@ -11,9 +13,9 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="12dp"
-        android:paddingTop="18dp"
+        android:paddingTop="10dp"
         android:paddingEnd="12dp"
-        android:paddingBottom="18dp">
+        android:paddingBottom="10dp">
 
         <TextView
             android:id="@+id/vpnStatusFlag"
@@ -27,7 +29,7 @@
             android:id="@+id/vpnStatusText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -36,16 +38,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:text="@string/vpn_status_disconnected"
-                android:textAppearance="@style/TextTitle" />
+                android:textAppearance="@style/TextMedium"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/vpnStatusSummary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:textAppearance="@style/TextSmall"
                 android:textColor="?attr/colorOff"
                 android:visibility="gone" />
@@ -64,6 +67,7 @@
 
         <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/vpnEnabledSwitch"
+            android:minHeight="48dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@string/vpn_enabled_switch_description" />

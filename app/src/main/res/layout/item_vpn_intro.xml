@@ -1,22 +1,23 @@
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="8dp"
-    app:cardCornerRadius="8dp"
-    app:cardUseCompatPadding="false">
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="18dp">
+        android:layout_marginTop="12dp"
+        android:background="@drawable/group_surface"
+        android:padding="16dp"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/vpnIntroTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/vpn_intro_title"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
             android:textAppearance="@style/TextMedium" />
 
         <TextView
@@ -25,14 +26,26 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/vpn_intro_body"
+            android:lineSpacingExtra="2dp"
+            android:textColor="?android:attr/textColorSecondary"
             android:textAppearance="@style/TextSmall" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/group_surface"
+        android:padding="16dp"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/vpnIntroMullvadTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
             android:text="@string/vpn_intro_mullvad_title"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
             android:textAppearance="@style/TextMedium" />
 
         <TextView
@@ -41,6 +54,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/vpn_intro_mullvad_body"
+            android:lineSpacingExtra="2dp"
+            android:textColor="?android:attr/textColorSecondary"
             android:textAppearance="@style/TextSmall" />
 
         <LinearLayout
@@ -51,25 +66,35 @@
 
             <Button
                 android:id="@+id/vpnIntroMullvadAccountAction"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
+                style="@style/TrackerProviderAction"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/vpn_get_mullvad_account" />
 
             <Button
                 android:id="@+id/vpnIntroMullvadAction"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
+                style="@style/TrackerProviderAction"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/vpn_enter_mullvad_account" />
         </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/group_surface"
+        android:padding="16dp"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/vpnIntroIvpnTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
             android:text="@string/vpn_intro_ivpn_title"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
             android:textAppearance="@style/TextMedium" />
 
         <TextView
@@ -78,6 +103,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/vpn_intro_ivpn_body"
+            android:lineSpacingExtra="2dp"
+            android:textColor="?android:attr/textColorSecondary"
             android:textAppearance="@style/TextSmall" />
 
         <LinearLayout
@@ -88,25 +115,35 @@
 
             <Button
                 android:id="@+id/vpnIntroIvpnAccountAction"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
+                style="@style/TrackerProviderAction"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/vpn_get_ivpn_account" />
 
             <Button
                 android:id="@+id/vpnIntroIvpnAction"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
+                style="@style/TrackerProviderAction"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/vpn_enter_ivpn_account" />
         </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/group_surface"
+        android:padding="16dp"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/vpnIntroProtonTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
             android:text="@string/vpn_intro_proton_title"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
             android:textAppearance="@style/TextMedium" />
 
         <TextView
@@ -115,22 +152,34 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/vpn_intro_proton_body"
+            android:lineSpacingExtra="2dp"
+            android:textColor="?android:attr/textColorSecondary"
             android:textAppearance="@style/TextSmall" />
 
         <Button
             android:id="@+id/vpnIntroProtonAction"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
+            style="@style/TrackerProviderAction"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/setting_wg_proton_setup" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/group_surface"
+        android:padding="16dp"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/vpnIntroWireGuardTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
             android:text="@string/vpn_intro_wireguard_title"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
             android:textAppearance="@style/TextMedium" />
 
         <TextView
@@ -139,14 +188,16 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/vpn_intro_wireguard_body"
+            android:lineSpacingExtra="2dp"
+            android:textColor="?android:attr/textColorSecondary"
             android:textAppearance="@style/TextSmall" />
 
         <Button
             android:id="@+id/vpnIntroWireGuardAction"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
+            style="@style/TrackerProviderAction"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/vpn_import_wireguard_profile" />
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</LinearLayout>
