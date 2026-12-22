@@ -71,6 +71,10 @@
     <string name="feed_allowed_by_you">Allowed by you</string>
     <string name="feed_allowed_shared_ip">Allowed · shared IP</string>
     <string name="feed_monitored">Monitored</string>
+    <string name="show_tracker_hosts">Show hostnames</string>
+    <string name="hide_tracker_hosts">Hide hostnames</string>
+    <string name="show_blocking_help">Show blocking explanation</string>
+    <string name="hide_blocking_help">Hide blocking explanation</string>
     <string name="feed_company_expanded">Expanded</string>
     <string name="feed_company_collapsed">Collapsed</string>
     <string name="feed_essential_explainer">Needed by apps — allowed so %s keeps working</string>

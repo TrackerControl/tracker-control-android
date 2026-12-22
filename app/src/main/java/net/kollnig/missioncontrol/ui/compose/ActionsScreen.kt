@@ -75,7 +75,7 @@ internal fun DataRightsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(screenBackground())
             .verticalScroll(rememberScrollState())
             .padding(bottom = 16.dp)
     ) {
@@ -93,8 +93,6 @@ internal fun DataRightsScreen(
                 onClick = { onAction(R.id.btnReqDeletion) }
             )
         }
-
-        SectionDivider()
 
         DataRightsSection(
             title = stringResource(R.string.contacts),
@@ -116,7 +114,6 @@ internal fun DataRightsScreen(
         }
 
         if (showAdSettings) {
-            SectionDivider()
             DataRightsSection(
                 title = stringResource(R.string.personalised_ads),
                 description = stringResource(R.string.personalised_ads_description),
@@ -149,19 +146,19 @@ private fun DataRightsSection(
     illustration: Int,
     actions: @Composable () -> Unit
 ) {
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Column(modifier = Modifier.fillMaxWidth().padding(top = 12.dp).groupRow()) {
         DetailsSectionHeading(text = title)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 16.dp),
+                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = description,
                 modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Image(
@@ -171,16 +168,10 @@ private fun DataRightsSection(
                 contentScale = ContentScale.Fit
             )
         }
-        Column(modifier = Modifier.fillMaxWidth()) {
-            actions()
-        }
+        HorizontalDivider(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+        )
+        actions()
     }
-}
-
-@Composable
-private fun SectionDivider() {
-    HorizontalDivider(
-        color = MaterialTheme.colorScheme.outlineVariant,
-        thickness = 1.dp
-    )
 }

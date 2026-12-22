@@ -6,6 +6,9 @@
  */
 package net.kollnig.missioncontrol.ui.compose
 
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -248,7 +251,10 @@ class TrackersScreenTest {
 
         val block = hasContentDescription(blockLabel("Example Analytics"))
         scrollTo(block)
-        composeRule.onNode(block).assertIsOn().performClick()
+        composeRule.onNode(block)
+            .assertWidthIsAtLeast(48.dp)
+            .assertHeightIsAtLeast(48.dp)
+            .assertIsOn().performClick()
         composeRule.runOnIdle {
             assertEquals("example-analytics" to false, callbacks.companyToggle)
             assertNull(callbacks.companyClicked)

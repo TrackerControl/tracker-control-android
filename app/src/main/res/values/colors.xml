@@ -32,4 +32,6 @@
     <style name="TrackerControlBottomNavActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/bottom_nav_active_indicator</item>
     </style>
+    <color name="screen_background">#E6EAEF</color>
+    <color name="row_surface">#FFFFFF</color>
 </resources>

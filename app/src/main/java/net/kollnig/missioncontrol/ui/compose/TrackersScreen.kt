@@ -6,13 +6,6 @@
  */
 package net.kollnig.missioncontrol.ui.compose
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -24,45 +17,41 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.kollnig.missioncontrol.R
 
 private val TrackerContentStartPadding = 44.dp
-private val GroupBottom = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
-
-@Composable
-private fun rowSurface() = if (MaterialTheme.colorScheme.background.luminance() > 0.5f)
-    Color.White else MaterialTheme.colorScheme.surfaceVariant
-
 /** Immutable presentation state calculated by the Java tracker controller. */
 data class TrackersScreenModel(
     val browserWarning: Boolean,
@@ -186,7 +175,7 @@ private fun TrackersList(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(if (MaterialTheme.colorScheme.background.luminance() > 0.5f) Color(0xFFF3F5F6) else MaterialTheme.colorScheme.background)
+            .background(screenBackground())
     ) {
         item(key = "header") {
             TrackersHeader(
@@ -255,7 +244,10 @@ private fun TrackersHeader(
         )
         Row(
             modifier = Modifier.fillMaxWidth()
-                .clickable(role = Role.Button) { help.value = !help.value }
+                .clickable(
+                    role = Role.Button,
+                    onClickLabel = stringResource(if (help.value) R.string.hide_blocking_help else R.string.show_blocking_help)
+                ) { help.value = !help.value }
                 .semantics { stateDescription = helpState }
                 .padding(horizontal = 20.dp)
                 .heightIn(min = 52.dp),
@@ -412,7 +404,7 @@ private fun TrackerSectionRow(
                 )
             }
         }
-        TrackerSwitch(
+        CompactSwitch(
             checked = row.switchChecked,
             category = true,
             enabled = row.switchEnabled,
@@ -434,7 +426,11 @@ private fun TrackerCompanyRow(
             .padding(horizontal = 12.dp)
             .clip(if (row.showDivider) RectangleShape else GroupBottom)
             .background(rowSurface())
-            .clickable(onClick = onClick)
+            .clickable(
+                role = Role.Button,
+                onClickLabel = stringResource(if (row.expanded) R.string.hide_tracker_hosts else R.string.show_tracker_hosts),
+                onClick = onClick
+            )
             .semantics {
                 stateDescription = if (row.expanded) row.expandedDescription else row.collapsedDescription
             }
@@ -470,7 +466,7 @@ private fun TrackerCompanyRow(
                 )
             }
             if (row.showBlockSwitch) {
-                TrackerSwitch(
+                CompactSwitch(
                     checked = row.statusBlocked,
                     enabled = row.blockSwitchEnabled,
                     contentDescription = row.blockSwitchLabel,
@@ -516,38 +512,6 @@ private fun TrackerCompanyRow(
                 thickness = 1.dp
             )
         }
-    }
-}
-
-@Composable
-private fun TrackerSwitch(
-    checked: Boolean,
-    enabled: Boolean,
-    contentDescription: String,
-    onCheckedChange: (Boolean) -> Unit,
-    category: Boolean = false
-) {
-    // Scale only the visual control. The whole target remains at least 48 dp.
-    Box(
-        modifier = Modifier
-            .size(width = 52.dp, height = 48.dp)
-            .toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
-            .semantics { this.contentDescription = contentDescription },
-        contentAlignment = Alignment.Center
-    ) {
-        Switch(
-            modifier = Modifier.scale(if (category) 0.78f else 0.65f),
-            checked = checked,
-            onCheckedChange = null,
-            enabled = enabled,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
-                checkedTrackColor = MaterialTheme.colorScheme.secondary,
-                uncheckedThumbColor = rowSurface(),
-                uncheckedTrackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.44f),
-                uncheckedBorderColor = Color.Transparent
-            )
-        )
     }
 }
 
