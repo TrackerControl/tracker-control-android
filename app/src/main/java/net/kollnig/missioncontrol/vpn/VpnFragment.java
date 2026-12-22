@@ -49,6 +49,7 @@ import net.kollnig.missioncontrol.R;
 import net.kollnig.missioncontrol.wg.IvpnProfileGenerator;
 import net.kollnig.missioncontrol.wg.MullvadProfileGenerator;
 import net.kollnig.missioncontrol.wg.WgConfigParser;
+import net.kollnig.missioncontrol.wg.WgEgress;
 import net.kollnig.missioncontrol.wg.WgProfileManager;
 
 import org.json.JSONException;
@@ -75,6 +76,10 @@ public class VpnFragment extends Fragment implements SharedPreferences.OnSharedP
     private VpnAdapter adapter;
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final Runnable statusListener = () -> mainHandler.post(() -> {
+        if (isResumed())
+            adapter.notifyItemChanged(0);
+    });
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final List<VpnCountry> mullvadCountryCache = new ArrayList<>();
     private final List<VpnCountry> ivpnCountryCache = new ArrayList<>();
@@ -136,6 +141,7 @@ public class VpnFragment extends Fragment implements SharedPreferences.OnSharedP
     @Override
     public void onResume() {
         super.onResume();
+        WgEgress.INSTANCE.addStateListener(statusListener);
         prefs.registerOnSharedPreferenceChangeListener(this);
         refreshUi();
     }
@@ -143,6 +149,7 @@ public class VpnFragment extends Fragment implements SharedPreferences.OnSharedP
     @Override
     public void onPause() {
         super.onPause();
+        WgEgress.INSTANCE.removeStateListener(statusListener);
         prefs.unregisterOnSharedPreferenceChangeListener(this);
     }
 
@@ -154,7 +161,8 @@ public class VpnFragment extends Fragment implements SharedPreferences.OnSharedP
 
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
-        if ("wg_enabled".equals(key) ||
+        if ("wg_enabled".equals(key) || "enabled".equals(key) ||
+                WgProfileManager.PREF_WG_CONFIG.equals(key) ||
                 WgProfileManager.PREF_WG_PROFILE.equals(key) ||
                 WgProfileManager.PREF_WG_PROFILES.equals(key) ||
                 PREF_VPN_MODE.equals(key) ||
@@ -1088,31 +1096,21 @@ public class VpnFragment extends Fragment implements SharedPreferences.OnSharedP
                 holder.settings.setOnClickListener(null);
             }
 
-            if (enabled && (activeMullvad || activeIvpn) && !TextUtils.isEmpty(countryName)) {
-                holder.flag.setText(flagEmoji(countryCode));
-                holder.flag.setVisibility(View.VISIBLE);
-                holder.title.setText(countryName);
-                String summary = manager.getProfileSummary(active);
-                holder.summary.setText(TextUtils.isEmpty(summary)
-                        ? (activeIvpn ? getString(R.string.vpn_provider_ivpn) :
-                        getString(R.string.vpn_status_mullvad))
-                        : getString(R.string.vpn_status_relay, summary));
-                holder.summary.setVisibility(TextUtils.isEmpty(holder.summary.getText()) ?
-                        View.GONE : View.VISIBLE);
-            } else if (enabled && active != null) {
-                holder.flag.setText("");
-                holder.flag.setVisibility(View.GONE);
-                holder.title.setText(active.name);
-                String summary = manager.getProfileSummary(active);
-                holder.summary.setText(TextUtils.isEmpty(summary)
-                        ? getString(R.string.vpn_status_wireguard_connected)
-                        : summary);
-                holder.summary.setVisibility(TextUtils.isEmpty(holder.summary.getText()) ?
-                        View.GONE : View.VISIBLE);
+            boolean showCountry = enabled && !TextUtils.isEmpty(countryName);
+            holder.flag.setText(showCountry ? flagEmoji(countryCode) : "");
+            holder.flag.setVisibility(showCountry ? View.VISIBLE : View.GONE);
+            holder.title.setText(enabled ? VpnStatus.summary(requireContext(), prefs)
+                    : getString(R.string.vpn_status_disconnected));
+            if (enabled && active != null) {
+                String name = showCountry ? countryName : active.name;
+                String detail = manager.getProfileSummary(active);
+                if (showCountry)
+                    detail = TextUtils.isEmpty(detail)
+                            ? getString(activeIvpn ? R.string.vpn_provider_ivpn : R.string.vpn_status_mullvad)
+                            : getString(R.string.vpn_status_relay, detail);
+                holder.summary.setText(TextUtils.isEmpty(detail) ? name : name + " · " + detail);
+                holder.summary.setVisibility(View.VISIBLE);
             } else {
-                holder.flag.setText("");
-                holder.flag.setVisibility(View.GONE);
-                holder.title.setText(R.string.vpn_status_disconnected);
                 holder.summary.setText("");
                 holder.summary.setVisibility(View.GONE);
             }
