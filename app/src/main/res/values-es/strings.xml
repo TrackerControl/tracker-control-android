@@ -39,7 +39,8 @@
     <string name="timeline_empty_recording_off_subtitle">«Buscar nuevos rastreadores» está desactivado en los ajustes avanzados. Los rastreadores siguen bloqueados, pero ya no se registran, por lo que esta cronología permanece vacía. Vuelve a activarlo para ver la actividad de los rastreadores.</string>
     <string name="timeline_empty_recording_unavailable_title">Grabación de rastreadores no disponible</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Esta versión de TrackerControl no permite registrar la actividad de los rastreadores. El bloqueo sigue funcionando, pero esta cronología permanecerá vacía.</string>
-    <string name="timeline_open_app">Abrir una aplicación</string>
+    <string name="timeline_open_app">Ir a la pantalla de inicio</string>
+    <string name="timeline_home_unavailable">No se pudo abrir la pantalla de inicio. Cambia a otra aplicación manualmente.</string>
     <string name="timeline_open_settings">Abrir ajustes</string>
     <string name="timeline_hint_tap_entry">¿Una aplicación no funciona? Toca su entrada para ajustar su protección.</string>
     <string name="timeline_hint_dismiss">Entendido</string>

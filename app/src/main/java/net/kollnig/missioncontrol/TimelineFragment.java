@@ -1,5 +1,6 @@
 package net.kollnig.missioncontrol;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -126,10 +127,7 @@ public class TimelineFragment extends Fragment {
 
                     @Override
                     public void onOpenApp() {
-                        Intent home = new Intent(Intent.ACTION_MAIN);
-                        home.addCategory(Intent.CATEGORY_HOME);
-                        home.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        startActivity(home);
+                        openHomeScreen(requireContext());
                     }
 
                     @Override
@@ -222,6 +220,18 @@ public class TimelineFragment extends Fragment {
         intent.putExtra(DetailsActivity.INTENT_EXTRA_APP_PACKAGENAME, packageName);
         intent.putExtra(DetailsActivity.INTENT_EXTRA_APP_UID, uid);
         startActivity(intent);
+    }
+
+    static void openHomeScreen(Context context) {
+        Intent home = new Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_HOME)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            context.startActivity(home);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            android.util.Log.w(TAG, "Cannot open home screen", e);
+            Toast.makeText(context, R.string.timeline_home_unavailable, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void refreshAll() {

@@ -41,7 +41,8 @@
     <string name="timeline_empty_recording_off_subtitle">“Search new trackers” is turned off in Advanced settings. Trackers are still blocked, but they are no longer recorded, so this Timeline stays empty. Turn it back on to see tracker activity again.</string>
     <string name="timeline_empty_recording_unavailable_title">Tracker recording unavailable</string>
     <string name="timeline_empty_recording_unavailable_subtitle">This version of TrackerControl does not expose tracker activity recording. Blocking still works, but this Timeline will stay empty.</string>
-    <string name="timeline_open_app">Open an app</string>
+    <string name="timeline_open_app">Go to home screen</string>
+    <string name="timeline_home_unavailable">Could not open the home screen. Switch to another app manually.</string>
     <string name="timeline_open_settings">Open settings</string>
     <string name="timeline_hint_tap_entry">An app not working? Tap its entry to adjust its protection.</string>
     <string name="timeline_hint_dismiss">Got it</string>
