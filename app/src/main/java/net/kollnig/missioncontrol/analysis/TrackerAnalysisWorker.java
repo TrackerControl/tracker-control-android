@@ -38,6 +38,7 @@ import androidx.work.Data;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
+import eu.faircode.netguard.ApplicationEx;
 import eu.faircode.netguard.PendingIntentCompat;
 import eu.faircode.netguard.Util;
 import net.kollnig.missioncontrol.DetailsActivity;
@@ -152,7 +153,7 @@ public class TrackerAnalysisWorker extends Worker {
         PendingIntent pi = PendingIntentCompat.getActivity(context, uid, main,
                 PendingIntent.FLAG_UPDATE_CURRENT);
 
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, "notify");
+        NotificationCompat.Builder builder = ApplicationEx.installNotification(context);
         builder.setSmallIcon(R.drawable.ic_rocket_white)
                 .setContentIntent(pi)
                 .addAction(0, context.getString(R.string.title_activity_detail), pi)

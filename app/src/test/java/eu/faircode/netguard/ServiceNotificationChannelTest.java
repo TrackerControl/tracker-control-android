@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
+import android.app.Application;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -60,6 +61,34 @@ public class ServiceNotificationChannelTest {
         Notification notification = ReflectionHelpers.callInstanceMethod(service, "getWaitingNotification");
         assertNotNull(notification.getSmallIcon());
         ApplicationEx.ensureTrafficNotificationChannel(service);
+        assertNotNull(ApplicationEx.installNotification(service).build());
+    }
+
+    @Test
+    public void installsAreSeparateFromServiceAndWarnings() {
+        assertEquals("installs", ApplicationEx.installNotification(service).build().getChannelId());
+        assertEquals(NotificationManager.IMPORTANCE_DEFAULT, manager.getNotificationChannel("installs").getImportance());
+        assertNotNull(manager.getNotificationChannel("notify"));
+        assertNotNull(manager.getNotificationChannel("foreground"));
+        assertNull(manager.getNotificationChannel("access"));
+    }
+
+    @Test
+    @Config(application = Application.class)
+    public void firstInstallChannelInheritsOldMute() {
+        manager.createNotificationChannel(new NotificationChannel("notify", "General",
+                NotificationManager.IMPORTANCE_NONE));
+        ApplicationEx.createInstallChannel(service, manager);
+        assertEquals(NotificationManager.IMPORTANCE_NONE, manager.getNotificationChannel("installs").getImportance());
+    }
+
+    @Test
+    public void mutingWarningsLaterDoesNotMuteInstalls() {
+        NotificationChannel warnings = manager.getNotificationChannel("notify");
+        warnings.setImportance(NotificationManager.IMPORTANCE_NONE);
+        manager.createNotificationChannel(warnings);
+        ApplicationEx.createInstallChannel(service, manager);
+        assertEquals(NotificationManager.IMPORTANCE_DEFAULT, manager.getNotificationChannel("installs").getImportance());
     }
 
     @Test
