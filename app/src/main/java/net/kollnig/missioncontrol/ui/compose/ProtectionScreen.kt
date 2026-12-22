@@ -386,6 +386,7 @@ private fun CategoryRow(
             }
         )
         CompactSwitch(
+            blocksWhenChecked = true,
             category = true,
             checked = category.switchChecked,
             enabled = category.switchEnabled,
