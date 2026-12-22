@@ -196,6 +196,7 @@ public class AdapterRule extends RecyclerView.Adapter<AdapterRule.ViewHolder> im
                     && oldRule.expanded == newRule.expanded
                     && oldRule.changed == newRule.changed
                     && oldRule.apply == newRule.apply
+                    && oldRule.tracker_protect == newRule.tracker_protect
                     && oldRule.hosts == newRule.hosts;
         }
     }
@@ -238,6 +239,17 @@ public class AdapterRule extends RecyclerView.Adapter<AdapterRule.ViewHolder> im
     public void onDetachedFromRecyclerView(RecyclerView recyclerView) {
         super.onDetachedFromRecyclerView(recyclerView);
         rv = null;
+    }
+
+    /**
+     * The details screen and pauses write these preferences without rebuilding
+     * the list, so a rebind must not rely on the values the rule was loaded with.
+     */
+    private static void refreshProtection(Context context, Rule rule) {
+        rule.apply = context.getSharedPreferences("apply", Context.MODE_PRIVATE)
+                .getBoolean(rule.packageName, true);
+        rule.tracker_protect = BlockingMode.isTrackerProtectionEnabled(context,
+                context.getSharedPreferences("tracker_protect", Context.MODE_PRIVATE), rule.packageName);
     }
 
     private static int exceptionLabel(Context context, Rule rule, AppProtectionState state) {
@@ -284,6 +296,7 @@ public class AdapterRule extends RecyclerView.Adapter<AdapterRule.ViewHolder> im
 
         // Get rule
         final Rule rule = listFiltered.get(position);
+        refreshProtection(context, rule);
         final InternetBlocklist internetBlocklist = InternetBlocklist.getInstance(context);
         final boolean blockedInternet = internetBlocklist.blockedInternet(rule.uid);
         final SharedPreferences minimalOnlyPrefs =
