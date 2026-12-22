@@ -105,6 +105,7 @@ internal fun CompactSwitch(
     enabled: Boolean,
     contentDescription: String,
     onCheckedChange: (Boolean) -> Unit,
+    blocksWhenChecked: Boolean,
     modifier: Modifier = Modifier,
     category: Boolean = false
 ) {
@@ -115,14 +116,15 @@ internal fun CompactSwitch(
             .semantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.Center
     ) {
+        val scheme = MaterialTheme.colorScheme
         Switch(
             modifier = Modifier.scale(if (category) 0.78f else 0.65f),
             checked = checked,
             onCheckedChange = null,
             enabled = enabled,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
-                checkedTrackColor = MaterialTheme.colorScheme.secondary
+                checkedThumbColor = if (blocksWhenChecked) scheme.onError else scheme.onSecondary,
+                checkedTrackColor = if (blocksWhenChecked) scheme.error else scheme.secondary
             )
         )
     }

@@ -404,6 +404,7 @@ private fun TrackerSectionRow(
             }
         }
         CompactSwitch(
+            blocksWhenChecked = true,
             category = true,
             checked = row.switchChecked,
             enabled = row.switchEnabled,
@@ -466,6 +467,7 @@ private fun TrackerCompanyRow(
             }
             if (row.showBlockSwitch) {
                 CompactSwitch(
+                    blocksWhenChecked = true,
                     checked = row.statusBlocked,
                     enabled = row.blockSwitchEnabled,
                     contentDescription = row.blockSwitchLabel,
