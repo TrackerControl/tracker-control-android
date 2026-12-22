@@ -219,14 +219,23 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
+        // Keep the tabs clear of a camera cutout in landscape.
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.tabContent), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, 0, bars.right, 0);
+            return insets;
+        });
+
         // Apply window insets so the AppBarLayout's colored background extends
         // behind the transparent status bar on API 35+
         AppBarLayout appBar = findViewById(R.id.appbar);
         final int appBarInitialTop = appBar.getPaddingTop();
         ViewCompat.setOnApplyWindowInsetsListener(appBar, (v, insets) -> {
-            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(v.getPaddingLeft(), appBarInitialTop + sysBars.top,
-                    v.getPaddingRight(), v.getPaddingBottom());
+            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(sysBars.left, appBarInitialTop + sysBars.top,
+                    sysBars.right, v.getPaddingBottom());
             return insets;
         });
 
@@ -433,7 +442,8 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         final int bottomNavInitialRight = bottomNav.getPaddingRight();
         final int bottomNavInitialBottom = bottomNav.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(bottomNav, (v, insets) -> {
-            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
             v.setPadding(bottomNavInitialLeft + sysBars.left, bottomNavInitialTop,
                     bottomNavInitialRight + sysBars.right, bottomNavInitialBottom + sysBars.bottom);
             return insets;
@@ -687,7 +697,6 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
 
         int horizontalPadding = getResources().getDimensionPixelSize(
                 R.dimen.activity_horizontal_margin);
-        updateHorizontalPadding(llAppsContent, horizontalPadding);
         updateHorizontalPadding(findViewById(R.id.tvNotifications), horizontalPadding);
         updateHorizontalPadding(findViewById(R.id.tvLocalNetwork), horizontalPadding);
         updateHorizontalPadding(findViewById(R.id.tvPrivateDns), horizontalPadding);

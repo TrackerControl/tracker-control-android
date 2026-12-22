@@ -31,6 +31,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.StrictMode;
@@ -190,6 +192,13 @@ public class ApplicationEx extends Application {
                             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                                     | WindowInsetsCompat.Type.displayCutout());
                             v.setPadding(bars.left, bars.top, bars.right, 0);
+
+                            // Beside a landscape camera cutout, continue the screen background
+                            // rather than the app bar colour.
+                            LayerDrawable sides = new LayerDrawable(new Drawable[]{new ColorDrawable(
+                                    ContextCompat.getColor(activity, R.color.screen_background))});
+                            sides.setLayerInset(0, 0, bars.top, 0, 0);
+                            v.setBackground(sides);
 
                             // Set the actual layout background so only the status bar area
                             // shows the window background (app bar color)

@@ -200,9 +200,10 @@ public class DetailsActivity extends AppCompatActivity {
         final int appBarInitialBottom = appBar.getPaddingBottom();
 
         ViewCompat.setOnApplyWindowInsetsListener(appBar, (v, insets) -> {
-            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(appBarInitialLeft, appBarInitialTop + sysBars.top,
-                    appBarInitialRight, appBarInitialBottom);
+            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(appBarInitialLeft + sysBars.left, appBarInitialTop + sysBars.top,
+                    appBarInitialRight + sysBars.right, appBarInitialBottom);
             return insets;
         });
 
@@ -211,7 +212,8 @@ public class DetailsActivity extends AppCompatActivity {
         final int pagerInitialRight = viewPager.getPaddingRight();
         final int pagerInitialBottom = viewPager.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(viewPager, (v, insets) -> {
-            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
             // Each tab pads its own scrolling content for the bottom bar.
             v.setPadding(pagerInitialLeft + sysBars.left, pagerInitialTop, pagerInitialRight + sysBars.right,
                     pagerInitialBottom);

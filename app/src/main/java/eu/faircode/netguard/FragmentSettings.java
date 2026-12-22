@@ -49,6 +49,7 @@ public class FragmentSettings extends PreferenceFragmentCompat
         for (int i = 0; i < group.getPreferenceCount(); i++) {
             Preference pref = group.getPreference(i);
             pref.setIconSpaceReserved(reserved);
+            pref.setSingleLineTitle(false);
             if (pref instanceof PreferenceGroup) {
                 setIconSpaceReservedRecursively((PreferenceGroup) pref, reserved);
             }

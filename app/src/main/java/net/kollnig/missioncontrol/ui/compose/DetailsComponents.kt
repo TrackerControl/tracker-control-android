@@ -22,12 +22,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
@@ -66,6 +70,11 @@ internal fun screenContentPadding(top: Dp = 0.dp) = PaddingValues(
     top = top,
     bottom = 16.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 )
+
+/** For screens whose host does not pad the sides: keeps rows clear of a camera cutout. */
+@Composable
+internal fun Modifier.horizontalSafeArea() =
+    windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
 
 internal val GroupBottom = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
 

@@ -122,7 +122,7 @@ internal fun LibrariesScreenContent(
     val result = model.result
     val libraries = result?.libraries.orEmpty()
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(screenBackground()),
+        modifier = Modifier.fillMaxSize().background(screenBackground()).horizontalSafeArea(),
         contentPadding = screenContentPadding(top = 16.dp)
     ) {
         item(key = "summary") {

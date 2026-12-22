@@ -164,7 +164,8 @@ internal fun ProtectionScreenContent(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(screenBackground()),
+            .background(screenBackground())
+            .horizontalSafeArea(),
         contentPadding = screenContentPadding()
     ) {
         model.pause?.let { pause ->
