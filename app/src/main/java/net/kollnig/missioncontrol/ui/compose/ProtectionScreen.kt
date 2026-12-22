@@ -385,7 +385,8 @@ private fun CategoryRow(
                 MaterialTheme.colorScheme.onSurfaceVariant
             }
         )
-        LabelledSwitch(
+        CompactSwitch(
+            category = true,
             checked = category.switchChecked,
             enabled = category.switchEnabled,
             contentDescription = category.switchDescription,

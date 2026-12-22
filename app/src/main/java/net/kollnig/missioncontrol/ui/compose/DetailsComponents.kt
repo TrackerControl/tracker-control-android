@@ -45,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
@@ -94,14 +95,18 @@ internal fun Modifier.groupRow(first: Boolean = true, last: Boolean = true): Mod
         .background(rowSurface())
 }
 
-/** Full-size Material switch; the whole 48 dp box is the touch target. */
+/**
+ * Smaller than a Material switch on purpose: the size shows the hierarchy, with a category
+ * above its rows. Only the visual is scaled; the touch target stays at least 48 dp.
+ */
 @Composable
-internal fun LabelledSwitch(
+internal fun CompactSwitch(
     checked: Boolean,
     enabled: Boolean,
     contentDescription: String,
     onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    category: Boolean = false
 ) {
     Box(
         modifier = modifier
@@ -111,6 +116,7 @@ internal fun LabelledSwitch(
         contentAlignment = Alignment.Center
     ) {
         Switch(
+            modifier = Modifier.scale(if (category) 0.78f else 0.65f),
             checked = checked,
             onCheckedChange = null,
             enabled = enabled,
