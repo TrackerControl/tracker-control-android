@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:state_enabled="false" android:color="?attr/colorSurface" />
+    <item android:state_enabled="false" android:alpha="0.38" android:color="?attr/colorOnSurface" />
+    <item android:state_checked="true" android:color="?attr/colorOnSecondary" />
+    <item android:color="?attr/colorOutline" />
+</selector>

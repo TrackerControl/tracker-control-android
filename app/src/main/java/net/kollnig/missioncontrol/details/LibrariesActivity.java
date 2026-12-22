@@ -137,17 +137,10 @@ public class LibrariesActivity extends AppCompatActivity {
         AppBarLayout appBar = findViewById(R.id.appbar);
         final int appBarInitialTop = appBar.getPaddingTop();
         ViewCompat.setOnApplyWindowInsetsListener(appBar, (v, insets) -> {
-            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(v.getPaddingLeft(), appBarInitialTop + sysBars.top,
-                    v.getPaddingRight(), v.getPaddingBottom());
-            return insets;
-        });
-
-        final int composeInitialBottom = composeLibraries.getPaddingBottom();
-        ViewCompat.setOnApplyWindowInsetsListener(composeLibraries, (v, insets) -> {
-            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(),
-                    composeInitialBottom + sysBars.bottom);
+            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(sysBars.left, appBarInitialTop + sysBars.top,
+                    sysBars.right, v.getPaddingBottom());
             return insets;
         });
     }

@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -118,7 +120,8 @@ internal fun WireGuardProfilesScreenContent(
             .fillMaxSize()
             .background(screenBackground()),
         containerColor = screenBackground(),
-        contentWindowInsets = WindowInsets.safeDrawing,
+        // The activity already pads for the status bar and app bar.
+        contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom),
         floatingActionButton = {
             FloatingActionButton(
                 onClick = callbacks::onAdd,
@@ -127,7 +130,7 @@ internal fun WireGuardProfilesScreenContent(
                 contentColor = MaterialTheme.colorScheme.onPrimary
             ) {
                 Icon(
-                    painter = painterResource(android.R.drawable.ic_input_add),
+                    painter = painterResource(R.drawable.ic_add),
                     contentDescription = model.addContentDescription.ifEmpty {
                         stringResource(R.string.setting_wg_profile_save)
                     }
@@ -170,10 +173,12 @@ private fun WireGuardProfilesList(
 ) {
     LazyColumn(
         modifier = Modifier
-            .fillMaxSize()
-            .padding(contentPadding),
+            .fillMaxSize(),
         // Leave room for the FAB so the last row can be scrolled clear of it.
-        contentPadding = PaddingValues(top = 8.dp, bottom = 80.dp)
+        contentPadding = PaddingValues(
+            top = 16.dp,
+            bottom = 88.dp + contentPadding.calculateBottomPadding()
+        )
     ) {
         itemsIndexed(
             items = rows,
@@ -181,12 +186,12 @@ private fun WireGuardProfilesList(
         ) { index, row ->
             Column(Modifier.groupRow(first = index == 0, last = index == rows.lastIndex)) {
                 WireGuardProfileListItem(row, callbacks)
-            }
-            if (index < rows.lastIndex) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = 28.dp).testTag("wg-profile-divider"),
-                    color = MaterialTheme.colorScheme.outlineVariant
-                )
+                if (index < rows.lastIndex) {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 16.dp).testTag("wg-profile-divider"),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
+                    )
+                }
             }
         }
     }
@@ -241,7 +246,7 @@ private fun WireGuardProfileListItem(
                 modifier = Modifier.testTag("wg-profile-delete-${row.id}")
             ) {
                 Icon(
-                    painter = painterResource(android.R.drawable.ic_menu_delete),
+                    painter = painterResource(R.drawable.ic_delete),
                     contentDescription = deleteDescription
                 )
             }

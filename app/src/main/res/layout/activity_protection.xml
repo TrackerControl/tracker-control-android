@@ -17,10 +17,11 @@
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/actionBarSize"
             android:background="@color/colorPrimary"
             app:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
-            app:popupTheme="@style/ThemeOverlay.Material3.Light"
+            app:popupTheme="@style/ThemeOverlay.TrackerControl.Popup"
             app:title="@string/protection_title"
             app:titleTextColor="@android:color/white"
             app:subtitleTextColor="@android:color/white" />
@@ -31,9 +32,7 @@
         android:id="@+id/composeProtection"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?android:attr/colorBackground"
         android:clipToPadding="false"
-        android:paddingBottom="24dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

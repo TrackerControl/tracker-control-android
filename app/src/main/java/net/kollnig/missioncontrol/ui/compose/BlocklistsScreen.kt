@@ -14,12 +14,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -34,6 +37,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
@@ -120,7 +124,8 @@ internal fun BlocklistsScreenContent(
             .fillMaxSize()
             .background(screenBackground()),
         containerColor = screenBackground(),
-        contentWindowInsets = WindowInsets.safeDrawing,
+        // The activity already pads for the status bar and app bar.
+        contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom),
         floatingActionButton = {
             FloatingActionButton(
                 onClick = { if (!model.downloadRunning) callbacks.onAdd() },
@@ -133,17 +138,21 @@ internal fun BlocklistsScreenContent(
                     else MaterialTheme.colorScheme.onPrimary
             ) {
                 Icon(
-                    painter = painterResource(android.R.drawable.ic_input_add),
+                    painter = painterResource(R.drawable.ic_add),
                     contentDescription = stringResource(R.string.title_add_blocklist)
                 )
             }
         }
     ) { contentPadding ->
-        Column(Modifier.fillMaxSize().padding(contentPadding)) {
+        val bottomPadding = PaddingValues(bottom = contentPadding.calculateBottomPadding())
+        Column(Modifier.fillMaxSize()) {
             model.notice?.let { notice ->
                 Text(
                     text = notice,
-                    modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.secondaryContainer)
+                    modifier = Modifier.fillMaxWidth()
+                        .padding(start = ScreenMargin, end = ScreenMargin, top = 16.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(MaterialTheme.colorScheme.secondaryContainer)
                         .padding(16.dp).testTag("blocklist-mode-notice"),
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     style = MaterialTheme.typography.bodyMedium
@@ -152,7 +161,7 @@ internal fun BlocklistsScreenContent(
             if (model.notice == null) {
                 Text(
                     stringResource(R.string.blocklist_browser_notice),
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -163,13 +172,17 @@ internal fun BlocklistsScreenContent(
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
-            TextButton(onClick = callbacks::onDownload, enabled = !model.downloading && model.rows.any { it.enabled }) {
+            TextButton(
+                onClick = callbacks::onDownload,
+                enabled = !model.downloading && model.rows.any { it.enabled },
+                modifier = Modifier.padding(horizontal = 4.dp)
+            ) {
                 Text(stringResource(R.string.blocklist_update))
             }
             if (model.rows.isEmpty()) {
-                EmptyBlocklistsContent(PaddingValues())
+                EmptyBlocklistsContent(bottomPadding)
             } else {
-                BlocklistsList(model.rows, PaddingValues(), callbacks, !model.downloadRunning)
+                BlocklistsList(model.rows, bottomPadding, callbacks, !model.downloadRunning)
             }
         }
     }
@@ -190,7 +203,7 @@ private fun EmptyBlocklistsContent(contentPadding: PaddingValues) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Icon(
-                painter = painterResource(android.R.drawable.ic_input_add),
+                painter = painterResource(R.drawable.ic_add),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -212,9 +225,11 @@ private fun BlocklistsList(
 ) {
     LazyColumn(
         modifier = Modifier
-            .fillMaxSize()
-            .padding(contentPadding),
-        contentPadding = PaddingValues(top = 8.dp, bottom = 80.dp)
+            .fillMaxSize(),
+        contentPadding = PaddingValues(
+            top = 8.dp,
+            bottom = 88.dp + contentPadding.calculateBottomPadding()
+        )
     ) {
         itemsIndexed(
             items = rows,
@@ -222,12 +237,12 @@ private fun BlocklistsList(
         ) { index, row ->
             Column(Modifier.groupRow(first = index == 0, last = index == rows.lastIndex)) {
                 BlocklistListItem(row, callbacks, enabled)
-            }
-            if (index < rows.lastIndex) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = 28.dp).testTag("blocklist-divider"),
-                    color = MaterialTheme.colorScheme.outlineVariant
-                )
+                if (index < rows.lastIndex) {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 16.dp).testTag("blocklist-divider"),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
+                    )
+                }
             }
         }
     }
@@ -289,7 +304,7 @@ private fun BlocklistListItem(
                     modifier = Modifier.testTag("blocklist-delete-${row.uuid}")
                 ) {
                     Icon(
-                        painter = painterResource(android.R.drawable.ic_menu_delete),
+                        painter = painterResource(R.drawable.ic_delete),
                         contentDescription = row.deleteContentDescription
                     )
                 }

@@ -38,5 +38,6 @@ public class SwitchPreference extends SwitchPreferenceCompat {
 
     public SwitchPreference(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
+        setWidgetLayoutResource(net.kollnig.missioncontrol.R.layout.preference_switch);
     }
 }

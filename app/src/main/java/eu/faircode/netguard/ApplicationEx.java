@@ -31,6 +31,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.StrictMode;
@@ -163,7 +165,7 @@ public class ApplicationEx extends Application {
             @Override
             public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
                 if (activity instanceof ComponentActivity) {
-                    int statusBarColor = ContextCompat.getColor(activity, R.color.colorPrimaryDark);
+                    int statusBarColor = ContextCompat.getColor(activity, R.color.colorPrimary);
                     // SystemBarStyle.dark() is critical: without it, EdgeToEdge defaults to
                     // transparent, and M3's light theme produces white-on-white status bar icons.
                     EdgeToEdge.enable(
@@ -191,8 +193,15 @@ public class ApplicationEx extends Application {
                                     | WindowInsetsCompat.Type.displayCutout());
                             v.setPadding(bars.left, bars.top, bars.right, 0);
 
+                            // Beside a landscape camera cutout, continue the screen background
+                            // rather than the app bar colour.
+                            LayerDrawable sides = new LayerDrawable(new Drawable[]{new ColorDrawable(
+                                    ContextCompat.getColor(activity, R.color.screen_background))});
+                            sides.setLayerInset(0, 0, bars.top, 0, 0);
+                            v.setBackground(sides);
+
                             // Set the actual layout background so only the status bar area
-                            // shows the window background (primary dark color)
+                            // shows the window background (app bar color)
                             if (content.getChildCount() > 0) {
                                 View child = content.getChildAt(0);
                                 child.setBackgroundColor(

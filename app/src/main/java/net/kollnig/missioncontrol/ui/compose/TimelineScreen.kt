@@ -343,7 +343,7 @@ private fun TimelineInsightsCard(
         TimelineInsightsState.Loading -> Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 12.dp, end = 12.dp, top = 12.dp)
+                .padding(start = ScreenMargin, end = ScreenMargin, top = 16.dp)
                 .semantics { contentDescription = insightsTitle },
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
@@ -390,7 +390,7 @@ private fun TimelineInsightsCard(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 12.dp, end = 12.dp, top = 12.dp)
+                    .padding(start = ScreenMargin, end = ScreenMargin, top = 16.dp)
                     .clickable(
                         role = Role.Button,
                         onClickLabel = insightsTitle,

@@ -21,10 +21,17 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
@@ -39,7 +46,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
@@ -49,11 +55,27 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.kollnig.missioncontrol.R
 
 // DECISION: these are content-only primitives; Java/View hosts retain navigation
 // and window-inset ownership while the details screens migrate incrementally.
+
+/** Material's margin for compact windows. Cards and section headings share this edge. */
+internal val ScreenMargin = 16.dp
+
+/** Scrolls content behind the gesture bar, but lets the last row rest above it. */
+@Composable
+internal fun screenContentPadding(top: Dp = 0.dp) = PaddingValues(
+    top = top,
+    bottom = 16.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+)
+
+/** For screens whose host does not pad the sides: keeps rows clear of a camera cutout. */
+@Composable
+internal fun Modifier.horizontalSafeArea() =
+    windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
 
 internal val GroupBottom = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
 
@@ -68,11 +90,15 @@ internal fun rowSurface() = colorResource(R.color.row_surface)
 internal fun Modifier.groupRow(first: Boolean = true, last: Boolean = true): Modifier {
     val top = if (first) 16.dp else 0.dp
     val bottom = if (last) 16.dp else 0.dp
-    return padding(horizontal = 12.dp)
+    return padding(horizontal = ScreenMargin)
         .clip(RoundedCornerShape(top, top, bottom, bottom))
         .background(rowSurface())
 }
 
+/**
+ * Smaller than a Material switch on purpose: the size shows the hierarchy, with a category
+ * above its rows. Only the visual is scaled; the touch target stays at least 48 dp.
+ */
 @Composable
 internal fun CompactSwitch(
     checked: Boolean,
@@ -82,7 +108,6 @@ internal fun CompactSwitch(
     modifier: Modifier = Modifier,
     category: Boolean = false
 ) {
-    // Scale only the visual control. The whole target remains at least 48 dp.
     Box(
         modifier = modifier
             .size(width = 52.dp, height = 48.dp)
@@ -97,10 +122,7 @@ internal fun CompactSwitch(
             enabled = enabled,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
-                checkedTrackColor = MaterialTheme.colorScheme.secondary,
-                uncheckedThumbColor = rowSurface(),
-                uncheckedTrackColor = MaterialTheme.colorScheme.outline,
-                uncheckedBorderColor = Color.Transparent
+                checkedTrackColor = MaterialTheme.colorScheme.secondary
             )
         )
     }
@@ -112,7 +134,7 @@ fun DetailsSectionHeading(text: String, modifier: Modifier = Modifier) {
         text = text,
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 8.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp)
             .semantics { heading() },
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.SemiBold,

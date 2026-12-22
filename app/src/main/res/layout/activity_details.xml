@@ -21,7 +21,7 @@
             android:minHeight="?attr/actionBarSize"
             android:background="@color/colorPrimary"
             app:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
-            app:popupTheme="@style/ThemeOverlay.Material3.Light"
+            app:popupTheme="@style/ThemeOverlay.TrackerControl.Popup"
             app:title="@string/app_info"
             app:titleTextColor="@android:color/white"
             app:subtitleTextColor="@android:color/white" />

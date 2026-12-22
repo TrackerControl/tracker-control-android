@@ -77,7 +77,7 @@ internal fun DataRightsScreen(
             .fillMaxSize()
             .background(screenBackground())
             .verticalScroll(rememberScrollState())
-            .padding(bottom = 16.dp)
+            .padding(screenContentPadding())
     ) {
         DataRightsSection(
             title = stringResource(R.string.data_managment),
@@ -146,7 +146,7 @@ private fun DataRightsSection(
     illustration: Int,
     actions: @Composable () -> Unit
 ) {
-    Column(modifier = Modifier.fillMaxWidth().padding(top = 12.dp).groupRow()) {
+    Column(modifier = Modifier.fillMaxWidth().padding(top = 16.dp).groupRow()) {
         DetailsSectionHeading(text = title)
         Row(
             modifier = Modifier

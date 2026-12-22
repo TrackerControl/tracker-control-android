@@ -3,8 +3,11 @@ package net.kollnig.missioncontrol.vpn;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -27,6 +30,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -37,6 +41,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
 import net.kollnig.missioncontrol.ActivityWireGuardProfiles;
@@ -930,6 +935,27 @@ public class VpnFragment extends Fragment implements SharedPreferences.OnSharedP
                         customProfiles().get(position - listStartPosition()));
             else if (viewType == TYPE_COUNTRY)
                 bindCountry((CountryViewHolder) holder, countries.get(position - listStartPosition()));
+
+            if (viewType == TYPE_CUSTOM_PROFILE)
+                groupRow(holder.itemView, position - listStartPosition(), customProfiles().size());
+            else if (viewType == TYPE_COUNTRY)
+                groupRow(holder.itemView, position - listStartPosition(), countries.size());
+        }
+
+        /** Rows of one list share a surface; only its outer corners are rounded. */
+        private void groupRow(View row, int index, int count) {
+            float radius = eu.faircode.netguard.Util.dips2pixels(16, row.getContext());
+            float top = index == 0 ? radius : 0;
+            float bottom = index == count - 1 ? radius : 0;
+            GradientDrawable surface = new GradientDrawable();
+            surface.setColor(ContextCompat.getColor(row.getContext(), R.color.row_surface));
+            surface.setCornerRadii(new float[]{top, top, top, top, bottom, bottom, bottom, bottom});
+            row.setBackground(new RippleDrawable(ColorStateList.valueOf(MaterialColors.getColor(
+                    row, androidx.appcompat.R.attr.colorControlHighlight)), surface, null));
+            ViewGroup.MarginLayoutParams params =
+                    (ViewGroup.MarginLayoutParams) row.getLayoutParams();
+            params.topMargin = index == 0 ? eu.faircode.netguard.Util.dips2pixels(8, row.getContext()) : 0;
+            row.setLayoutParams(params);
         }
 
         @Override

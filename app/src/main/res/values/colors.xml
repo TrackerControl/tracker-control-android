@@ -34,4 +34,16 @@
     </style>
     <color name="screen_background">#E6EAEF</color>
     <color name="row_surface">#FFFFFF</color>
+    <!-- Neutral Material 3 roles. Without these the library's purple baseline
+         shows up in menus, dialogs, tracks and disabled controls. -->
+    <color name="m3_on_surface">#1A1C1E</color>
+    <color name="m3_on_surface_variant">#42474E</color>
+    <color name="m3_surface_container_low">#F3F5F8</color>
+    <color name="m3_surface_container_highest">#DEE3E9</color>
+    <color name="m3_outline">#72787F</color>
+    <color name="m3_outline_variant">#C2C7CE</color>
+    <color name="m3_on_primary">#FFFFFF</color>
+    <color name="m3_on_secondary">#FFFFFF</color>
+    <color name="m3_secondary_container">#FFCDD2</color>
+    <color name="m3_on_secondary_container">#410006</color>
 </resources>

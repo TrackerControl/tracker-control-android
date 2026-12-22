@@ -76,6 +76,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.preference.PreferenceManager;
+import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -121,6 +122,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
     private ImageView ivMetered;
     private SwipeRefreshLayout swipeRefresh;
     private AdapterRule adapter = null;
+    private final AppsHeaderAdapter appsHeader = new AppsHeaderAdapter();
     private MenuItem menuSearch = null;
     private BottomNavigationView bottomNav;
     private View llAppsContent;
@@ -217,14 +219,23 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
+        // Keep the tabs clear of a camera cutout in landscape.
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.tabContent), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, 0, bars.right, 0);
+            return insets;
+        });
+
         // Apply window insets so the AppBarLayout's colored background extends
         // behind the transparent status bar on API 35+
         AppBarLayout appBar = findViewById(R.id.appbar);
         final int appBarInitialTop = appBar.getPaddingTop();
         ViewCompat.setOnApplyWindowInsetsListener(appBar, (v, insets) -> {
-            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(v.getPaddingLeft(), appBarInitialTop + sysBars.top,
-                    v.getPaddingRight(), v.getPaddingBottom());
+            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(sysBars.left, appBarInitialTop + sysBars.top,
+                    sysBars.right, v.getPaddingBottom());
             return insets;
         });
 
@@ -431,7 +442,8 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         final int bottomNavInitialRight = bottomNav.getPaddingRight();
         final int bottomNavInitialBottom = bottomNav.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(bottomNav, (v, insets) -> {
-            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
             v.setPadding(bottomNavInitialLeft + sysBars.left, bottomNavInitialTop,
                     bottomNavInitialRight + sysBars.right, bottomNavInitialBottom + sysBars.bottom);
             return insets;
@@ -537,7 +549,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
         rvApplication.setLayoutManager(llm);
         rvApplication.setItemViewCacheSize(20);
         adapter = new AdapterRule(this, findViewById(R.id.vwPopupAnchor));
-        rvApplication.setAdapter(adapter);
+        rvApplication.setAdapter(new ConcatAdapter(appsHeader, adapter));
 
         // Swipe to refresh
         swipeRefresh = findViewById(R.id.swipeRefresh);
@@ -624,10 +636,9 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
 
         int mode = BlockingMode.isMinimalMode(this) ? R.string.blocking_mode_minimal
                 : BlockingMode.isStrictMode(this) ? R.string.blocking_mode_strict : R.string.blocking_mode_standard;
-        TextView heading = findViewById(R.id.app_default_mode);
-        heading.setText(getString(R.string.apps_default_mode, getString(mode)));
+        appsHeader.setMode(mode);
         boolean enabled = PreferenceManager.getDefaultSharedPreferences(this).getBoolean("enabled", false);
-        findViewById(R.id.tvDisabled).setVisibility(enabled ? View.GONE : View.VISIBLE);
+        appsHeader.setEnabled(enabled);
         DatabaseHelper.getInstance(this).addAccessChangedListener(accessChangedListener);
         if (adapter != null)
             adapter.notifyDataSetChanged();
@@ -686,7 +697,6 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
 
         int horizontalPadding = getResources().getDimensionPixelSize(
                 R.dimen.activity_horizontal_margin);
-        updateHorizontalPadding(llAppsContent, horizontalPadding);
         updateHorizontalPadding(findViewById(R.id.tvNotifications), horizontalPadding);
         updateHorizontalPadding(findViewById(R.id.tvLocalNetwork), horizontalPadding);
         updateHorizontalPadding(findViewById(R.id.tvPrivateDns), horizontalPadding);
@@ -1007,7 +1017,7 @@ public class ActivityMain extends AppCompatActivity implements SharedPreferences
             // Get enabled
             boolean enabled = prefs.getBoolean(name, false);
 
-            findViewById(R.id.tvDisabled).setVisibility(enabled ? View.GONE : View.VISIBLE);
+            appsHeader.setEnabled(enabled);
 
             // Check switch state
             MaterialSwitch swEnabled = getSupportActionBar().getCustomView().findViewById(R.id.swEnabled);
