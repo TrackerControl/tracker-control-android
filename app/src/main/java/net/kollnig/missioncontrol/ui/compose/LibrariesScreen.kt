@@ -123,7 +123,7 @@ internal fun LibrariesScreenContent(
     val libraries = result?.libraries.orEmpty()
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(screenBackground()),
-        contentPadding = PaddingValues(vertical = 12.dp)
+        contentPadding = screenContentPadding(top = 16.dp)
     ) {
         item(key = "summary") {
             Column(modifier = Modifier.fillMaxWidth().groupRow()) {
@@ -202,7 +202,7 @@ internal fun LibrariesScreenContent(
             }
             item(key = "result-source") {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp),
+                    modifier = Modifier.fillMaxWidth().padding(start = ScreenMargin, end = ScreenMargin, top = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
@@ -225,7 +225,7 @@ internal fun LibrariesScreenContent(
             item(key = "disclaimer") {
                 Text(
                     text = disclaimer,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenMargin, vertical = 12.dp),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

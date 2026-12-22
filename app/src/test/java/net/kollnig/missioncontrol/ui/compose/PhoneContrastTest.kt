@@ -30,6 +30,11 @@ class PhoneContrastTest {
             checkContrast(R.color.timeline_blocked, R.color.row_surface)
             checkContrast(R.color.timeline_allowed, R.color.row_surface)
             checkContrast(android.R.color.white, R.color.colorPrimary)
+            checkContrast(R.color.m3_on_surface, R.color.row_surface)
+            checkContrast(R.color.m3_on_surface_variant, R.color.row_surface)
+            checkContrast(R.color.m3_on_surface_variant, R.color.screen_background)
+            checkContrast(R.color.m3_on_secondary_container, R.color.m3_secondary_container)
+            checkContrast(R.color.m3_on_secondary, R.color.colorAccent)
         }
     }
 }

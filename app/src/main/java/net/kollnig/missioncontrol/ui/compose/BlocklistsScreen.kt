@@ -276,7 +276,7 @@ private fun BlocklistListItem(
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                CompactSwitch(
+                LabelledSwitch(
                     checked = row.enabled,
                     enabled = enabled,
                     onCheckedChange = { callbacks.onEnabledChanged(row.uuid, it) },

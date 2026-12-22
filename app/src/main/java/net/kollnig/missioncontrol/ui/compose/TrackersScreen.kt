@@ -48,7 +48,6 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import net.kollnig.missioncontrol.R
 
 private val TrackerContentStartPadding = 44.dp
@@ -175,7 +174,8 @@ private fun TrackersList(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(screenBackground())
+            .background(screenBackground()),
+        contentPadding = screenContentPadding()
     ) {
         item(key = "header") {
             TrackersHeader(
@@ -225,7 +225,7 @@ private fun TrackersHeader(
                         .fillMaxWidth()
                         .semantics { heading() },
                     color = MaterialTheme.colorScheme.onBackground,
-                    fontSize = 24.sp
+                    style = MaterialTheme.typography.headlineSmall
                 )
                 Text(
                     text = androidx.compose.ui.res.stringResource(R.string.browsers_not_supported_explanation),
@@ -233,7 +233,7 @@ private fun TrackersHeader(
                         .fillMaxWidth()
                         .padding(top = 8.dp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 14.sp
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
         }
@@ -249,7 +249,7 @@ private fun TrackersHeader(
                     onClickLabel = stringResource(if (help.value) R.string.hide_blocking_help else R.string.show_blocking_help)
                 ) { help.value = !help.value }
                 .semantics { stateDescription = helpState }
-                .padding(horizontal = 20.dp)
+                .padding(horizontal = ScreenMargin)
                 .heightIn(min = 52.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -270,13 +270,13 @@ private fun TrackersHeader(
         if (help.value) {
             Text(
                 text = androidx.compose.ui.res.stringResource(R.string.block_tracking_description),
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
+                modifier = Modifier.padding(start = ScreenMargin, end = ScreenMargin, bottom = 16.dp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium
             )
         }
         Column(
-            modifier = Modifier.padding(horizontal = 12.dp)
+            modifier = Modifier.padding(horizontal = ScreenMargin)
                 .clip(RoundedCornerShape(16.dp))
                 .background(rowSurface())
         ) {
@@ -324,15 +324,14 @@ private fun TrackerSummaryRow(
             Text(
                 text = title,
                 color = MaterialTheme.colorScheme.onBackground,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold
+                style = MaterialTheme.typography.titleMedium
             )
             if (!value.isNullOrEmpty()) {
                 Text(
                     text = value,
                     modifier = Modifier.padding(top = 2.dp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 13.sp
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
             if (!hint.isNullOrEmpty()) {
@@ -340,7 +339,7 @@ private fun TrackerSummaryRow(
                     text = hint,
                     modifier = Modifier.padding(top = 2.dp),
                     color = hintColour,
-                    fontSize = 12.sp
+                    style = MaterialTheme.typography.bodySmall
                 )
             }
         }
@@ -372,11 +371,11 @@ private fun TrackerSectionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 12.dp, end = 12.dp, top = 12.dp)
+            .padding(start = ScreenMargin, end = ScreenMargin, top = 12.dp)
             .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
             .background(rowSurface())
             .background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.07f))
-            .padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -404,9 +403,8 @@ private fun TrackerSectionRow(
                 )
             }
         }
-        CompactSwitch(
+        LabelledSwitch(
             checked = row.switchChecked,
-            category = true,
             enabled = row.switchEnabled,
             contentDescription = row.switchDescription,
             onCheckedChange = onToggle
@@ -423,7 +421,7 @@ private fun TrackerCompanyRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp)
+            .padding(horizontal = ScreenMargin)
             .clip(if (row.showDivider) RectangleShape else GroupBottom)
             .background(rowSurface())
             .clickable(
@@ -434,7 +432,7 @@ private fun TrackerCompanyRow(
             .semantics {
                 stateDescription = if (row.expanded) row.expandedDescription else row.collapsedDescription
             }
-            .padding(end = 8.dp)
+            .padding(end = 16.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 5.dp, bottom = 5.dp).heightIn(min = 48.dp),
@@ -466,7 +464,7 @@ private fun TrackerCompanyRow(
                 )
             }
             if (row.showBlockSwitch) {
-                CompactSwitch(
+                LabelledSwitch(
                     checked = row.statusBlocked,
                     enabled = row.blockSwitchEnabled,
                     contentDescription = row.blockSwitchLabel,
@@ -479,7 +477,7 @@ private fun TrackerCompanyRow(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = TrackerContentStartPadding, end = 12.dp, bottom = 12.dp)
+                    .padding(start = TrackerContentStartPadding, bottom = 12.dp)
             ) {
                 Text(
                     text = row.hosts,
@@ -507,7 +505,7 @@ private fun TrackerCompanyRow(
         }
         if (row.showDivider) {
             HorizontalDivider(
-                modifier = Modifier.padding(start = TrackerContentStartPadding, end = 8.dp),
+                modifier = Modifier.padding(start = TrackerContentStartPadding),
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
                 thickness = 1.dp
             )
@@ -524,7 +522,7 @@ private fun TrackerShowMoreRow(
         text = row.text,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp)
+            .padding(horizontal = ScreenMargin)
             .clip(GroupBottom)
             .background(rowSurface())
             .heightIn(min = 48.dp)

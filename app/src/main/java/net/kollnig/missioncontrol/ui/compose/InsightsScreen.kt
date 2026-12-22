@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -166,7 +165,6 @@ internal fun InsightsScreenContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding()
             .background(screenBackground())
     ) {
         when (val state = model.state) {
@@ -220,20 +218,20 @@ private fun PopulatedContent(
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        contentPadding = screenContentPadding(top = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item(key = "overview") {
             InsightsOverviewCard(
                 data = data,
                 onShare = callbacks::onShare,
-                modifier = Modifier.padding(horizontal = 12.dp)
+                modifier = Modifier.padding(horizontal = ScreenMargin)
             )
         }
         item(key = "reach") {
             InsightsReachCard(
                 data = data,
-                modifier = Modifier.padding(horizontal = 12.dp)
+                modifier = Modifier.padding(horizontal = ScreenMargin)
             )
         }
         item(key = "pervasive-heading") {
@@ -244,8 +242,8 @@ private fun PopulatedContent(
                 items = data.pervasiveTrackers,
                 showAsAppCount = true,
                 progressColor = MaterialTheme.colorScheme.primary,
-                progressTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                modifier = Modifier.padding(horizontal = 12.dp)
+                progressTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                modifier = Modifier.padding(horizontal = ScreenMargin)
             )
         }
         item(key = "domains-heading") {
@@ -256,12 +254,9 @@ private fun PopulatedContent(
                 items = data.topDomains,
                 showAsAppCount = true,
                 progressColor = MaterialTheme.colorScheme.primary,
-                progressTrackColor = MaterialTheme.colorScheme.surfaceVariant,
-                modifier = Modifier.padding(horizontal = 12.dp)
+                progressTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                modifier = Modifier.padding(horizontal = ScreenMargin)
             )
-        }
-        item(key = "bottom-spacer") {
-            Spacer(modifier = Modifier.height(4.dp))
         }
     }
 }
@@ -302,7 +297,7 @@ private fun InsightsOverviewCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp)
+                .padding(16.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -393,7 +388,7 @@ private fun InsightsReachCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             InsightReachMetric(
@@ -411,7 +406,7 @@ private fun InsightsReachCard(
             InsightReachMetric(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(start = 20.dp),
+                    .padding(start = 16.dp),
                 icon = R.drawable.ic_apps,
                 count = data.appsWithTrackers,
                 label = stringResource(R.string.insights_apps_with_trackers)
@@ -477,7 +472,7 @@ private fun InsightsListCard(
             )
         } else {
             val maxCount = items.maxOf { it.count }.coerceAtLeast(1)
-            Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
+            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                 items.forEachIndexed { index, item ->
                     InsightListRow(
                         item = item,

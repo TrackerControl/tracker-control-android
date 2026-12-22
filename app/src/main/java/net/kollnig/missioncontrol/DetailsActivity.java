@@ -37,6 +37,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.NavUtils;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -173,7 +174,7 @@ public class DetailsActivity extends AppCompatActivity {
                 appUid);
         ViewPager2 viewPager = findViewById(R.id.view_pager);
         viewPager
-                .setBackgroundColor(Common.isNight(this) ? android.graphics.Color.BLACK : android.graphics.Color.WHITE);
+                .setBackgroundColor(ContextCompat.getColor(this, R.color.screen_background));
         viewPager.setAdapter(detailsStateAdapter);
         TabLayout tabs = findViewById(R.id.tabs);
         new TabLayoutMediator(tabs, viewPager,
@@ -211,9 +212,9 @@ public class DetailsActivity extends AppCompatActivity {
         final int pagerInitialBottom = viewPager.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(viewPager, (v, insets) -> {
             Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            int extraPadding = eu.faircode.netguard.Util.dips2pixels(16, this);
+            // Each tab pads its own scrolling content for the bottom bar.
             v.setPadding(pagerInitialLeft + sysBars.left, pagerInitialTop, pagerInitialRight + sysBars.right,
-                    pagerInitialBottom + sysBars.bottom + extraPadding);
+                    pagerInitialBottom);
             return insets;
         });
     }

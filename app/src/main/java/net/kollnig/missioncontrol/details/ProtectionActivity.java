@@ -146,14 +146,6 @@ public class ProtectionActivity extends AppCompatActivity {
             return insets;
         });
 
-        final int composeInitialBottom = composeProtection.getPaddingBottom();
-        ViewCompat.setOnApplyWindowInsetsListener(composeProtection, (v, insets) -> {
-            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(),
-                    composeInitialBottom + sysBars.bottom);
-            return insets;
-        });
-
         updateProtectionState();
     }
 

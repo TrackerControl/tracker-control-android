@@ -6,6 +6,22 @@
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorSecondary">@color/colorAccent</item>
+        <item name="colorOnSecondary">@color/m3_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/m3_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/m3_on_secondary_container</item>
+        <item name="colorSurface">@color/row_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/row_surface</item>
+        <item name="colorSurfaceContainerLow">@color/m3_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/row_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/row_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/m3_surface_container_highest</item>
+        <item name="colorOutline">@color/m3_outline</item>
+        <item name="colorOutlineVariant">@color/m3_outline_variant</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="materialSwitchStyle">@style/TrackerControlSwitch</item>
     </style>
     <style name="AppTheme.NoActionBar">
         <item name="android:windowBackground">@color/screen_background</item>
@@ -24,6 +40,22 @@
         <item name="actionBarStyle">@style/ActionBar.Red</item>
         <item name="actionBarTheme">@style/ActionBarTheme.Red</item>
         <item name="toolbarStyle">@style/Toolbar.Red</item>
+        <item name="colorSecondary">@color/colorAccent</item>
+        <item name="colorOnSecondary">@color/m3_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/m3_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/m3_on_secondary_container</item>
+        <item name="colorSurface">@color/row_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/row_surface</item>
+        <item name="colorSurfaceContainerLow">@color/m3_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/row_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/row_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/m3_surface_container_highest</item>
+        <item name="colorOutline">@color/m3_outline</item>
+        <item name="colorOutlineVariant">@color/m3_outline_variant</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="materialSwitchStyle">@style/TrackerControlSwitch</item>
     </style>
 
     <style name="AppThemeRed" parent="BaseTheme">
@@ -42,6 +74,25 @@
     <style name="AppDialog" parent="Theme.Material3.DayNight.Dialog">
         <item name="windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <!-- Teal means "on" for every switch; red stays reserved for the brand bar
+         and for blocked traffic. -->
+    <style name="TrackerControlSwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="trackTint">@color/switch_track</item>
+        <item name="thumbTint">@color/switch_thumb</item>
+    </style>
+
+    <!-- The toolbar's own overlay is dark so its icons are white. Menus need the
+         app's surface colours again, in light and dark mode alike. -->
+    <style name="ThemeOverlay.TrackerControl.Popup" parent="ThemeOverlay.Material3">
+        <item name="colorSurface">@color/row_surface</item>
+        <item name="colorSurfaceContainer">@color/row_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="colorControlNormal">@color/m3_on_surface_variant</item>
+        <item name="android:textColorPrimary">@color/m3_on_surface</item>
+        <item name="android:textColorSecondary">@color/m3_on_surface_variant</item>
     </style>
 
     <!-- Rocket Switch: Material 3 MaterialSwitch with rocket icon as thumbIcon -->

@@ -13,6 +13,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
         android:text="@string/vpn_mode_mullvad" />
 
     <com.google.android.material.button.MaterialButton
@@ -21,6 +23,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
         android:text="@string/vpn_mode_ivpn" />
 
     <com.google.android.material.button.MaterialButton
@@ -29,5 +33,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
         android:text="@string/vpn_mode_wireguard" />
 </com.google.android.material.button.MaterialButtonToggleGroup>

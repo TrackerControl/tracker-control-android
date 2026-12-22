@@ -78,7 +78,7 @@ internal fun CountriesScreenContent(state: CountriesMapState) {
         modifier = Modifier
             .fillMaxSize()
             .background(screenBackground())
-            .padding(vertical = 12.dp)
+            .padding(screenContentPadding(top = 16.dp))
             .groupRow()
     ) {
         DetailsSectionHeading(text = stringResource(R.string.countries))

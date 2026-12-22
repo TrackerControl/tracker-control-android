@@ -163,7 +163,7 @@ public class ApplicationEx extends Application {
             @Override
             public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
                 if (activity instanceof ComponentActivity) {
-                    int statusBarColor = ContextCompat.getColor(activity, R.color.colorPrimaryDark);
+                    int statusBarColor = ContextCompat.getColor(activity, R.color.colorPrimary);
                     // SystemBarStyle.dark() is critical: without it, EdgeToEdge defaults to
                     // transparent, and M3's light theme produces white-on-white status bar icons.
                     EdgeToEdge.enable(
@@ -192,7 +192,7 @@ public class ApplicationEx extends Application {
                             v.setPadding(bars.left, bars.top, bars.right, 0);
 
                             // Set the actual layout background so only the status bar area
-                            // shows the window background (primary dark color)
+                            // shows the window background (app bar color)
                             if (content.getChildCount() > 0) {
                                 View child = content.getChildAt(0);
                                 child.setBackgroundColor(

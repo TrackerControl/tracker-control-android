@@ -26,4 +26,13 @@
     <color name="row_surface">#262D33</color>
     <color name="timeline_blocked">#FF9792</color>
     <color name="timeline_allowed">#93D49A</color>
+    <color name="m3_on_surface">#E2E5E9</color>
+    <color name="m3_on_surface_variant">#C2C7CE</color>
+    <color name="m3_surface_container_low">#171C20</color>
+    <color name="m3_surface_container_highest">#3A424A</color>
+    <color name="m3_outline">#8C9198</color>
+    <color name="m3_outline_variant">#42474E</color>
+    <color name="m3_on_secondary">#000000</color>
+    <color name="m3_secondary_container">#5B1B1B</color>
+    <color name="m3_on_secondary_container">#FFDAD8</color>
 </resources>

@@ -142,14 +142,6 @@ public class LibrariesActivity extends AppCompatActivity {
                     v.getPaddingRight(), v.getPaddingBottom());
             return insets;
         });
-
-        final int composeInitialBottom = composeLibraries.getPaddingBottom();
-        ViewCompat.setOnApplyWindowInsetsListener(composeLibraries, (v, insets) -> {
-            Insets sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(),
-                    composeInitialBottom + sysBars.bottom);
-            return insets;
-        });
     }
 
     @Override

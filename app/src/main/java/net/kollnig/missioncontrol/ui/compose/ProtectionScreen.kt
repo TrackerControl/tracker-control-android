@@ -21,8 +21,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -167,7 +165,7 @@ internal fun ProtectionScreenContent(
         modifier = Modifier
             .fillMaxSize()
             .background(screenBackground()),
-        contentPadding = PaddingValues(bottom = 16.dp)
+        contentPadding = screenContentPadding()
     ) {
         model.pause?.let { pause ->
             item(key = "pause") {
@@ -278,7 +276,7 @@ private fun PauseContent(
             .fillMaxWidth()
             .padding(top = 12.dp)
             .groupRow()
-            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = if (pause.sharedUidText == null && pause.lockdownText == null) 8.dp else 16.dp)
     ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -338,10 +336,10 @@ private fun CategoryRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 6.dp)
+            .padding(top = 8.dp)
             .groupRow(last = category.companies.isEmpty())
             .heightIn(min = 48.dp)
-            .padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -386,12 +384,11 @@ private fun CategoryRow(
                 MaterialTheme.colorScheme.onSurfaceVariant
             }
         )
-        CompactSwitch(
+        LabelledSwitch(
             checked = category.switchChecked,
             enabled = category.switchEnabled,
             contentDescription = category.switchDescription,
-            onCheckedChange = onToggle,
-            category = true
+            onCheckedChange = onToggle
         )
     }
 }
@@ -441,30 +438,10 @@ private fun OptionRow(
     selected: Boolean,
     onClick: () -> Unit
 ) {
-    ListItem(
-        colors = ListItemDefaults.colors(containerColor = rowSurface()),
-        headlineContent = {
-            Text(
-                text = title,
-                fontWeight = FontWeight.Bold
-            )
-        },
-        supportingContent = {
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        },
-        leadingContent = {
-            RadioButton(
-                selected = selected,
-                onClick = null
-            )
-        },
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 48.dp)
+            .heightIn(min = 56.dp)
             .selectable(
                 selected = selected,
                 onClick = onClick,
@@ -473,7 +450,26 @@ private fun OptionRow(
             .semantics(mergeDescendants = true) {
                 this.selected = selected
             }
-    )
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+    ) {
+        RadioButton(
+            selected = selected,
+            onClick = null,
+            modifier = Modifier.padding(top = 2.dp)
+        )
+        Column(modifier = Modifier.weight(1f).padding(start = 16.dp)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
 }
 
 @Preview(showBackground = true)
