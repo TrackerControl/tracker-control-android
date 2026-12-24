@@ -50,19 +50,30 @@ jobs:
           download_sources: false
           download_translations: true
           push_sources: false
-          push_translations: true
-          localization_branch_name: l10n_master
-          commit_message: Update translations from Crowdin
-          create_pull_request: true
-          pull_request_title: New Crowdin translations
-          pull_request_body: |
-            Automated translation update from Crowdin.
-
-            The PR targets `master` and continues using the existing
-            `l10n_master` localization branch from the native integration.
-          pull_request_base_branch_name: master
-          skip_ref_checkout: true
+          push_translations: false
+          create_pull_request: false
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Check and normalise the downloaded translations
+        run: |
+          uv run --no-project python -B -m unittest discover -s scripts -p test_normalise_crowdin.py
+          uv run --no-project python scripts/normalise_crowdin.py
+
+      - name: Publish the cleaned export
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          base: master
+          branch: l10n_master
+          add-paths: |
+            app/src/main/res/values-*/strings.xml
+            fastlane/metadata/android/*/full_description.txt
+            fastlane/metadata/android/*/short_description.txt
+          commit-message: Update translations from Crowdin
+          title: New Crowdin translations
+          body: Automated translation update from Crowdin after checking company counts and the Chinese store description.
