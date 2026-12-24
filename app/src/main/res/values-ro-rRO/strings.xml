@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Politica de confidențialitate</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Politica de cookie</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl este disponibil și pentru iOS</a></string>
     <string name="channel_foreground">Servicii în execuție</string>
-    <string name="channel_notify">Notificări generale</string>
-    <string name="channel_access">Notificări de acces</string>
+    <string name="channel_warnings">Avertismente și erori</string>
+    <string name="channel_installs">Instalări de aplicații noi</string>
     <string name="menu_search">Caută o aplicație</string>
     <string name="menu_filter">Filtrează aplicațiile</string>
     <string name="menu_app_user">Arată aplicațiile utilizatorului</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Depanare</string>
     <string name="menu_about">Despre</string>
     <string name="timeline_empty_disabled_title">TrackerControl este oprit</string>
-    <string name="timeline_empty_disabled_subtitle">Activează TrackerControl folosind comutatorul din dreapta sus. Activitatea urmăritorilor aplicațiilor tale va apărea apoi aici.</string>
+    <string name="timeline_empty_disabled_subtitle">Activează TrackerControl folosind comutatorul din bara de instrumente. Activitatea urmăritorilor aplicațiilor tale va apărea apoi aici.</string>
     <string name="timeline_empty_enabled_title">Căutăm urmăritori…</string>
     <string name="timeline_empty_enabled_subtitle">Majoritatea aplicațiilor contactează urmăritorii doar cât timp le folosești. Deschide o aplicație, apoi revino aici — activitatea urmăritorilor va apărea.</string>
     <string name="timeline_empty_recording_off_title">Înregistrarea urmăritorilor este oprită</string>
     <string name="timeline_empty_recording_off_subtitle">„Caută urmăritori noi” este dezactivat în setările avansate. Urmăritorii sunt în continuare blocați, dar nu mai sunt înregistrați, așa că această cronologie rămâne goală. Reactivează opțiunea pentru a vedea din nou activitatea urmăritorilor.</string>
     <string name="timeline_empty_recording_unavailable_title">Înregistrarea urmăritorilor nu este disponibilă</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Această versiune de TrackerControl nu oferă înregistrarea activității urmăritorilor. Blocarea funcționează în continuare, dar această cronologie va rămâne goală.</string>
-    <string name="timeline_open_app">Deschide o aplicație</string>
+    <string name="timeline_open_app">Mergi la ecranul de pornire</string>
+    <string name="timeline_home_unavailable">Nu s-a putut deschide ecranul de pornire. Treci manual la altă aplicație.</string>
     <string name="timeline_open_settings">Deschide setările</string>
     <string name="timeline_hint_tap_entry">O aplicație nu funcționează? Atinge intrarea ei pentru a-i ajusta protecția.</string>
     <string name="timeline_hint_dismiss">Am înțeles</string>
@@ -310,7 +311,7 @@
     <string name="msg_sure">Ești sigur?</string>
     <string name="msg_started">Se caută urmăritori…</string>
     <string name="msg_waiting">Se așteaptă un eveniment</string>
-    <string name="msg_disabled">Folosește comutatorul de mai sus pentru a activa TrackerControl.</string>
+    <string name="msg_disabled">TrackerControl este dezactivat. Se afișează regulile salvate.</string>
     <string name="msg_revoked">TrackerControl a fost deconectat, probabil de o altă aplicație VPN sau de sistem. Atinge pentru a te reconecta.</string>
     <string name="msg_installed">Probleme cu %1$s?</string>
     <string name="msg_installed_description">Permite aplicației să contacteze companii</string>
@@ -391,14 +392,14 @@ Traficul tău de internet nu este trimis către un server VPN la distanță.</st
     <string name="accessibility_tracker_blocking_enabled">Blocarea urmăritorilor este activată</string>
     <string name="accessibility_tracker_blocking_disabled">Blocarea urmăritorilor este dezactivată</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">a contactat %d companie săptămâna trecută</item>
-        <item quantity="few">a contactat %d companii săptămâna trecută</item>
-        <item quantity="other">a contactat %d de companii săptămâna trecută</item>
+        <item quantity="one">%d companie în ultimele 7 zile</item>
+        <item quantity="few">%d companii în ultimele 7 zile</item>
+        <item quantity="other">%d de companii în ultimele 7 zile</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">a contactat %d companie în total</item>
-        <item quantity="few">a contactat %d companii în total</item>
-        <item quantity="other">a contactat %d de companii în total</item>
+        <item quantity="one">%d companie în total</item>
+        <item quantity="few">%d companii în total</item>
+        <item quantity="other">%d de companii în total</item>
     </plurals>
     <string name="confirm_ipinfo_title">Obții informații despre organizație?</string>
     <string name="confirm_ipinfo">Aceasta va contacta serviciul extern ipinfo.io și va partaja cu acesta date despre adresele IP contactate.</string>
@@ -573,9 +574,9 @@ Cu stimă,\n\n]]></string>
     <string name="detected_trackers">Biblioteci de urmărire detectate: %s</string>
     <string name="analyzing_classes_progress">Se analizează clasele… %d%%</string>
     <string name="none">Niciuna</string>
-    <string name="trackers_static_explanation">TrackerControl detectează urmărirea în codul („bibliotecile”) și traficul de rețea al aplicațiilor.\n\nUrmărirea detectată în traficul de rețea poate fi blocată cu TrackerControl.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl detectează urmărirea în codul („bibliotecile”) și traficul de rețea al aplicațiilor.</string>
-    <string name="trackers_static_disclaimer">Notă: detectarea codului bibliotecilor de urmărire nu înseamnă că acesta este folosit activ. Este posibil ca unele aplicații să fi eliminat sau dezactivat aceste biblioteci, dar urmele lor pot fi detectate în continuare.</string>
+    <string name="trackers_static_explanation">TrackerControl caută biblioteci de urmărire cunoscute în codul aplicației. Poți bloca solicitările lor de rețea în fila Urmăritori.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl caută biblioteci de urmărire cunoscute în codul aplicației.</string>
+    <string name="trackers_static_disclaimer">O bibliotecă poate fi prezentă fără a fi activă. În fila Urmăritori poți vedea ce companii a contactat aplicația.</string>
     <string name="analyze_tracker_libraries">Analizează bibliotecile de urmărire</string>
     <string name="update_analysis">Actualizează analiza</string>
     <string name="analysis_outdated_version">\n\nNotă: analiza este pentru o versiune anterioară a aplicației. Este posibil ca bibliotecile de urmărire integrate să se fi schimbat.</string>

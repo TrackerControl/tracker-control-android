@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Πολιτική Απορρήτου</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Πολιτική Cookie</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">Το TrackerControl είναι επίσης διαθέσιμο για iOS</a></string>
     <string name="channel_foreground">Υπηρεσίες που εκτελούνται</string>
-    <string name="channel_notify">Γενικές ειδοποιήσεις</string>
-    <string name="channel_access">Πρόσβαση στις ειδοποιήσεις</string>
+    <string name="channel_warnings">Προειδοποιήσεις και σφάλματα</string>
+    <string name="channel_installs">Εγκαταστάσεις νέων εφαρμογών</string>
     <string name="menu_search">Αναζήτηση εφαρμογής</string>
     <string name="menu_filter">Φιλτράρισμα εφαρμογών</string>
     <string name="menu_app_user">Εμφάνιση εφαρμογών χρήστη</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Αντιμετώπιση προβλημάτων</string>
     <string name="menu_about">Σχετικά</string>
     <string name="timeline_empty_disabled_title">Το TrackerControl είναι απενεργοποιημένο</string>
-    <string name="timeline_empty_disabled_subtitle">Ενεργοποιήστε το TrackerControl από τον διακόπτη επάνω δεξιά. Η δραστηριότητα ιχνηλατών από τις εφαρμογές σας θα εμφανιστεί εδώ.</string>
+    <string name="timeline_empty_disabled_subtitle">Ενεργοποιήστε το TrackerControl με τον διακόπτη στη γραμμή εργαλείων. Η δραστηριότητα ιχνηλατών από τις εφαρμογές σας θα εμφανιστεί εδώ.</string>
     <string name="timeline_empty_enabled_title">Αναζήτηση ιχνηλατών…</string>
     <string name="timeline_empty_enabled_subtitle">Οι περισσότερες εφαρμογές επικοινωνούν με ιχνηλάτες μόνο όσο τις χρησιμοποιείτε. Ανοίξτε μια εφαρμογή και επιστρέψτε — η δραστηριότητα ιχνηλατών της θα εμφανιστεί εδώ.</string>
     <string name="timeline_empty_recording_off_title">Η καταγραφή ιχνηλατών είναι απενεργοποιημένη</string>
     <string name="timeline_empty_recording_off_subtitle">Η επιλογή «Αναζήτηση νέων ιχνηλατών» είναι απενεργοποιημένη στις Προηγμένες ρυθμίσεις. Οι ιχνηλάτες εξακολουθούν να αποκλείονται, αλλά δεν καταγράφονται πλέον, οπότε αυτό το χρονολόγιο παραμένει κενό. Ενεργοποιήστε την ξανά για να δείτε τη δραστηριότητα ιχνηλατών.</string>
     <string name="timeline_empty_recording_unavailable_title">Η καταγραφή ιχνηλατών δεν είναι διαθέσιμη</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Αυτή η έκδοση του TrackerControl δεν παρέχει καταγραφή δραστηριότητας ιχνηλατών. Ο αποκλεισμός λειτουργεί, αλλά αυτό το χρονολόγιο θα παραμείνει κενό.</string>
-    <string name="timeline_open_app">Άνοιγμα εφαρμογής</string>
+    <string name="timeline_open_app">Μετάβαση στην αρχική οθόνη</string>
+    <string name="timeline_home_unavailable">Δεν ήταν δυνατό το άνοιγμα της αρχικής οθόνης. Μεταβείτε χειροκίνητα σε άλλη εφαρμογή.</string>
     <string name="timeline_open_settings">Άνοιγμα ρυθμίσεων</string>
     <string name="timeline_hint_tap_entry">Δεν λειτουργεί μια εφαρμογή; Πατήστε την καταχώρισή της για να προσαρμόσετε την προστασία της.</string>
     <string name="timeline_hint_dismiss">Εντάξει</string>
@@ -305,7 +306,7 @@
     <string name="msg_sure">Είστε σίγουρος;</string>
     <string name="msg_started">Αναζήτηση ιχνηλατών…</string>
     <string name="msg_waiting">Αναμονή για συμβάν</string>
-    <string name="msg_disabled">Χρησιμοποιήστε τον παραπάνω διακόπτη για να ενεργοποιήσετε το TrackerControl.</string>
+    <string name="msg_disabled">Το TrackerControl είναι απενεργοποιημένο. Εμφανίζονται οι αποθηκευμένοι κανόνες.</string>
     <string name="msg_revoked">Το TrackerControl αποσυνδέθηκε, πιθανώς από άλλη εφαρμογή VPN ή από το σύστημα. Πατήστε για επανασύνδεση.</string>
     <string name="msg_installed">Προβλήματα με %1$s;</string>
     <string name="msg_installed_description">Επιτρέψτε στην εφαρμογή να επικοινωνεί με εταιρείες</string>
@@ -389,12 +390,12 @@
     <string name="accessibility_tracker_blocking_enabled">Ο αποκλεισμός ιχνηλατών είναι ενεργοποιημένος</string>
     <string name="accessibility_tracker_blocking_disabled">Ο αποκλεισμός ιχνηλατών είναι απενεργοποιημένος</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">επικοινώνησε με %d εταιρεία την προηγούμενη εβδομάδα</item>
-        <item quantity="other">επικοινώνησε με %d εταιρείες την προηγούμενη εβδομάδα</item>
+        <item quantity="one">%d εταιρεία τις τελευταίες 7 ημέρες</item>
+        <item quantity="other">%d εταιρείες τις τελευταίες 7 ημέρες</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">επικοινωνεί με %d εταιρεία συνολικά</item>
-        <item quantity="other">επικοινωνεί με %d εταιρείες συνολικά</item>
+        <item quantity="one">%d εταιρεία συνολικά</item>
+        <item quantity="other">%d εταιρείες συνολικά</item>
     </plurals>
     <string name="confirm_ipinfo_title">Ανάκτηση πληροφοριών οργανισμού;</string>
     <string name="confirm_ipinfo">Αυτό θα επικοινωνήσει με την εξωτερική υπηρεσία ipinfo.io, και θα μοιραστεί τα δεδομένα σχετικά με τις διευθύνσεις IP που επικοινωνούν μαζί τους.</string>
@@ -575,9 +576,9 @@
     <string name="detected_trackers">Βιβλιοθήκες Ιχνηλατών που Εντοπίστηκαν: %s</string>
     <string name="analyzing_classes_progress">Ανάλυση κλάσεων… %d%%</string>
     <string name="none">Κανένα</string>
-    <string name="trackers_static_explanation">Το TrackerControl ανιχνεύει την παρακολούθηση στον κώδικα (\'βιβλιοθήκες\') και την κυκλοφορία στο δίκτυο των εφαρμογών.\n\nΗ παρακολούθηση που ανιχνεύεται στην κίνηση δικτύου μπορεί να αποκλειστεί με το TrackerControl.</string>
-    <string name="trackers_static_explanation_playstore">Το TrackerControl ανιχνεύει την παρακολούθηση στον κώδικα (\'βιβλιοθήκες\') και την κίνηση στο δίκτυο των εφαρμογών.</string>
-    <string name="trackers_static_disclaimer">Σημείωση: Ο εντοπισμός κώδικα βιβλιοθήκης ιχνηλατών δεν σημαίνει ότι χρησιμοποιείται ενεργά. Ορισμένες εφαρμογές μπορεί να έχουν αφαιρέσει ή απενεργοποιήσει αυτές τις βιβλιοθήκες, αλλά τα ίχνη τους μπορούν ακόμη να εντοπιστούν.</string>
+    <string name="trackers_static_explanation">Το TrackerControl σαρώνει τον κώδικα της εφαρμογής για γνωστές βιβλιοθήκες ιχνηλατών. Μπορείτε να αποκλείσετε τα αιτήματα δικτύου τους στην καρτέλα «Ιχνηλάτες».</string>
+    <string name="trackers_static_explanation_playstore">Το TrackerControl σαρώνει τον κώδικα της εφαρμογής για γνωστές βιβλιοθήκες ιχνηλατών.</string>
+    <string name="trackers_static_disclaimer">Μια βιβλιοθήκη μπορεί να υπάρχει χωρίς να είναι ενεργή. Στην καρτέλα «Ιχνηλάτες» μπορείτε να δείτε με ποιες εταιρείες επικοινώνησε η εφαρμογή.</string>
     <string name="analyze_tracker_libraries">Ανάλυση βιβλιοθηκών ιχνηλατών</string>
     <string name="update_analysis">Ενημέρωση ανάλυσης</string>
     <string name="analysis_outdated_version">\n\nΣημείωση: Η ανάλυση αφορά προηγούμενη έκδοση της εφαρμογής. Ενδέχεται να έχουν αλλάξει οι ενσωματωμένες βιβλιοθήκες παρακολούθησης.</string>

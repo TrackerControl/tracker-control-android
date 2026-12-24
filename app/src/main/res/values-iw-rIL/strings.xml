@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">מדיניות פרטיות</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">מדניות קובצי עוגיות</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl זמינה גם ל-iOS</a></string>
     <string name="channel_foreground">שירות מופעל</string>
-    <string name="channel_notify">הודעות כלליות</string>
-    <string name="channel_access">גישה להתראות</string>
+    <string name="channel_warnings">אזהרות ושגיאות</string>
+    <string name="channel_installs">התקנות של אפליקציות חדשות</string>
     <string name="menu_search">חפש אפליקציה</string>
     <string name="menu_filter">סינון אפליקציות</string>
     <string name="menu_app_user">הצג אפליקציות משתמש</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">פתרון בעיות</string>
     <string name="menu_about">אודות</string>
     <string name="timeline_empty_disabled_title">TrackerControl כבויה</string>
-    <string name="timeline_empty_disabled_subtitle">הפעל את TrackerControl באמצעות המתג בפינה השמאלית העליונה. פעילות העוקבים מהאפליקציות שלך תופיע כאן.</string>
+    <string name="timeline_empty_disabled_subtitle">הפעל את TrackerControl באמצעות המתג בסרגל הכלים. לאחר מכן תופיע כאן פעילות העוקבים באפליקציות שלך.</string>
     <string name="timeline_empty_enabled_title">מחפש עוקבים…</string>
     <string name="timeline_empty_enabled_subtitle">רוב האפליקציות פונות לעוקבים רק בזמן השימוש בהן. פתח אפליקציה ואז חזור לכאן — פעילות העוקבים שלה תופיע.</string>
     <string name="timeline_empty_recording_off_title">הקלטת עוקבים כבויה</string>
     <string name="timeline_empty_recording_off_subtitle">האפשרות \"חפש עוקבים חדשים\" כבויה בהגדרות המתקדמות. העוקבים עדיין נחסמים, אך אינם מתועדים עוד, ולכן ציר הזמן הזה נשאר ריק. הפעל אותה מחדש כדי לראות שוב את פעילות העוקבים.</string>
     <string name="timeline_empty_recording_unavailable_title">הקלטת עוקבים אינה זמינה</string>
     <string name="timeline_empty_recording_unavailable_subtitle">גרסה זו של TrackerControl אינה חושפת הקלטת פעילות עוקבים. החסימה עדיין פועלת, אך ציר הזמן הזה יישאר ריק.</string>
-    <string name="timeline_open_app">פתח אפליקציה</string>
+    <string name="timeline_open_app">מעבר למסך הבית</string>
+    <string name="timeline_home_unavailable">לא ניתן היה לפתוח את מסך הבית. עבור לאפליקציה אחרת באופן ידני.</string>
     <string name="timeline_open_settings">פתח הגדרות</string>
     <string name="timeline_hint_tap_entry">אפליקציה לא עובדת? הקש על הרשומה שלה כדי להתאים את ההגנה.</string>
     <string name="timeline_hint_dismiss">הבנתי</string>
@@ -312,7 +313,7 @@
     <string name="msg_sure">אתה בטוח?</string>
     <string name="msg_started">מחפש עוקבים…</string>
     <string name="msg_waiting">ממתין לאירוע</string>
-    <string name="msg_disabled">השתמש במתג למעלה כדי להפעיל את TrackerControl.</string>
+    <string name="msg_disabled">TrackerControl כבוי. מוצגים הכללים השמורים.</string>
     <string name="msg_revoked">TrackerControl נותק, ככל הנראה על ידי אפליקציית VPN אחרת או על ידי המערכת. הקש כדי להתחבר מחדש.</string>
     <string name="msg_installed">יש בעיות עם %1$s?</string>
     <string name="msg_installed_description">אפשר לאפליקציה ליצור קשר עם חברות</string>
@@ -396,14 +397,14 @@
     <string name="accessibility_tracker_blocking_enabled">חסימת עוקבים מופעלת</string>
     <string name="accessibility_tracker_blocking_disabled">חסימת עוקבים מושבתת</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">יצר קשר עם %d חברה בשבוע שעבר</item>
-        <item quantity="two">יצר קשר עם %d חברות בשבוע שעבר</item>
-        <item quantity="other">יצר קשר עם %d חברות בשבוע שעבר</item>
+        <item quantity="one">מספר החברות ב־7 הימים האחרונים: %d</item>
+        <item quantity="two">מספר החברות ב־7 הימים האחרונים: %d</item>
+        <item quantity="other">מספר החברות ב־7 הימים האחרונים: %d</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">יצר קשר עם %d חברה בסך הכול</item>
-        <item quantity="two">יצר קשר עם %d חברות בסך הכול</item>
-        <item quantity="other">יצר קשר עם %d חברות בסך הכול</item>
+        <item quantity="one">סך כל החברות: %d</item>
+        <item quantity="two">סך כל החברות: %d</item>
+        <item quantity="other">סך כל החברות: %d</item>
     </plurals>
     <string name="confirm_ipinfo_title">האם לאחזר את פרטי הארגון?</string>
     <string name="confirm_ipinfo">פעולה זו תיצור קשר עם השירות החיצוני ipinfo.io, וישתף איתם נתונים לגבי כתובות IP שאליו יצרו קשר.</string>
@@ -563,9 +564,9 @@
     <string name="detected_trackers">ספריות מעקב שזוהו: %s</string>
     <string name="analyzing_classes_progress">מנתח מחלקות… %d%%</string>
     <string name="none">ללא</string>
-    <string name="trackers_static_explanation">TrackerControl מזהה מעקב בקוד (\'ספריות\') ותעבורת רשת של אפליקציות.\n\nניתן לחסום מעקב שמתגלה בתעבורת הרשת באמצעות TrackerControl.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl מזהה מעקב בקוד (\'ספריות\') ותעבורת רשת של אפליקציות.</string>
-    <string name="trackers_static_disclaimer">הערה: זיהוי קוד של ספריית עוקבים אינו אומר שנעשה בו שימוש פעיל. ייתכן שאפליקציות הסירו או השביתו ספריות אלו, אך עדיין ניתן לזהות עקבות שלהן.</string>
+    <string name="trackers_static_explanation">TrackerControl סורק את קוד האפליקציה כדי לאתר ספריות מעקב מוכרות. אפשר לחסום את בקשות הרשת שלהן בכרטיסייה ״עוקבים״.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl סורק את קוד האפליקציה כדי לאתר ספריות מעקב מוכרות.</string>
+    <string name="trackers_static_disclaimer">ספרייה יכולה להימצא באפליקציה בלי להיות פעילה. בכרטיסייה ״עוקבים״ אפשר לראות עם אילו חברות האפליקציה יצרה קשר.</string>
     <string name="analyze_tracker_libraries">נתח ספריות עוקבים</string>
     <string name="update_analysis">עדכן ניתוח</string>
     <string name="analysis_outdated_version">\n\nהערה: הניתוח הוא של גרסה קודמת של האפליקציה. ייתכן שהדבר שינה את ספריות המעקב המשולבות.</string>

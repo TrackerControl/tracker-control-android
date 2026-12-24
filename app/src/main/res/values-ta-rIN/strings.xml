@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">தனியுரிமைக் கொள்கை</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">குக்கீ கொள்கை</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl iOS-க்கும் கிடைக்கிறது</a></string>
     <string name="channel_foreground">இயங்கும் சேவைகள்</string>
-    <string name="channel_notify">பொதுவான அறிவிப்புகள்</string>
-    <string name="channel_access">அணுகல் அறிவிப்புகள்</string>
+    <string name="channel_warnings">எச்சரிக்கைகளும் பிழைகளும்</string>
+    <string name="channel_installs">புதிய பயன்பாட்டு நிறுவல்கள்</string>
     <string name="menu_search">பயன்பாட்டைத் தேடு</string>
     <string name="menu_filter">பயன்பாடுகளை வடிகட்டு</string>
     <string name="menu_app_user">பயனர் பயன்பாடுகளைக் காட்டு</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">சிக்கல் தீர்வு</string>
     <string name="menu_about">பற்றி</string>
     <string name="timeline_empty_disabled_title">TrackerControl முடக்கப்பட்டுள்ளது</string>
-    <string name="timeline_empty_disabled_subtitle">மேல் வலதுபுறச் சுவிட்சைப் பயன்படுத்தி TrackerControl-ஐ இயக்கவும். பின்னர் உங்கள் பயன்பாடுகளின் டிராக்கர் செயல்பாடு இங்கே தோன்றும்.</string>
+    <string name="timeline_empty_disabled_subtitle">கருவிப்பட்டியில் உள்ள சுவிட்சைப் பயன்படுத்தி TrackerControl-ஐ இயக்கவும். பின்னர் உங்கள் பயன்பாடுகளின் டிராக்கர் செயல்பாடு இங்கே தோன்றும்.</string>
     <string name="timeline_empty_enabled_title">டிராக்கர்களைக் கண்காணிக்கிறது…</string>
     <string name="timeline_empty_enabled_subtitle">பெரும்பாலான பயன்பாடுகள் நீங்கள் பயன்படுத்தும்போது மட்டுமே டிராக்கர்களைத் தொடர்புகொள்கின்றன. ஒரு பயன்பாட்டைத் திறந்து மீண்டும் இங்கே வாருங்கள் — அதன் டிராக்கர் செயல்பாடு தோன்றும்.</string>
     <string name="timeline_empty_recording_off_title">டிராக்கர் பதிவு முடக்கப்பட்டுள்ளது</string>
     <string name="timeline_empty_recording_off_subtitle">மேம்பட்ட அமைப்புகளில் “புதிய டிராக்கர்களைத் தேடு” முடக்கப்பட்டுள்ளது. டிராக்கர்கள் இன்னும் தடுக்கப்படுகின்றன, ஆனால் இனி பதிவு செய்யப்படாததால் இந்தக் காலவரிசை காலியாக உள்ளது. டிராக்கர் செயல்பாட்டை மீண்டும் பார்க்க அதை இயக்கவும்.</string>
     <string name="timeline_empty_recording_unavailable_title">டிராக்கர் பதிவு கிடைக்கவில்லை</string>
     <string name="timeline_empty_recording_unavailable_subtitle">இந்த TrackerControl பதிப்பு டிராக்கர் செயல்பாட்டுப் பதிவை வழங்காது. தடுப்பு தொடர்ந்து செயல்படும், ஆனால் இந்தக் காலவரிசை காலியாகவே இருக்கும்.</string>
-    <string name="timeline_open_app">பயன்பாட்டைத் திற</string>
+    <string name="timeline_open_app">முகப்புத் திரைக்குச் செல்லவும்</string>
+    <string name="timeline_home_unavailable">முகப்புத் திரையைத் திறக்க முடியவில்லை. வேறொரு பயன்பாட்டுக்கு நீங்களே மாறவும்.</string>
     <string name="timeline_open_settings">அமைப்புகளைத் திற</string>
     <string name="timeline_hint_tap_entry">பயன்பாடு வேலை செய்யவில்லையா? அதன் பாதுகாப்பை மாற்ற, அதன் பதிவைத் தட்டவும்.</string>
     <string name="timeline_hint_dismiss">புரிந்தது</string>
@@ -303,7 +304,7 @@
     <string name="msg_sure">நிச்சயமாகவா?</string>
     <string name="msg_started">டிராக்கர்களைத் தேடுகிறது…</string>
     <string name="msg_waiting">நிகழ்வுக்காகக் காத்திருக்கிறது</string>
-    <string name="msg_disabled">TrackerControl-ஐ இயக்க மேலுள்ள சுவிட்சைப் பயன்படுத்தவும்.</string>
+    <string name="msg_disabled">TrackerControl முடக்கப்பட்டுள்ளது. சேமித்த விதிகள் காட்டப்படுகின்றன.</string>
     <string name="msg_revoked">TrackerControl துண்டிக்கப்பட்டது; வேறொரு VPN பயன்பாடு அல்லது கணினியால் இருக்கலாம். மீண்டும் இணைக்கத் தட்டவும்.</string>
     <string name="msg_installed">%1$s-இல் சிக்கல்களா?</string>
     <string name="msg_installed_description">பயன்பாடு நிறுவனங்களைத் தொடர்புகொள்ள அனுமதி</string>
@@ -381,12 +382,12 @@
     <string name="accessibility_tracker_blocking_enabled">டிராக்கர் தடுப்பு இயக்கப்பட்டது</string>
     <string name="accessibility_tracker_blocking_disabled">டிராக்கர் தடுப்பு முடக்கப்பட்டது</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">கடந்த வாரம் %d நிறுவனத்தைத் தொடர்புகொண்டது</item>
-        <item quantity="other">கடந்த வாரம் %d நிறுவனங்களைத் தொடர்புகொண்டது</item>
+        <item quantity="one">கடந்த 7 நாட்களில் %d நிறுவனம்</item>
+        <item quantity="other">கடந்த 7 நாட்களில் %d நிறுவனங்கள்</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">முழு காலத்திலும் %d நிறுவனத்தைத் தொடர்புகொண்டது</item>
-        <item quantity="other">முழு காலத்திலும் %d நிறுவனங்களைத் தொடர்புகொண்டது</item>
+        <item quantity="one">மொத்தம் %d நிறுவனம்</item>
+        <item quantity="other">மொத்தம் %d நிறுவனங்கள்</item>
     </plurals>
     <string name="confirm_ipinfo_title">நிறுவனத் தகவலைப் பெறவா?</string>
     <string name="confirm_ipinfo">இது வெளிப்புறச் சேவையான ipinfo.io-வைத் தொடர்புகொண்டு, தொடர்புகொள்ளப்பட்ட IP முகவரிகள் பற்றிய தரவை அவர்களுடன் பகிரும்.</string>
@@ -564,9 +565,9 @@ Android பயன்பாடு %1$s (ID: %2$s)-ன் தரவுக் க�
     <string name="detected_trackers">கண்டறியப்பட்ட டிராக்கர் நூலகங்கள்: %s</string>
     <string name="analyzing_classes_progress">வகுப்புகளைப் பகுப்பாய்வு செய்கிறது… %d%%</string>
     <string name="none">எதுவுமில்லை</string>
-    <string name="trackers_static_explanation">TrackerControl பயன்பாடுகளின் குறியீட்டிலும் (\'நூலகங்கள்\') நெட்வொர்க் போக்குவரத்திலும் கண்காணிப்பைக் கண்டறிகிறது.\n\nநெட்வொர்க் போக்குவரத்தில் கண்டறியப்படும் கண்காணிப்பை TrackerControl மூலம் தடுக்கலாம்.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl பயன்பாடுகளின் குறியீட்டிலும் (\'நூலகங்கள்\') நெட்வொர்க் போக்குவரத்திலும் கண்காணிப்பைக் கண்டறிகிறது.</string>
-    <string name="trackers_static_disclaimer">குறிப்பு: டிராக்கர் நூலகக் குறியீடு கண்டறியப்பட்டதனால் அது செயலில் பயன்படுத்தப்படுகிறது என்று பொருளல்ல. சில பயன்பாடுகள் இந்த நூலகங்களை அகற்றியிருக்கலாம் அல்லது முடக்கியிருக்கலாம்; இருப்பினும் தடயங்கள் கண்டறியப்படலாம்.</string>
+    <string name="trackers_static_explanation">TrackerControl பயன்பாட்டின் குறியீட்டைச் சரிபார்த்து, அதிலுள்ள அறியப்பட்ட டிராக்கர் நூலகங்களைக் கண்டறிகிறது. அவற்றின் நெட்வொர்க் கோரிக்கைகளை ‘டிராக்கர்கள்’ தாவலில் தடுக்கலாம்.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl பயன்பாட்டின் குறியீட்டைச் சரிபார்த்து, அதிலுள்ள அறியப்பட்ட டிராக்கர் நூலகங்களைக் கண்டறிகிறது.</string>
+    <string name="trackers_static_disclaimer">ஒரு நூலகம் பயன்பாட்டில் இருந்தாலும் அது செயல்படாமல் இருக்கலாம். பயன்பாடு எந்த நிறுவனங்களைத் தொடர்புகொண்டது என்பதை ‘டிராக்கர்கள்’ தாவலில் பார்க்கலாம்.</string>
     <string name="analyze_tracker_libraries">டிராக்கர் நூலகங்களைப் பகுப்பாய்வு செய்</string>
     <string name="update_analysis">பகுப்பாய்வைப் புதுப்பி</string>
     <string name="analysis_outdated_version">\n\nகுறிப்பு: பகுப்பாய்வு முந்தைய பயன்பாட்டுப் பதிப்பைச் சார்ந்தது. ஒருங்கிணைக்கப்பட்ட டிராக்கர் நூலகங்கள் மாறியிருக்கலாம்.</string>

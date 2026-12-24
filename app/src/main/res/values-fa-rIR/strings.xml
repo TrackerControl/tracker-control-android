@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">سیاست حریم خصوصی</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">سیاست کوکی‌ها</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl برای iOS نیز در دسترس است</a></string>
     <string name="channel_foreground">سرویس‌های در حال اجرا</string>
-    <string name="channel_notify">اعلان‌های عمومی</string>
-    <string name="channel_access">اعلان‌های دسترسی</string>
+    <string name="channel_warnings">هشدارها و خطاها</string>
+    <string name="channel_installs">نصب برنامه‌های جدید</string>
     <string name="menu_search">جستوجوی برنامه</string>
     <string name="menu_filter">فیلتر کردن برنامه‌ها</string>
     <string name="menu_app_user">نمایش برنامه‌های کاربر</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">عیب یابی</string>
     <string name="menu_about">درباره ما</string>
     <string name="timeline_empty_disabled_title">TrackerControl خاموش است</string>
-    <string name="timeline_empty_disabled_subtitle">TrackerControl را با کلید بالا سمت راست فعال کنید. سپس فعالیت ردیاب‌های برنامه‌هایتان اینجا نشان داده می‌شود.</string>
+    <string name="timeline_empty_disabled_subtitle">TrackerControl را با کلید نوار ابزار فعال کنید. سپس فعالیت ردیاب‌های برنامه‌هایتان اینجا نمایش داده می‌شود.</string>
     <string name="timeline_empty_enabled_title">در حال جست‌وجوی ردیاب‌ها…</string>
     <string name="timeline_empty_enabled_subtitle">بیشتر برنامه‌ها فقط هنگام استفادهٔ شما با ردیاب‌ها تماس می‌گیرند. یک برنامه را باز کنید و سپس برگردید؛ فعالیت ردیاب آن اینجا نشان داده می‌شود.</string>
     <string name="timeline_empty_recording_off_title">ضبط ردیاب‌ها خاموش است</string>
     <string name="timeline_empty_recording_off_subtitle">گزینهٔ «جست‌وجوی ردیاب‌های جدید» در تنظیمات پیشرفته خاموش است. ردیاب‌ها همچنان مسدود می‌شوند، اما دیگر ضبط نمی‌شوند؛ بنابراین این خط زمانی خالی می‌ماند. برای دیدن دوبارهٔ فعالیت ردیاب‌ها آن را روشن کنید.</string>
     <string name="timeline_empty_recording_unavailable_title">ضبط ردیاب‌ها در دسترس نیست</string>
     <string name="timeline_empty_recording_unavailable_subtitle">این نسخه از TrackerControl ضبط فعالیت ردیاب‌ها را ارائه نمی‌کند. مسدودسازی همچنان کار می‌کند، اما این خط زمانی خالی می‌ماند.</string>
-    <string name="timeline_open_app">باز کردن یک برنامه</string>
+    <string name="timeline_open_app">رفتن به صفحهٔ اصلی</string>
+    <string name="timeline_home_unavailable">صفحهٔ اصلی باز نشد. خودتان به برنامهٔ دیگری بروید.</string>
     <string name="timeline_open_settings">باز کردن تنظیمات</string>
     <string name="timeline_hint_tap_entry">برنامه‌ای کار نمی‌کند؟ برای تنظیم محافظت آن روی ورودی‌اش ضربه بزنید.</string>
     <string name="timeline_hint_dismiss">متوجه شدم</string>
@@ -307,7 +308,7 @@
     <string name="msg_sure">مطمئن هستید؟</string>
     <string name="msg_started">در حال جست‌وجوی ردیاب‌ها…</string>
     <string name="msg_waiting">در انتظار رویداد</string>
-    <string name="msg_disabled">برای فعال کردن TrackerControl از کلید بالا استفاده کنید.</string>
+    <string name="msg_disabled">TrackerControl خاموش است. قوانین ذخیره‌شده نمایش داده می‌شوند.</string>
     <string name="msg_revoked">اتصال TrackerControl قطع شد، احتمالاً توسط برنامهٔ VPN دیگری یا سیستم. برای اتصال دوباره ضربه بزنید.</string>
     <string name="msg_installed">مشکلی با %1$s دارید؟</string>
     <string name="msg_installed_description">اجازه دهید برنامه با شرکت‌ها تماس بگیرد</string>
@@ -388,12 +389,12 @@
     <string name="accessibility_tracker_blocking_enabled">مسدودسازی ردیاب‌ها فعال است</string>
     <string name="accessibility_tracker_blocking_disabled">مسدودسازی ردیاب‌ها غیرفعال است</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">هفتهٔ گذشته با %d شرکت تماس گرفته شد</item>
-        <item quantity="other">هفتهٔ گذشته با %d شرکت تماس گرفته شد</item>
+        <item quantity="one">%d شرکت در ۷ روز گذشته</item>
+        <item quantity="other">%d شرکت در ۷ روز گذشته</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">در مجموع با %d شرکت تماس گرفته شد</item>
-        <item quantity="other">در مجموع با %d شرکت تماس گرفته شد</item>
+        <item quantity="one">در مجموع %d شرکت</item>
+        <item quantity="other">در مجموع %d شرکت</item>
     </plurals>
     <string name="confirm_ipinfo_title">اطلاعات سازمان را دریافت می‌کنید؟</string>
     <string name="confirm_ipinfo">این کار با سرویس خارجی ipinfo.io تماس می‌گیرد و داده‌های مربوط به نشانی‌های IP تماس‌گرفته‌شده را با آن به اشتراک می‌گذارد.</string>
@@ -571,9 +572,9 @@
     <string name="detected_trackers">کتابخانه‌های ردیاب شناسایی‌شده: %s</string>
     <string name="analyzing_classes_progress">در حال تحلیل کلاس‌ها… %d%%</string>
     <string name="none">هیچ‌کدام</string>
-    <string name="trackers_static_explanation">TrackerControl ردیابی را در کد («کتابخانه‌ها») و ترافیک شبکهٔ برنامه‌ها شناسایی می‌کند.\n\nردیابی شناسایی‌شده در ترافیک شبکه را می‌توان با TrackerControl مسدود کرد.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl ردیابی را در کد («کتابخانه‌ها») و ترافیک شبکهٔ برنامه‌ها شناسایی می‌کند.</string>
-    <string name="trackers_static_disclaimer">توجه: شناسایی کد کتابخانهٔ ردیاب به معنی استفادهٔ فعال از آن نیست. برخی برنامه‌ها ممکن است این کتابخانه‌ها را حذف یا غیرفعال کرده باشند، اما آثارشان همچنان قابل شناسایی است.</string>
+    <string name="trackers_static_explanation">TrackerControl کد برنامه را برای یافتن کتابخانه‌های ردیاب شناخته‌شده بررسی می‌کند. می‌توانید درخواست‌های شبکهٔ این کتابخانه‌ها را در زبانهٔ «ردیاب‌ها» مسدود کنید.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl کد برنامه را برای یافتن کتابخانه‌های ردیاب شناخته‌شده بررسی می‌کند.</string>
+    <string name="trackers_static_disclaimer">ممکن است کتابخانه‌ای در برنامه وجود داشته باشد، ولی فعال نباشد. در زبانهٔ «ردیاب‌ها» ببینید برنامه با کدام شرکت‌ها ارتباط برقرار کرده است.</string>
     <string name="analyze_tracker_libraries">تحلیل کتابخانه‌های ردیاب</string>
     <string name="update_analysis">به‌روزرسانی تحلیل</string>
     <string name="analysis_outdated_version">\n\nتوجه: تحلیل مربوط به نسخهٔ قبلی برنامه است. ممکن است کتابخانه‌های ردیابی یکپارچه تغییر کرده باشند.</string>

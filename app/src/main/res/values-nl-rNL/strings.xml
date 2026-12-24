@@ -8,8 +8,8 @@
     <string name="app_privacy">&lt;a href=\"https://github.com/TrackerControl/tracker-control-android#privacy-notice\"&gt;&lt;a href=\"https://github.com/TrackerControl/tracker-control-android#privacy-notice\"&gt;Privacybeleid&lt;/a&gt; &lt;a href=\"https://github.com/TrackerControl/tracker-control-android#cookie-policy\"&gt;Cookiebeleid&lt;/a&gt;</string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl is ook beschikbaar voor iOS</a></string>
     <string name="channel_foreground">Actieve services</string>
-    <string name="channel_notify">Algemene meldingen</string>
-    <string name="channel_access">Toegangsmeldingen</string>
+    <string name="channel_warnings">Waarschuwingen en fouten</string>
+    <string name="channel_installs">Installatie van nieuwe apps</string>
     <string name="menu_search">Zoek naar app</string>
     <string name="menu_filter">Apps filteren</string>
     <string name="menu_app_user">Gebruikers-apps weergeven</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Problemen oplossen</string>
     <string name="menu_about">Over</string>
     <string name="timeline_empty_disabled_title">TrackerControl is uitgeschakeld</string>
-    <string name="timeline_empty_disabled_subtitle">Schakel TrackerControl in met behulp van de schakelaar rechtsboven. Tracker activiteit van uw apps zal dan hier verschijnen.</string>
+    <string name="timeline_empty_disabled_subtitle">Schakel TrackerControl in met de schakelaar op de werkbalk. Trackeractiviteit van uw apps zal dan hier verschijnen.</string>
     <string name="timeline_empty_enabled_title">Zoeken naar trackers…</string>
     <string name="timeline_empty_enabled_subtitle">De meeste apps nemen alleen contact op met trackers wanneer je ze gebruikt. Open een app en kom daarna terug — de tracker activiteit verschijnt hier.</string>
     <string name="timeline_empty_recording_off_title">Registratie van trackers staat uit</string>
     <string name="timeline_empty_recording_off_subtitle">‘Nieuwe trackers zoeken’ staat uit in de geavanceerde instellingen. Trackers worden nog steeds geblokkeerd, maar niet meer geregistreerd, dus deze tijdlijn blijft leeg. Schakel dit weer in om opnieuw trackeractiviteit te zien.</string>
     <string name="timeline_empty_recording_unavailable_title">Registratie van trackers niet beschikbaar</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Deze versie van TrackerControl biedt geen registratie van trackeractiviteit. Blokkeren werkt nog steeds, maar deze tijdlijn blijft leeg.</string>
-    <string name="timeline_open_app">Open een app</string>
+    <string name="timeline_open_app">Naar het startscherm</string>
+    <string name="timeline_home_unavailable">Kan het startscherm niet openen. Schakel handmatig over naar een andere app.</string>
     <string name="timeline_open_settings">Instellingen openen</string>
     <string name="timeline_hint_tap_entry">Werkt een app niet? Tik op de app om de bescherming aan te passen.</string>
     <string name="timeline_hint_dismiss">Begrepen</string>
@@ -310,7 +311,7 @@
     <string name="msg_sure">Weet je het zeker?</string>
     <string name="msg_started">Op zoek naar trackers…</string>
     <string name="msg_waiting">Wacht op gebeurtenis</string>
-    <string name="msg_disabled">Gebruik bovenstaande schakelaar om TrackerControl te activeren.</string>
+    <string name="msg_disabled">TrackerControl staat uit. De opgeslagen regels worden weergegeven.</string>
     <string name="msg_revoked">TrackerControl is losgekoppeld, waarschijnlijk door een andere VPN-app of het systeem. Tik om opnieuw te verbinden.</string>
     <string name="msg_installed">Problemen met %1$s?</string>
     <string name="msg_installed_description">Toestaan dat app contact opneemt met bedrijven</string>
@@ -394,12 +395,12 @@ Het internetverkeer wordt niet naar een externe VPN-server gestuurd.</string>
     <string name="accessibility_tracker_blocking_enabled">Trackerblokkering ingeschakeld</string>
     <string name="accessibility_tracker_blocking_disabled">Trackerblokkering uitgeschakeld</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">contact met %d bedrijf afgelopen week</item>
-        <item quantity="other">contact met %d bedrijven afgelopen week</item>
+        <item quantity="one">%d bedrijf in de afgelopen 7 dagen</item>
+        <item quantity="other">%d bedrijven in de afgelopen 7 dagen</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">in totaal contact gehad met %d bedrijf</item>
-        <item quantity="other">in totaal contact gehad met %d bedrijven</item>
+        <item quantity="one">%d bedrijf in totaal</item>
+        <item quantity="other">%d bedrijven in totaal</item>
     </plurals>
     <string name="confirm_ipinfo_title">Informatie over organisatie ophalen?</string>
     <string name="confirm_ipinfo">Dit neemt contact op met de externe dienst ipinfo.io en deelt gegevens over gecontacteerde IP-adressen.</string>
@@ -580,9 +581,9 @@ Hoogachtend,\n\n]]></string>
     <string name="detected_trackers">Gevonden tracker bibliotheken: %s</string>
     <string name="analyzing_classes_progress">Analyseer klassen… %d%%</string>
     <string name="none">Geen</string>
-    <string name="trackers_static_explanation">TrackerControl detecteert tracking in de code (\'libraries\') en het netwerkverkeer van apps.\n\nTracking die in het netwerkverkeer wordt gedetecteerd, kan met TrackerControl worden geblokkeerd.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl detecteert tracking in de code (\'libraries\') en netwerkverkeer van apps.</string>
-    <string name="trackers_static_disclaimer">Let op: detectie van code van trackerbibliotheken betekent niet dat deze actief wordt gebruikt. Sommige apps hebben deze bibliotheken verwijderd of uitgeschakeld, maar sporen ervan kunnen nog steeds worden gedetecteerd.</string>
+    <string name="trackers_static_explanation">TrackerControl doorzoekt de code van de app op bekende trackerbibliotheken. U kunt hun netwerkverzoeken blokkeren op het tabblad Trackers.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl doorzoekt de code van de app op bekende trackerbibliotheken.</string>
+    <string name="trackers_static_disclaimer">Een bibliotheek kan aanwezig zijn zonder actief te zijn. Op het tabblad Trackers ziet u met welke bedrijven de app contact heeft gemaakt.</string>
     <string name="analyze_tracker_libraries">Trackerbibliotheken analyseren</string>
     <string name="update_analysis">Analyse bijwerken</string>
     <string name="analysis_outdated_version">\n\nLet op: de analyse is gebaseerd op een eerdere appversie. Geïntegreerde trackinglibraries kunnen inmiddels zijn gewijzigd.</string>
@@ -650,7 +651,7 @@ Hoogachtend,\n\n]]></string>
     <string name="onboarding_action_disabled">Uitgeschakeld</string>
     <string name="onboarding_action_granted">Toegestaan</string>
     <!-- Insights Screen -->
-    <string name="insights_title">Jouw privacy-inzichten</string>
+    <string name="insights_title">Privacy-inzichten</string>
     <string name="insights_subtitle_7days">Afgelopen 7 dagen</string>
     <string name="insights_tracking_attempts">Gecontacteerde trackerhosts</string>
     <string name="insights_blocked">Geblokkeerd</string>

@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Pravilnik o zasebnosti</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Pravilnik o piškotkih</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl je na voljo tudi za iOS.</a></string>
     <string name="channel_foreground">Storitve v izvajanju</string>
-    <string name="channel_notify">Splošna obvestila</string>
-    <string name="channel_access">Obvestila o dostopu</string>
+    <string name="channel_warnings">Opozorila in napake</string>
+    <string name="channel_installs">Namestitve novih aplikacij</string>
     <string name="menu_search">Poišči program</string>
     <string name="menu_filter">Filtriraj programe</string>
     <string name="menu_app_user">Prikaži uporabniške programe</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Odpravljanje težav</string>
     <string name="menu_about">O programu</string>
     <string name="timeline_empty_disabled_title">TrackerControl je izklopljen.</string>
-    <string name="timeline_empty_disabled_subtitle">S stikalom zgoraj desno omogočite TrackerControl.  Dejavnost sledilcev iz vaših programov se bo nato pojavila tukaj.</string>
+    <string name="timeline_empty_disabled_subtitle">Omogočite TrackerControl s stikalom v orodni vrstici. Dejavnost sledilcev iz vaših programov se bo nato pojavila tukaj.</string>
     <string name="timeline_empty_enabled_title">Nadziranje sledilcev …</string>
     <string name="timeline_empty_enabled_subtitle">Večina programov bo med njihovo uporabo stopila v stik s sledilci.  Odprite program in se nato vrnite sem — dejavnost njegovih sledilcev se bo pojavila tukaj.</string>
     <string name="timeline_empty_recording_off_title">Snemanje sledilcev je izklopljeno.</string>
     <string name="timeline_empty_recording_off_subtitle">\"Poišči nove sledilce\" je v naprednih nastavitvah izklopljeno.  Sledilci bodo še vedno blokirani, vendar se jih ne beleži in je časovnica prazna.  Če si želite ponovno ogledati dejavnost sledilcev, to nastavitev vklopite.</string>
     <string name="timeline_empty_recording_unavailable_title">Snemanje sledilcev ni na voljo.</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Ta različica programa TrackerControl ne prikazuje posnetkov dejavnosti sledilcev.  Blokiranje še vedno deluje, vendar bo časovnica prazna.</string>
-    <string name="timeline_open_app">Odprite program</string>
+    <string name="timeline_open_app">Pojdi na začetni zaslon</string>
+    <string name="timeline_home_unavailable">Začetnega zaslona ni bilo mogoče odpreti. Ročno preklopite na drug program.</string>
     <string name="timeline_open_settings">Odpri nastavitve</string>
     <string name="timeline_hint_tap_entry">Program ne deluje?  Dotaknite se ga, če želite prilagoditi njegovo zaščito.</string>
     <string name="timeline_hint_dismiss">Razumem</string>
@@ -332,7 +333,7 @@
     <string name="msg_sure">Ali ste prepričani?</string>
     <string name="msg_started">Iskanje sledilcev …</string>
     <string name="msg_waiting">Čakanje na dogodek</string>
-    <string name="msg_disabled">Uporabite stikalo zgoraj, da omogočite TrackerControl.</string>
+    <string name="msg_disabled">TrackerControl je izklopljen. Prikazana so shranjena pravila.</string>
     <string name="msg_revoked">Povezava programa TrackerControl je bila prekinjena, kar je verjetno povzročil drug program za VPN ali sistem.  Dotaknite se, če ga želite ponovno povezati.</string>
     <string name="msg_installed">Težave s/z %1$s?</string>
     <string name="msg_installed_description">Dovoli programom, da navežejo stik s podjetji</string>
@@ -417,16 +418,16 @@ Vaš internetni promet se ne pošilja na oddaljeni strežnik VPN.</string>
     <string name="accessibility_tracker_blocking_enabled">Blokiranje sledilcev je omogočeno.</string>
     <string name="accessibility_tracker_blocking_disabled">Blokiranje sledilcev je onemogočeno.</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">je prejšnji teden navezal stik z %d-im podjetjem</item>
-        <item quantity="two">je prejšnji teden navezal stik z %d-mi podjetji</item>
-        <item quantity="few">je prejšnji teden navezal stik s %d-mi podjetji</item>
-        <item quantity="other">je prejšnji teden navezal stik s/z %d-mi podjetji</item>
+        <item quantity="one">%d podjetje v zadnjih 7 dneh</item>
+        <item quantity="two">%d podjetji v zadnjih 7 dneh</item>
+        <item quantity="few">%d podjetja v zadnjih 7 dneh</item>
+        <item quantity="other">%d podjetij v zadnjih 7 dneh</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">je do sedaj navezal stik z %d-im podjetjem</item>
-        <item quantity="two">je do sedaj navezal stik z %d-mi podjetji</item>
-        <item quantity="few">je do sedaj navezal stik s %d-mi podjetji</item>
-        <item quantity="other">je do sedaj navezal stik s/z %d-mi podjetji</item>
+        <item quantity="one">Skupaj %d podjetje</item>
+        <item quantity="two">Skupaj %d podjetji</item>
+        <item quantity="few">Skupaj %d podjetja</item>
+        <item quantity="other">Skupaj %d podjetij</item>
     </plurals>
     <string name="confirm_ipinfo_title">Pridobi podatke o ustanovi?</string>
     <string name="confirm_ipinfo">To bo stopilo v stik z zunanjo storitvijo ipinfo.io in ji sporočilo podatke o IP-naslovu stika.</string>
@@ -609,9 +610,9 @@ S spoštovanjem,\n\n]]></string>
     <string name="detected_trackers">Zaznane sledilne knjižnice: %s</string>
     <string name="analyzing_classes_progress">Preučevanje razredov … %d%%</string>
     <string name="none">Brez</string>
-    <string name="trackers_static_explanation">TrackerControl sledenje zazna v kodi (\'knjižnicah\') in omrežnem prometu programov.\n\nSledenje, ki je zaznano v omrežnem prometu, lahko TrackerControl blokira.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl sledenje zazna v kodi (\'knjižnicah\') in omrežnem prometu programov.</string>
-    <string name="trackers_static_disclaimer">Opomba: zaznavanje kode sledilnih knjižnic še ne pomeni, da se dejavno uporabljajo.  Nekateri programi so lahko te knjižnice odstranili ali onemogočili, vendar je še vedno mogoče zaznati njihove sledi.</string>
+    <string name="trackers_static_explanation">TrackerControl v kodi programa išče znane knjižnice sledilcev. Njihove omrežne zahteve lahko blokirate na zavihku Sledilci.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl v kodi programa išče znane knjižnice sledilcev.</string>
+    <string name="trackers_static_disclaimer">Knjižnica je lahko prisotna, tudi če ni dejavna. Na zavihku Sledilci preverite, s katerimi podjetji je program vzpostavil stik.</string>
     <string name="analyze_tracker_libraries">Preuči knjižnice sledilcev</string>
     <string name="update_analysis">Posodobi preučitev</string>
     <string name="analysis_outdated_version">\n\nOpomba: preučevanje je od prejšnje različice programa.  To je lahko spremenilo vgrajene knjižnice sledilcev.</string>

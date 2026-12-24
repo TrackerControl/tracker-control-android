@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Privatlivspolitik</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Cookie-politik</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl fås også til iOS</a></string>
     <string name="channel_foreground">Kørende tjenester</string>
-    <string name="channel_notify">Generelle notifikationer</string>
-    <string name="channel_access">Tilgå notifikationer</string>
+    <string name="channel_warnings">Advarsler og fejl</string>
+    <string name="channel_installs">Installation af nye apps</string>
     <string name="menu_search">Søg efter app</string>
     <string name="menu_filter">Filtrér apps</string>
     <string name="menu_app_user">Vis brugerapps</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Fejlfinding</string>
     <string name="menu_about">Om</string>
     <string name="timeline_empty_disabled_title">TrackerControl er deaktiveret</string>
-    <string name="timeline_empty_disabled_subtitle">Aktivér TrackerControl med kontakten øverst til højre. Trackeraktivitet fra dine apps vises derefter her.</string>
+    <string name="timeline_empty_disabled_subtitle">Aktivér TrackerControl med kontakten på værktøjslinjen. Trackeraktivitet fra dine apps vises derefter her.</string>
     <string name="timeline_empty_enabled_title">Leder efter trackere…</string>
     <string name="timeline_empty_enabled_subtitle">De fleste apps kontakter kun trackere, mens du bruger dem. Åbn en app, og kom derefter tilbage — så vises dens trackeraktivitet her.</string>
     <string name="timeline_empty_recording_off_title">Trackerregistrering er deaktiveret</string>
     <string name="timeline_empty_recording_off_subtitle">\"Søg efter nye trackere\" er deaktiveret i de avancerede indstillinger. Trackere blokeres stadig, men registreres ikke længere, så denne tidslinje forbliver tom. Aktivér det igen for at se trackeraktivitet.</string>
     <string name="timeline_empty_recording_unavailable_title">Trackerregistrering er ikke tilgængelig</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Denne version af TrackerControl stiller ikke trackeraktivitetsregistrering til rådighed. Blokering fungerer stadig, men denne tidslinje forbliver tom.</string>
-    <string name="timeline_open_app">Åbn en app</string>
+    <string name="timeline_open_app">Gå til startskærmen</string>
+    <string name="timeline_home_unavailable">Kunne ikke åbne startskærmen. Skift manuelt til en anden app.</string>
     <string name="timeline_open_settings">Åbn indstillinger</string>
     <string name="timeline_hint_tap_entry">Virker en app ikke? Tryk på dens post for at justere beskyttelsen.</string>
     <string name="timeline_hint_dismiss">Forstået</string>
@@ -301,7 +302,7 @@
     <string name="msg_sure">Er du sikker?</string>
     <string name="msg_started">Leder efter trackere…</string>
     <string name="msg_waiting">Venter på hændelse</string>
-    <string name="msg_disabled">Brug knappen ovenfor for at aktivere TrackerControl.</string>
+    <string name="msg_disabled">TrackerControl er slået fra. Gemte regler vises.</string>
     <string name="msg_revoked">TrackerControl blev afbrudt, sandsynligvis af en anden VPN-app eller systemet. Tryk for at oprette forbindelse igen.</string>
     <string name="msg_installed">Problemer med %1$s?</string>
     <string name="msg_installed_description">Tillad appen at kontakte virksomheder</string>
@@ -378,12 +379,12 @@ Din internettrafik sendes ikke til en ekstern VPN-server.</string>
     <string name="accessibility_tracker_blocking_enabled">Trackerblokering aktiveret</string>
     <string name="accessibility_tracker_blocking_disabled">Trackerblokering deaktiveret</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">kontaktede %d virksomhed i sidste uge</item>
-        <item quantity="other">kontaktede %d virksomheder i sidste uge</item>
+        <item quantity="one">%d virksomhed inden for de seneste 7 dage</item>
+        <item quantity="other">%d virksomheder inden for de seneste 7 dage</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">kontaktede %d virksomhed i alt</item>
-        <item quantity="other">kontaktede %d virksomheder i alt</item>
+        <item quantity="one">%d virksomhed i alt</item>
+        <item quantity="other">%d virksomheder i alt</item>
     </plurals>
     <string name="confirm_ipinfo_title">Hent organisationsoplysninger?</string>
     <string name="confirm_ipinfo">Dette kontakter den eksterne tjeneste ipinfo.io og deler oplysninger om kontaktede IP-adresser med den.</string>
@@ -558,9 +559,9 @@ Med venlig hilsen,\n\n]]></string>
     <string name="detected_trackers">Registrerede trackerbiblioteker: %s</string>
     <string name="analyzing_classes_progress">Analyserer klasser… %d%%</string>
     <string name="none">Ingen</string>
-    <string name="trackers_static_explanation">TrackerControl registrerer sporing i appers kode (\'biblioteker\') og netværkstrafik.\n\nSporing, der registreres i netværkstrafikken, kan blokeres med TrackerControl.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl registrerer sporing i appers kode (\'biblioteker\') og netværkstrafik.</string>
-    <string name="trackers_static_disclaimer">Bemærk: Registrering af trackerbibliotekskode betyder ikke, at den bruges aktivt. Nogle apps kan have fjernet eller deaktiveret disse biblioteker, men spor af dem kan stadig registreres.</string>
+    <string name="trackers_static_explanation">TrackerControl søger efter kendte trackerbiblioteker i appens kode. Du kan blokere deres netværksanmodninger under fanen Trackere.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl søger efter kendte trackerbiblioteker i appens kode.</string>
+    <string name="trackers_static_disclaimer">Et bibliotek kan være til stede uden at være aktivt. Under fanen Trackere kan du se, hvilke virksomheder appen har kontaktet.</string>
     <string name="analyze_tracker_libraries">Analysér trackerbiblioteker</string>
     <string name="update_analysis">Opdatér analyse</string>
     <string name="analysis_outdated_version">\n\nBemærk: Analysen er af en tidligere appversion. De integrerede trackerbiblioteker kan være ændret siden.</string>

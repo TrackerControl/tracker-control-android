@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">سياسة الخصوصية</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">سياسة ملفات تعريف الارتباط</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">يتوفر TrackerControl أيضًا لنظام iOS</a></string>
     <string name="channel_foreground">الخدمات قيد التشغيل</string>
-    <string name="channel_notify">الإشعارات العامة</string>
-    <string name="channel_access">إشعارات الوصول</string>
+    <string name="channel_warnings">التحذيرات والأخطاء</string>
+    <string name="channel_installs">تثبيت تطبيقات جديدة</string>
     <string name="menu_search">البحث عن تطبيق</string>
     <string name="menu_filter">تصفية التطبيقات</string>
     <string name="menu_app_user">إظهار تطبيقات المستخدم</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">استكشاف الأعطال</string>
     <string name="menu_about">حول</string>
     <string name="timeline_empty_disabled_title">TrackerControl متوقف</string>
-    <string name="timeline_empty_disabled_subtitle">فعّل TrackerControl باستخدام المفتاح في أعلى اليمين. سيظهر هنا نشاط أدوات التتبع في تطبيقاتك.</string>
+    <string name="timeline_empty_disabled_subtitle">فعّل TrackerControl باستخدام المفتاح في شريط الأدوات. سيظهر هنا نشاط أدوات التتبع في تطبيقاتك.</string>
     <string name="timeline_empty_enabled_title">مراقبة أدوات التتبع…</string>
     <string name="timeline_empty_enabled_subtitle">تتصل معظم التطبيقات بأدوات التتبع أثناء استخدامك لها فقط. افتح تطبيقًا ثم عد إلى هنا — سيظهر نشاط أدوات التتبع الخاص به هنا.</string>
     <string name="timeline_empty_recording_off_title">تسجيل أدوات التتبع متوقف</string>
     <string name="timeline_empty_recording_off_subtitle">تم إيقاف “البحث عن أدوات التتبع الجديدة” في الإعدادات المتقدمة. لا تزال أدوات التتبع محظورة، لكنها لم تعد تُسجَّل، لذا يبقى هذا الخط الزمني فارغًا. أعد تشغيله لرؤية نشاط أدوات التتبع مجددًا.</string>
     <string name="timeline_empty_recording_unavailable_title">متتبع تسجيل غير متاح</string>
     <string name="timeline_empty_recording_unavailable_subtitle">لا يتيح هذا الإصدار من TrackerControl تسجيل نشاط أدوات التتبع. لا يزال الحظر يعمل، لكن هذا الخط الزمني سيبقى فارغًا.</string>
-    <string name="timeline_open_app">فتح تطبيق</string>
+    <string name="timeline_open_app">الانتقال إلى الشاشة الرئيسية</string>
+    <string name="timeline_home_unavailable">تعذّر فتح الشاشة الرئيسية. انتقل إلى تطبيق آخر يدويًا.</string>
     <string name="timeline_open_settings">فتح إعدادات</string>
     <string name="timeline_hint_tap_entry">هل هناك تطبيق لا يعمل؟ اضغط على بنده لتعديل حمايته.</string>
     <string name="timeline_hint_dismiss">حسنًا</string>
@@ -330,7 +331,7 @@
     <string name="msg_sure">هل أنت متأكد؟</string>
     <string name="msg_started">البحث عن أدوات التتبع…</string>
     <string name="msg_waiting">انتظار الحدث</string>
-    <string name="msg_disabled">استخدم المفتاح أعلاه لتمكين التحكم في التتبع.</string>
+    <string name="msg_disabled">TrackerControl متوقف. تُعرض القواعد المحفوظة.</string>
     <string name="msg_revoked">تم فصل TrackerControl، على الأرجح بواسطة تطبيق VPN آخر أو النظام. اضغط لإعادة الاتصال.</string>
     <string name="msg_installed">هل هناك مشاكل مع %1$s؟</string>
     <string name="msg_installed_description">السماح للتطبيق بالاتصال بالشركات</string>
@@ -412,20 +413,20 @@
     <string name="accessibility_tracker_blocking_enabled">حظر أدوات التتبع مفعّل</string>
     <string name="accessibility_tracker_blocking_disabled">حظر أدوات التتبع معطّل</string>
     <plurals name="n_companies_found_week">
-        <item quantity="zero">اتصلت بـ %d شركة في الأسبوع الماضي</item>
-        <item quantity="one">اتصلت بـ %d شركة في الأسبوع الماضي</item>
-        <item quantity="two">اتصلت بـ %d شركتين في الأسبوع الماضي</item>
-        <item quantity="few">اتصلت بـ %d شركات في الأسبوع الماضي</item>
-        <item quantity="many">اتصلت بـ %d شركة في الأسبوع الماضي</item>
-        <item quantity="other">اتصلت بـ %d شركة في الأسبوع الماضي</item>
+        <item quantity="zero">عدد الشركات خلال آخر 7 أيام: %d</item>
+        <item quantity="one">عدد الشركات خلال آخر 7 أيام: %d</item>
+        <item quantity="two">عدد الشركات خلال آخر 7 أيام: %d</item>
+        <item quantity="few">عدد الشركات خلال آخر 7 أيام: %d</item>
+        <item quantity="many">عدد الشركات خلال آخر 7 أيام: %d</item>
+        <item quantity="other">عدد الشركات خلال آخر 7 أيام: %d</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="zero">اتصلت بـ %d شركة في كل الأوقات</item>
-        <item quantity="one">اتصلت بـ %d شركة في كل الأوقات</item>
-        <item quantity="two">اتصلت بـ %d شركتين في كل الأوقات</item>
-        <item quantity="few">اتصلت بـ %d شركات في كل الأوقات</item>
-        <item quantity="many">اتصلت بـ %d شركة في كل الأوقات</item>
-        <item quantity="other">اتصلت بـ %d شركة في كل الأوقات</item>
+        <item quantity="zero">إجمالي عدد الشركات: %d</item>
+        <item quantity="one">إجمالي عدد الشركات: %d</item>
+        <item quantity="two">إجمالي عدد الشركات: %d</item>
+        <item quantity="few">إجمالي عدد الشركات: %d</item>
+        <item quantity="many">إجمالي عدد الشركات: %d</item>
+        <item quantity="other">إجمالي عدد الشركات: %d</item>
     </plurals>
     <string name="confirm_ipinfo_title">هل تريد استرداد معلومات المؤسسة؟</string>
     <string name="confirm_ipinfo">سيؤدي هذا إلى الاتصال بالخدمة الخارجية ipinfo.io، ومشاركة بيانات حول عناوين IP التي تم الاتصال بها معهم.</string>
@@ -610,9 +611,9 @@
     <string name="detected_trackers">مكتبات التتبع المكتشفة: %s</string>
     <string name="analyzing_classes_progress">جارٍ تحليل الفئات… %d%%</string>
     <string name="none">لا شيء</string>
-    <string name="trackers_static_explanation">يكتشف التحكم في التتبع التتبع في التعليمات البرمجية (\"المكتبات\") وحركة مرور الشبكة للتطبيقات.\n\nيمكن حظر التتبع الذي يتم اكتشافه في حركة مرور الشبكة باستخدام التحكم في التتبع.</string>
-    <string name="trackers_static_explanation_playstore">يكتشف التحكم في التتبع التتبع في التعليمات البرمجية (\"المكتبات\") وحركة مرور الشبكة للتطبيقات.</string>
-    <string name="trackers_static_disclaimer">ملاحظة: اكتشاف كود مكتبة التتبع لا يعني أنها مستخدمة فعليًا. ربما أزالت بعض التطبيقات هذه المكتبات أو عطّلتها، لكن لا تزال آثارها قابلة للاكتشاف.</string>
+    <string name="trackers_static_explanation">يفحص TrackerControl رمز التطبيق بحثًا عن مكتبات التتبع المعروفة. يمكنك حظر طلباتها إلى الشبكة في علامة التبويب «أدوات التتبع».</string>
+    <string name="trackers_static_explanation_playstore">يفحص TrackerControl رمز التطبيق بحثًا عن مكتبات التتبع المعروفة.</string>
+    <string name="trackers_static_disclaimer">قد تكون المكتبة موجودة دون أن تكون نشطة. افتح علامة التبويب «أدوات التتبع» لمعرفة الشركات التي اتصل بها التطبيق.</string>
     <string name="analyze_tracker_libraries">تحليل مكتبات التتبع</string>
     <string name="update_analysis">تحديث التحليل</string>
     <string name="analysis_outdated_version">\n\nملاحظة: التحليل لإصدار سابق من التطبيق. ربما تغيّرت مكتبات التتبع المدمجة.</string>
