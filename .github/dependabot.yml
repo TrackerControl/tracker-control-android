@@ -48,6 +48,12 @@ updates:
       # The wildcard also covers work-testing, which pulls in work-runtime.
       - dependency-name: "androidx.work:*"
         versions: [">=2.12.0"]
+      # Core 1.20 and Compose UI 1.13 (BOM 2026.11.01) also require
+      # API 24. Revisit these alongside WorkManager when dropping API 23.
+      - dependency-name: "androidx.core:core-ktx"
+        versions: [">=1.20.0"]
+      - dependency-name: "androidx.compose:compose-bom"
+        versions: [">=2026.11.01"]
 
   # --- WireGuard bridge (Rust / Cargo) ---
   # Embeds gotatun (Mullvad's WireGuard). Updates here are sensitive; treat
