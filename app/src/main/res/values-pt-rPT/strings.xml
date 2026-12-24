@@ -407,10 +407,12 @@ Seu tráfego de Internet não está sendo enviado para um servidor VPN remoto.</
     <string name="accessibility_tracker_blocking_disabled">Bloqueio de rastreadores desativado</string>
     <plurals name="n_companies_found_week">
         <item quantity="one">%d empresa nos últimos 7 dias</item>
+        <item quantity="many">%d empresas nos últimos 7 dias</item>
         <item quantity="other">%d empresas nos últimos 7 dias</item>
     </plurals>
     <plurals name="n_companies_found">
         <item quantity="one">%d empresa no total</item>
+        <item quantity="many">%d empresas no total</item>
         <item quantity="other">%d empresas no total</item>
     </plurals>
     <string name="confirm_ipinfo_title">Recuperar informações da organização?</string>

@@ -388,10 +388,12 @@ Il tuo traffico di rete non è inoltrato verso un server remoto, ma viene monito
     <string name="accessibility_tracker_blocking_disabled">Tracker blocco disabilitato</string>
     <plurals name="n_companies_found_week">
         <item quantity="one">%d azienda negli ultimi 7 giorni</item>
+        <item quantity="many">%d aziende negli ultimi 7 giorni</item>
         <item quantity="other">%d aziende negli ultimi 7 giorni</item>
     </plurals>
     <plurals name="n_companies_found">
         <item quantity="one">%d azienda in totale</item>
+        <item quantity="many">%d aziende in totale</item>
         <item quantity="other">%d aziende in totale</item>
     </plurals>
     <string name="confirm_ipinfo_title">Recupera informazioni sull\'organizzazione?</string>

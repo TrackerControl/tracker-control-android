@@ -401,10 +401,12 @@ Votre trafic internet n\'est pas envoyé vers un serveur VPN distant.</string>
     <string name="accessibility_tracker_blocking_disabled">Blocage des trackers désactivé</string>
     <plurals name="n_companies_found_week">
         <item quantity="one">%d entreprise au cours des 7 derniers jours</item>
+        <item quantity="many">%d entreprises au cours des 7 derniers jours</item>
         <item quantity="other">%d entreprises au cours des 7 derniers jours</item>
     </plurals>
     <plurals name="n_companies_found">
         <item quantity="one">%d entreprise au total</item>
+        <item quantity="many">%d entreprises au total</item>
         <item quantity="other">%d entreprises au total</item>
     </plurals>
     <string name="confirm_ipinfo_title">Récupérer les informations sur l\'organisation?</string>

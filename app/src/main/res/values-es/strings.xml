@@ -391,10 +391,12 @@ El tráfico de internet no será envíado a un servidor VPN ajeno.</string>
     <string name="accessibility_tracker_blocking_disabled">Bloqueo de rastreadores desactivado</string>
     <plurals name="n_companies_found_week">
         <item quantity="one">%d empresa en los últimos 7 días</item>
+        <item quantity="many">%d empresas en los últimos 7 días</item>
         <item quantity="other">%d empresas en los últimos 7 días</item>
     </plurals>
     <plurals name="n_companies_found">
         <item quantity="one">%d empresa en total</item>
+        <item quantity="many">%d empresas en total</item>
         <item quantity="other">%d empresas en total</item>
     </plurals>
     <string name="confirm_ipinfo_title">¿Conseguir info de organización?</string>
