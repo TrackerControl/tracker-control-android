@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Privaatsusreeglid</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Küpsiste kasutamise reeglid</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl on saadaval ka iOS-i jaoks</a></string>
     <string name="channel_foreground">Töötavad teenused</string>
-    <string name="channel_notify">Üldised teavitused</string>
-    <string name="channel_access">Ligipääsu teavitused</string>
+    <string name="channel_warnings">Hoiatused ja vead</string>
+    <string name="channel_installs">Uute rakenduste paigaldamine</string>
     <string name="menu_search">Otsi rakendust</string>
     <string name="menu_filter">Filtreeri rakendusi</string>
     <string name="menu_app_user">Näita kasutaja rakendusi</string>
@@ -31,14 +31,15 @@
     <string name="menu_troubleshooting">Veaotsing</string>
     <string name="menu_about">Rakenduse teave</string>
     <string name="timeline_empty_disabled_title">TrackerControl on välja lülitatud</string>
-    <string name="timeline_empty_disabled_subtitle">Lülita TrackerControl sisse paremas ülanurgas oleva lülitiga. Seejärel kuvatakse siin sinu rakenduste jälitajate tegevus.</string>
+    <string name="timeline_empty_disabled_subtitle">Lülita TrackerControl sisse tööriistaribal oleva lülitiga. Seejärel kuvatakse siin sinu rakenduste jälitajate tegevus.</string>
     <string name="timeline_empty_enabled_title">Otsime jälitajaid…</string>
     <string name="timeline_empty_enabled_subtitle">Enamik rakendusi võtab jälitajatega ühendust ainult kasutamise ajal. Ava rakendus ja tule siis tagasi — siin kuvatakse selle jälitajate tegevus.</string>
     <string name="timeline_empty_recording_off_title">Jälitajate salvestamine on välja lülitatud</string>
     <string name="timeline_empty_recording_off_subtitle">Täpsemates seadetes on „Otsi uusi jälitajaid“ välja lülitatud. Jälitajad blokeeritakse endiselt, kuid neid enam ei salvestata, mistõttu jääb see ajajoon tühjaks. Lülita see uuesti sisse, et näha jälitajate tegevust.</string>
     <string name="timeline_empty_recording_unavailable_title">Jälitajate salvestamine pole saadaval</string>
     <string name="timeline_empty_recording_unavailable_subtitle">See TrackerControli versioon ei paku jälitajate tegevuse salvestamist. Blokeerimine töötab endiselt, kuid see ajajoon jääb tühjaks.</string>
-    <string name="timeline_open_app">Ava rakendus</string>
+    <string name="timeline_open_app">Mine avakuvale</string>
+    <string name="timeline_home_unavailable">Avakuva ei saanud avada. Lülitu käsitsi teisele rakendusele.</string>
     <string name="timeline_open_settings">Ava seaded</string>
     <string name="timeline_hint_tap_entry">Rakendus ei tööta? Puuduta selle kirjet, et kaitset muuta.</string>
     <string name="timeline_hint_dismiss">Sain aru</string>
@@ -306,7 +307,7 @@
     <string name="msg_sure">Kas oled selles kindel?</string>
     <string name="msg_started">Otsin jälitajaid…</string>
     <string name="msg_waiting">Sündmuse ootamine</string>
-    <string name="msg_disabled">TrackerControli sisselülitamiseks kasuta ülal asuvat liugurlülitit.</string>
+    <string name="msg_disabled">TrackerControl on välja lülitatud. Kuvatakse salvestatud reeglid.</string>
     <string name="msg_revoked">TrackerControli ühendus katkestati, tõenäoliselt mõne teise VPN-rakenduse või süsteemi poolt. Puuduta uuesti ühendamiseks.</string>
     <string name="msg_installed">Probleemid rakendusega %1$s?</string>
     <string name="msg_installed_description">Luba rakendusel ettevõtetega ühendust võtta</string>
@@ -388,12 +389,12 @@ Sinu internetiliiklust ei saadeta kaug-VPN-i serverisse.</string>
     <string name="accessibility_tracker_blocking_enabled">Jälitajate blokeerimine lubatud</string>
     <string name="accessibility_tracker_blocking_disabled">Jälitajate blokeerimine keelatud</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">eelmisel nädalal võeti ühendust %d ettevõttega</item>
-        <item quantity="other">eelmisel nädalal võeti ühendust %d ettevõttega</item>
+        <item quantity="one">%d ettevõte viimase 7 päeva jooksul</item>
+        <item quantity="other">%d ettevõtet viimase 7 päeva jooksul</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">kogu aja jooksul võeti ühendust %d ettevõttega</item>
-        <item quantity="other">kogu aja jooksul võeti ühendust %d ettevõttega</item>
+        <item quantity="one">%d ettevõte kokku</item>
+        <item quantity="other">%d ettevõtet kokku</item>
     </plurals>
     <string name="confirm_ipinfo_title">Kas hankida organisatsiooni teave?</string>
     <string name="confirm_ipinfo">See võtab ühendust välise teenusega ipinfo.io ja jagab nendega teavet ühendust võetud IP-aadresside kohta.</string>
@@ -574,9 +575,9 @@ Lugupidamisega,\n\n]]></string>
     <string name="detected_trackers">Tuvastatud jälitajate teegid: %s</string>
     <string name="analyzing_classes_progress">Klasside analüüsimine… %d%%</string>
     <string name="none">Puudub</string>
-    <string name="trackers_static_explanation">TrackerControl tuvastab jälitamist rakenduste koodis (jälitajateegid) ja võrguliikluses.\n\nVõrguliikluses tuvastatud jälitamist saab TrackerControliga blokeerida.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl tuvastab jälitamist rakenduste koodis (jälitajateegid) ja võrguliikluses.</string>
-    <string name="trackers_static_disclaimer">Märkus: jälitajateegi koodi tuvastamine ei tähenda, et seda aktiivselt kasutatakse. Mõni rakendus võib need teegid olla eemaldanud või keelanud, kuid jälgi saab siiski tuvastada.</string>
+    <string name="trackers_static_explanation">TrackerControl otsib rakenduse koodist teadaolevaid jälitajate teeke. Nende võrgupäringuid saad blokeerida vahekaardil „Jälitajad“.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl otsib rakenduse koodist teadaolevaid jälitajate teeke.</string>
+    <string name="trackers_static_disclaimer">Teek võib olla olemas, ilma et see oleks aktiivne. Vahekaardil „Jälitajad“ näed, milliste ettevõtetega rakendus ühendust võttis.</string>
     <string name="analyze_tracker_libraries">Analüüsi jälitajateeke</string>
     <string name="update_analysis">Uuenda analüüsi</string>
     <string name="analysis_outdated_version">\n\nMärkus: analüüs pärineb rakenduse varasemast versioonist. Integreeritud jälitajateegid võivad olla muutunud.</string>

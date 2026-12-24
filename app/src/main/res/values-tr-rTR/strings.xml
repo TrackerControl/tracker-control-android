@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Gizlilik Politikası</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Çerez Politikası</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl iOS için de kullanılabilir</a></string>
     <string name="channel_foreground">Çalışan hizmetler</string>
-    <string name="channel_notify">Genel bildirimler</string>
-    <string name="channel_access">Bildirimlere erişim</string>
+    <string name="channel_warnings">Uyarılar ve hatalar</string>
+    <string name="channel_installs">Yeni uygulama yüklemeleri</string>
     <string name="menu_search">Uygulama ara</string>
     <string name="menu_filter">Uygulamaları filtrele</string>
     <string name="menu_app_user">Kullanıcı uygulamalarını göster</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Sorun giderme</string>
     <string name="menu_about">Hakkında</string>
     <string name="timeline_empty_disabled_title">TrackerControl kapalı</string>
-    <string name="timeline_empty_disabled_subtitle">Sağ üstteki anahtarı kullanarak TrackerControl’ü etkinleştirin. Uygulamalarınızdaki izleyici etkinliği daha sonra burada görünür.</string>
+    <string name="timeline_empty_disabled_subtitle">Araç çubuğundaki anahtarı kullanarak TrackerControl’ü etkinleştirin. Ardından uygulamalarınızdaki izleyici etkinliği burada görünür.</string>
     <string name="timeline_empty_enabled_title">İzleyiciler aranıyor…</string>
     <string name="timeline_empty_enabled_subtitle">Çoğu uygulama izleyicilerle yalnızca onları kullandığınız sırada iletişim kurar. Bir uygulama açın, ardından buraya dönün — uygulamanın izleyici etkinliği burada görünür.</string>
     <string name="timeline_empty_recording_off_title">İzleyici kaydı kapalı</string>
     <string name="timeline_empty_recording_off_subtitle">Gelişmiş ayarlarda “Yeni izleyicileri ara” kapalı. İzleyiciler hâlâ engelleniyor, ancak artık kaydedilmiyor; bu nedenle Zaman Akışı boş kalıyor. İzleyici etkinliğini yeniden görmek için ayarı açın.</string>
     <string name="timeline_empty_recording_unavailable_title">İzleyici kaydı kullanılamıyor</string>
     <string name="timeline_empty_recording_unavailable_subtitle">TrackerControl’ün bu sürümü izleyici etkinliği kaydını sunmuyor. Engelleme çalışmaya devam eder, ancak bu Zaman Akışı boş kalır.</string>
-    <string name="timeline_open_app">Bir uygulama aç</string>
+    <string name="timeline_open_app">Ana ekrana git</string>
+    <string name="timeline_home_unavailable">Ana ekran açılamadı. Başka bir uygulamaya kendiniz geçin.</string>
     <string name="timeline_open_settings">Ayarları aç</string>
     <string name="timeline_hint_tap_entry">Bir uygulama çalışmıyor mu? Korumasını ayarlamak için girişine dokunun.</string>
     <string name="timeline_hint_dismiss">Anladım</string>
@@ -306,7 +307,7 @@
     <string name="msg_sure">Emin misiniz?</string>
     <string name="msg_started">Takipçiler aranıyor…</string>
     <string name="msg_waiting">Eylem bekleniyor</string>
-    <string name="msg_disabled">TrackerControl\'ü etkinleştirmek için yukarıdaki anahtarı kullanın.</string>
+    <string name="msg_disabled">TrackerControl kapalı. Kayıtlı kurallar gösteriliyor.</string>
     <string name="msg_revoked">TrackerControl’ün bağlantısı kesildi; bunun nedeni büyük olasılıkla başka bir VPN uygulaması veya sistemdir. Yeniden bağlanmak için dokunun.</string>
     <string name="msg_installed">%1$s ile ilgili sorun mu yaşıyorsunuz?</string>
     <string name="msg_installed_description">Uygulamanın şirketlerle iletişim kurmasına izin verin</string>
@@ -390,12 +391,12 @@ Bu nedenle, lütfen bir sonraki iletişim kutusunda bir VPN bağlantısına izin
     <string name="accessibility_tracker_blocking_enabled">İzleyici engelleme etkin</string>
     <string name="accessibility_tracker_blocking_disabled">İzleyici engelleme devre dışı</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">geçen hafta %d şirketle bağlantı kuruldu</item>
-        <item quantity="other">geçen hafta %d şirketle bağlantı kuruldu</item>
+        <item quantity="one">Son 7 günde %d şirket</item>
+        <item quantity="other">Son 7 günde %d şirket</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">tüm zamanlarda %d şirketle bağlantı kuruldu</item>
-        <item quantity="other">tüm zamanlarda %d şirketle bağlantı kuruldu</item>
+        <item quantity="one">Bugüne dek toplam %d şirket</item>
+        <item quantity="other">Bugüne dek toplam %d şirket</item>
     </plurals>
     <string name="confirm_ipinfo_title">Organizasyon bilgisi alınsın mı?</string>
     <string name="confirm_ipinfo">Bu, harici hizmet ipinfo.io ile iletişim kuracak ve onlarla iletişim kurulan IP adresleri hakkındaki verileri paylaşacaktır.</string>
@@ -575,9 +576,9 @@ Saygılarımla,\n\n]]></string>
     <string name="detected_trackers">Algılanan izleyici kitaplıkları: %s</string>
     <string name="analyzing_classes_progress">Sınıflar analiz ediliyor… %d%%</string>
     <string name="none">Hiç</string>
-    <string name="trackers_static_explanation">TrackerControl, koddaki (\'kütüphaneler\') izlemeyi ve uygulamaların ağ trafiğini algılar.\n\nAğ trafiğinde tespit edilen izleme TrackerControl ile engellenebilir.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl, koddaki (\'kütüphaneler\') izlemeyi ve uygulamaların ağ trafiğini algılar.</string>
-    <string name="trackers_static_disclaimer">Not: İzleyici kitaplığı kodunun algılanması, aktif olarak kullanıldığı anlamına gelmez. Bazı uygulamalar bu kitaplıkları kaldırmış veya devre dışı bırakmış olabilir, ancak izleri hâlâ algılanabilir.</string>
+    <string name="trackers_static_explanation">TrackerControl, uygulama kodunda bilinen izleyici kitaplıklarını tarar. Bu kitaplıkların ağ isteklerini “İzleyiciler” sekmesinde engelleyebilirsiniz.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl, uygulama kodunda bilinen izleyici kitaplıklarını tarar.</string>
+    <string name="trackers_static_disclaimer">Bir kitaplık uygulamada bulunsa da etkin olmayabilir. Uygulamanın hangi şirketlerle bağlantı kurduğunu “İzleyiciler” sekmesinde görebilirsiniz.</string>
     <string name="analyze_tracker_libraries">İzleyici kitaplıklarını analiz et</string>
     <string name="update_analysis">Analizi güncelle</string>
     <string name="analysis_outdated_version">\n\nNot: Analiz, uygulamanın önceki bir sürümüne aittir. Entegre izleyici kitaplıkları değişmiş olabilir.</string>

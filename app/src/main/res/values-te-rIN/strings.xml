@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">గోప్యతా విధానం</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">కుకీ విధానం</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl iOSకూ అందుబాటులో ఉంది</a></string>
     <string name="channel_foreground">నడుస్తున్న సేవలు</string>
-    <string name="channel_notify">సాధారణ నోటిఫికేషన్‌లు</string>
-    <string name="channel_access">యాక్సెస్ నోటిఫికేషన్‌లు</string>
+    <string name="channel_warnings">హెచ్చరికలు, లోపాలు</string>
+    <string name="channel_installs">కొత్త యాప్ ఇన్‌స్టాలేషన్‌లు</string>
     <string name="menu_search">యాప్ కోసం శోధించు</string>
     <string name="menu_filter">యాప్‌లను ఫిల్టర్ చేయి</string>
     <string name="menu_app_user">వినియోగదారు యాప్‌లను చూపు</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">ట్రబుల్‌షూటింగ్</string>
     <string name="menu_about">గురించి</string>
     <string name="timeline_empty_disabled_title">TrackerControl ఆఫ్‌లో ఉంది</string>
-    <string name="timeline_empty_disabled_subtitle">కుడి ఎగువన ఉన్న స్విచ్‌ను ఉపయోగించి TrackerControlను ప్రారంభించండి. అప్పుడు మీ యాప్‌ల ట్రాకర్ కార్యకలాపం ఇక్కడ కనిపిస్తుంది.</string>
+    <string name="timeline_empty_disabled_subtitle">టూల్‌బార్‌లోని స్విచ్‌తో TrackerControlను ఆన్ చేయండి. ఆ తర్వాత మీ యాప్‌ల ట్రాకర్ కార్యకలాపాలు ఇక్కడ కనిపిస్తాయి.</string>
     <string name="timeline_empty_enabled_title">ట్రాకర్‌ల కోసం పర్యవేక్షిస్తోంది…</string>
     <string name="timeline_empty_enabled_subtitle">చాలా యాప్‌లు మీరు వాటిని ఉపయోగిస్తున్నప్పుడే ట్రాకర్‌లను సంప్రదిస్తాయి. ఒక యాప్‌ను తెరిచి తిరిగి రండి — దాని ట్రాకర్ కార్యకలాపం ఇక్కడ కనిపిస్తుంది.</string>
     <string name="timeline_empty_recording_off_title">ట్రాకర్ రికార్డింగ్ ఆఫ్‌లో ఉంది</string>
     <string name="timeline_empty_recording_off_subtitle">అధునాతన సెట్టింగ్‌లలో “కొత్త ట్రాకర్‌ల కోసం శోధించు” ఆఫ్‌లో ఉంది. ట్రాకర్‌లు ఇప్పటికీ నిరోధించబడతాయి, కానీ ఇకపై రికార్డ్ కావు; అందుకే ఈ టైమ్‌లైన్ ఖాళీగా ఉంది. ట్రాకర్ కార్యకలాపాన్ని మళ్లీ చూడటానికి దీన్ని ఆన్ చేయండి.</string>
     <string name="timeline_empty_recording_unavailable_title">ట్రాకర్ రికార్డింగ్ అందుబాటులో లేదు</string>
     <string name="timeline_empty_recording_unavailable_subtitle">TrackerControl ఈ వెర్షన్‌లో ట్రాకర్ కార్యకలాపం రికార్డింగ్‌ను అందించదు. నిరోధించడం పనిచేస్తుంది, కానీ ఈ టైమ్‌లైన్ ఖాళీగానే ఉంటుంది.</string>
-    <string name="timeline_open_app">యాప్‌ను తెరువు</string>
+    <string name="timeline_open_app">హోమ్ స్క్రీన్‌కు వెళ్లండి</string>
+    <string name="timeline_home_unavailable">హోమ్ స్క్రీన్‌ను తెరవడం సాధ్యపడలేదు. మీరే మరో యాప్‌కు మారండి.</string>
     <string name="timeline_open_settings">సెట్టింగ్‌లను తెరువు</string>
     <string name="timeline_hint_tap_entry">యాప్ పనిచేయడం లేదా? దాని రక్షణను సర్దుబాటు చేయడానికి దాని ఎంట్రీని నొక్కండి.</string>
     <string name="timeline_hint_dismiss">అర్థమైంది</string>
@@ -306,7 +307,7 @@
     <string name="msg_sure">మీకు ఖచ్చితంగా తెలుసా?</string>
     <string name="msg_started">ట్రాకర్‌ల కోసం చూస్తోంది…</string>
     <string name="msg_waiting">ఈవెంట్ కోసం వేచి ఉంది</string>
-    <string name="msg_disabled">TrackerControlను ప్రారంభించడానికి పై స్విచ్‌ను ఉపయోగించండి.</string>
+    <string name="msg_disabled">TrackerControl ఆఫ్‌లో ఉంది. సేవ్ చేసిన నియమాలు కనిపిస్తున్నాయి.</string>
     <string name="msg_revoked">TrackerControl డిస్‌కనెక్ట్ అయింది, బహుశా మరో VPN యాప్ లేదా సిస్టమ్ వల్ల కావచ్చు. మళ్లీ కనెక్ట్ చేయడానికి నొక్కండి.</string>
     <string name="msg_installed">%1$sతో సమస్యలున్నాయా?</string>
     <string name="msg_installed_description">యాప్‌ను కంపెనీలను సంప్రదించడానికి అనుమతించు</string>
@@ -386,12 +387,12 @@
     <string name="accessibility_tracker_blocking_enabled">ట్రాకర్ నిరోధం ప్రారంభించబడింది</string>
     <string name="accessibility_tracker_blocking_disabled">ట్రాకర్ నిరోధం నిలిపివేయబడింది</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">గత వారం %d కంపెనీని సంప్రదించారు</item>
-        <item quantity="other">గత వారం %d కంపెనీలను సంప్రదించారు</item>
+        <item quantity="one">గత 7 రోజుల్లో %d కంపెనీ</item>
+        <item quantity="other">గత 7 రోజుల్లో %d కంపెనీలు</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">మొత్తం కాలంలో %d కంపెనీని సంప్రదించారు</item>
-        <item quantity="other">మొత్తం కాలంలో %d కంపెనీలను సంప్రదించారు</item>
+        <item quantity="one">ఇప్పటివరకు %d కంపెనీ</item>
+        <item quantity="other">ఇప్పటివరకు %d కంపెనీలు</item>
     </plurals>
     <string name="confirm_ipinfo_title">సంస్థ సమాచారం పొందాలా?</string>
     <string name="confirm_ipinfo">ఇది బాహ్య సేవ ipinfo.ioను సంప్రదించి, సంప్రదించిన IP చిరునామాల గురించిన డేటాను వారితో పంచుకుంటుంది.</string>
@@ -569,9 +570,9 @@ EU General Data Protection Regulation (GDPR)లోని ఆర్టికల�
     <string name="detected_trackers">గుర్తించిన ట్రాకర్ లైబ్రరీలు: %s</string>
     <string name="analyzing_classes_progress">క్లాస్‌లను విశ్లేషిస్తోంది… %d%%</string>
     <string name="none">ఏదీ లేదు</string>
-    <string name="trackers_static_explanation">TrackerControl యాప్‌ల కోడ్‌లో (‘లైబ్రరీలు’) మరియు నెట్‌వర్క్ ట్రాఫిక్‌లో ట్రాకింగ్‌ను గుర్తిస్తుంది.\n\nనెట్‌వర్క్ ట్రాఫిక్‌లో గుర్తించిన ట్రాకింగ్‌ను TrackerControlతో నిరోధించవచ్చు.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl యాప్‌ల కోడ్‌లో (‘లైబ్రరీలు’) మరియు నెట్‌వర్క్ ట్రాఫిక్‌లో ట్రాకింగ్‌ను గుర్తిస్తుంది.</string>
-    <string name="trackers_static_disclaimer">గమనిక: ట్రాకర్ లైబ్రరీ కోడ్‌ను గుర్తించడం అంటే అది చురుకుగా ఉపయోగించబడుతుందని కాదు. కొన్ని యాప్‌లు ఈ లైబ్రరీలను తొలగించి లేదా నిలిపివేసి ఉండవచ్చు, కానీ వాటి ఆనవాళ్లు ఇంకా గుర్తించబడవచ్చు.</string>
+    <string name="trackers_static_explanation">TrackerControl యాప్ కోడ్‌ను స్కాన్ చేసి తెలిసిన ట్రాకర్ లైబ్రరీలను గుర్తిస్తుంది. ‘ట్రాకర్‌లు’ ట్యాబ్‌లో వాటి నెట్‌వర్క్ అభ్యర్థనలను నిరోధించవచ్చు.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl యాప్ కోడ్‌ను స్కాన్ చేసి తెలిసిన ట్రాకర్ లైబ్రరీలను గుర్తిస్తుంది.</string>
+    <string name="trackers_static_disclaimer">యాప్‌లో లైబ్రరీ ఉన్నా అది పనిచేయకపోవచ్చు. యాప్ ఏ కంపెనీలను సంప్రదించిందో ‘ట్రాకర్‌లు’ ట్యాబ్‌లో చూడండి.</string>
     <string name="analyze_tracker_libraries">ట్రాకర్ లైబ్రరీలను విశ్లేషించు</string>
     <string name="update_analysis">విశ్లేషణను నవీకరించు</string>
     <string name="analysis_outdated_version">\n\nగమనిక: విశ్లేషణ మునుపటి యాప్ వెర్షన్‌కు సంబంధించినది. సమగ్ర ట్రాకింగ్ లైబ్రరీలు మారి ఉండవచ్చు.</string>

@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">隱私政策</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Cookie 政策</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">iOS 系統也可使用 TrackerControl</a></string>
     <string name="channel_foreground">正在執行的服務</string>
-    <string name="channel_notify">一般通知</string>
-    <string name="channel_access">讀取通知</string>
+    <string name="channel_warnings">警告和錯誤</string>
+    <string name="channel_installs">安裝新應用程式</string>
     <string name="menu_search">搜尋應用程式</string>
     <string name="menu_filter">以應用程式過濾</string>
     <string name="menu_app_user">顯示使用者應用程式</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">故障排除</string>
     <string name="menu_about">相關資訊</string>
     <string name="timeline_empty_disabled_title">TrackerControl 已關閉</string>
-    <string name="timeline_empty_disabled_subtitle">使用右上角的開關啟用TrackerControl 。然後應用程式的追蹤器活動會顯示在這裡。</string>
+    <string name="timeline_empty_disabled_subtitle">使用工具列中的開關啟用 TrackerControl。之後，您的應用程式中的追蹤器活動會顯示在這裡。</string>
     <string name="timeline_empty_enabled_title">正在觀察追蹤器…</string>
     <string name="timeline_empty_enabled_subtitle">多數應用程式只在您使用它們時聯絡追蹤伺服器。開啟一個應用程式，然後返回—它的追蹤活動將出現在這裡。</string>
     <string name="timeline_empty_recording_off_title">追蹤器記錄已關閉</string>
     <string name="timeline_empty_recording_off_subtitle">進階設定中關閉了“搜尋新追蹤器”。仍封鎖追蹤器，但不再記錄它們，因此該時間線保持空白。要再次觀看追蹤器活動請重新開啟該功能。</string>
     <string name="timeline_empty_recording_unavailable_title">追蹤器記錄不可用</string>
     <string name="timeline_empty_recording_unavailable_subtitle">這個版本的 TrackerControl 不會暴露追蹤器活動記錄。封鎖仍生效，但這個時間線將保持空白。</string>
-    <string name="timeline_open_app">開啟應用程式</string>
+    <string name="timeline_open_app">前往主畫面</string>
+    <string name="timeline_home_unavailable">無法開啟主畫面。請手動切換至其他應用程式。</string>
     <string name="timeline_open_settings">開啟設定</string>
     <string name="timeline_hint_tap_entry">應用程式無法正常運作？點選它的條目來調整它的保護。</string>
     <string name="timeline_hint_dismiss">知道了</string>
@@ -300,7 +301,7 @@
     <string name="msg_sure">你確定嗎？</string>
     <string name="msg_started">正在查詢追蹤器…</string>
     <string name="msg_waiting">等待事件</string>
-    <string name="msg_disabled">使用上面的開關來啟用TrackerControl</string>
+    <string name="msg_disabled">TrackerControl 已關閉。目前顯示已儲存的規則。</string>
     <string name="msg_revoked">TrackerControl 已中斷連線，可能是被其他 VPN 應用程式或系統中斷。點選以重新連線。</string>
     <string name="msg_installed">遇到了 %1$s 的問題嗎？</string>
     <string name="msg_installed_description">允許應用程式聯絡公司</string>
@@ -383,10 +384,10 @@
     <string name="accessibility_tracker_blocking_enabled">已啟用追蹤器封鎖</string>
     <string name="accessibility_tracker_blocking_disabled">已停用追蹤器封鎖</string>
     <plurals name="n_companies_found_week">
-        <item quantity="other">上週聯絡了 %d 個公司</item>
+        <item quantity="other">過去 7 天內 %d 家公司</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="other">使用以來聯絡了 %d 家公司</item>
+        <item quantity="other">累計 %d 家公司</item>
     </plurals>
     <string name="confirm_ipinfo_title">取得組織資訊？</string>
     <string name="confirm_ipinfo">這將聯絡外部服務 ipinfo.io，並與其分享關於已聯絡的 IP 位址的資料。</string>
@@ -565,9 +566,9 @@
     <string name="detected_trackers">偵測到的追蹤程式庫： %s</string>
     <string name="analyzing_classes_progress">正在分析類… %d%%</string>
     <string name="none">無</string>
-    <string name="trackers_static_explanation">TrackerControl 會偵測應用程式程式碼（「程式庫」）和網路流量中的追蹤。\n\n在網路流量中偵測到的追蹤可由 TrackerControl 封鎖。</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl 會偵測應用程式程式碼（「程式庫」）和網路流量中的追蹤。</string>
-    <string name="trackers_static_disclaimer">注意：偵測到追蹤程式庫程式碼不代表它正在使用中。某些應用程式可能已移除或停用這些程式庫，但仍可能偵測到其痕跡。</string>
+    <string name="trackers_static_explanation">TrackerControl 會掃描應用程式的程式碼，找出已知的追蹤程式庫。您可以在「追蹤器」分頁封鎖這些程式庫發出的網路請求。</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl 會掃描應用程式的程式碼，找出已知的追蹤程式庫。</string>
+    <string name="trackers_static_disclaimer">應用程式內含的程式庫不一定正在使用。請在「追蹤器」分頁查看該應用程式曾聯絡哪些公司。</string>
     <string name="analyze_tracker_libraries">分析追蹤程式庫</string>
     <string name="update_analysis">更新分析</string>
     <string name="analysis_outdated_version">\n\n注意：分析是以前的應用程式版本。新版本可能已經改變了整合的追蹤程式庫。</string>

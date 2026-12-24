@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Titoktartási irányelv</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Süti irányelv</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">A TrackerControl iOS-re is elérhető</a></string>
     <string name="channel_foreground">Futó szolgáltatások</string>
-    <string name="channel_notify">Általános értesítések</string>
-    <string name="channel_access">Hozzáférési értesítések</string>
+    <string name="channel_warnings">Figyelmeztetések és hibák</string>
+    <string name="channel_installs">Új alkalmazások telepítése</string>
     <string name="menu_search">Alkalmazás keresése</string>
     <string name="menu_filter">Alkalmazások szűrése</string>
     <string name="menu_app_user">Felhasználói alkalmazások megjelenítése</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Hibaelhárítás</string>
     <string name="menu_about">Névjegy</string>
     <string name="timeline_empty_disabled_title">A TrackerControl ki van kapcsolva</string>
-    <string name="timeline_empty_disabled_subtitle">Engedélyezze a TrackerControlt a jobb felső sarokban lévő kapcsolóval. Ezután itt jelenik meg az alkalmazások nyomkövetési tevékenysége.</string>
+    <string name="timeline_empty_disabled_subtitle">Kapcsolja be a TrackerControlt az eszköztáron lévő kapcsolóval. Ezután itt jelenik meg az alkalmazások nyomkövetési tevékenysége.</string>
     <string name="timeline_empty_enabled_title">Nyomkövetők keresése…</string>
     <string name="timeline_empty_enabled_subtitle">A legtöbb alkalmazás csak használat közben lép kapcsolatba nyomkövetőkkel. Nyisson meg egy alkalmazást, majd térjen vissza ide — ekkor megjelenik a nyomkövetési tevékenysége.</string>
     <string name="timeline_empty_recording_off_title">A nyomkövetők rögzítése ki van kapcsolva</string>
     <string name="timeline_empty_recording_off_subtitle">Az „Új nyomkövetők keresése” ki van kapcsolva a speciális beállításokban. A nyomkövetők továbbra is blokkolva vannak, de már nem kerülnek rögzítésre, ezért ez az idővonal üres marad. Kapcsolja vissza a funkciót a nyomkövetési tevékenység megtekintéséhez.</string>
     <string name="timeline_empty_recording_unavailable_title">A nyomkövetők rögzítése nem érhető el</string>
     <string name="timeline_empty_recording_unavailable_subtitle">A TrackerControl ezen verziója nem teszi elérhetővé a nyomkövetési tevékenység rögzítését. A blokkolás működik, de ez az idővonal üres marad.</string>
-    <string name="timeline_open_app">Alkalmazás megnyitása</string>
+    <string name="timeline_open_app">Ugrás a kezdőképernyőre</string>
+    <string name="timeline_home_unavailable">Nem sikerült megnyitni a kezdőképernyőt. Váltson át kézzel egy másik alkalmazásra.</string>
     <string name="timeline_open_settings">Beállítások megnyitása</string>
     <string name="timeline_hint_tap_entry">Nem működik egy alkalmazás? Koppintson a bejegyzésére a védelme módosításához.</string>
     <string name="timeline_hint_dismiss">Értem</string>
@@ -307,7 +308,7 @@
     <string name="msg_sure">Biztos benne?</string>
     <string name="msg_started">Nyomkövetők keresése…</string>
     <string name="msg_waiting">Várakozás eseményre</string>
-    <string name="msg_disabled">Használja a fenti kapcsolót a TrackerControl engedélyezéséhez.</string>
+    <string name="msg_disabled">A TrackerControl ki van kapcsolva. A mentett szabályok láthatók.</string>
     <string name="msg_revoked">A TrackerControl kapcsolata megszakadt, valószínűleg egy másik VPN-alkalmazás vagy a rendszer miatt. Koppintson az újracsatlakozáshoz.</string>
     <string name="msg_installed">Problémák a(z) %1$s alkalmazással?</string>
     <string name="msg_installed_description">Engedélyezi az alkalmazás kapcsolatát a társaságokkal</string>
@@ -391,12 +392,12 @@ Az Ön internetes forgalmát nem küldi el egy távoli VPN-kiszolgálóra.</stri
     <string name="accessibility_tracker_blocking_enabled">A nyomkövetők blokkolása engedélyezve</string>
     <string name="accessibility_tracker_blocking_disabled">A nyomkövetők blokkolása letiltva</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">a múlt héten %d céggel került kapcsolatba</item>
-        <item quantity="other">a múlt héten %d céggel került kapcsolatba</item>
+        <item quantity="one">%d cég az elmúlt 7 napban</item>
+        <item quantity="other">%d cég az elmúlt 7 napban</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">összesen %d céggel került kapcsolatba</item>
-        <item quantity="other">összesen %d céggel került kapcsolatba</item>
+        <item quantity="one">Összesen %d cég</item>
+        <item quantity="other">Összesen %d cég</item>
     </plurals>
     <string name="confirm_ipinfo_title">Információ kérése a szervezetről?</string>
     <string name="confirm_ipinfo">Ez kapcsolatba lép az ipinfo.io külső szolgáltatással és megosztja vele a kapcsolat IP címeit.</string>
@@ -577,9 +578,9 @@ Tisztelettel,\n\n]]></string>
     <string name="detected_trackers">Észlelt nyomkövető könyvtárak: %s</string>
     <string name="analyzing_classes_progress">Osztályok elemzése… %d%%</string>
     <string name="none">Egyik sem</string>
-    <string name="trackers_static_explanation">A TrackerControl észleli a nyomkövetést a kódokban (könyvtárak) és az alkalmazások hálózati forgalmában.\n\nA hálózati forgalomban észlelt nyomkövetés a TrackerControllal blokkolható.</string>
-    <string name="trackers_static_explanation_playstore">A TrackerControl észleli a nyomkövetést a kódokban (könyvtárak) és az alkalmazások hálózati forgalmában.</string>
-    <string name="trackers_static_disclaimer">Megjegyzés: a nyomkövetőkönyvtár-kód észlelése nem jelenti azt, hogy aktívan használják. Egyes alkalmazások eltávolíthatták vagy letilthatták ezeket a könyvtárakat, de a nyomaik továbbra is észlelhetők.</string>
+    <string name="trackers_static_explanation">A TrackerControl ismert nyomkövető könyvtárakat keres az alkalmazás kódjában. A hálózati kéréseiket a Nyomkövetők lapon tilthatja le.</string>
+    <string name="trackers_static_explanation_playstore">A TrackerControl ismert nyomkövető könyvtárakat keres az alkalmazás kódjában.</string>
+    <string name="trackers_static_disclaimer">Egy könyvtár akkor is jelen lehet, ha nem aktív. A Nyomkövetők lapon láthatja, hogy az alkalmazás mely cégekkel lépett kapcsolatba.</string>
     <string name="analyze_tracker_libraries">Nyomkövetőkönyvtárak elemzése</string>
     <string name="update_analysis">Elemzés frissítése</string>
     <string name="analysis_outdated_version">\n\nMegjegyzés: az elemzés az alkalmazás egy korábbi verziójáról készült. Az integrált nyomkövetőkönyvtárak azóta megváltozhattak.</string>

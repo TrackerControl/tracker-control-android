@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Політика конфіденційності</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Політика використання файлів cookie</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl також доступний для iOS</a></string>
     <string name="channel_foreground">Запущені сервіси</string>
-    <string name="channel_notify">Загальні сповіщення</string>
-    <string name="channel_access">Доступ до сповіщень</string>
+    <string name="channel_warnings">Попередження та помилки</string>
+    <string name="channel_installs">Встановлення нових додатків</string>
     <string name="menu_search">Пошук додатку</string>
     <string name="menu_filter">Фільтр додатків</string>
     <string name="menu_app_user">Показати завантажені додатки</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Усунення несправностей</string>
     <string name="menu_about">Про додаток</string>
     <string name="timeline_empty_disabled_title">TrackerControl вимкнено</string>
-    <string name="timeline_empty_disabled_subtitle">Увімкніть TrackerControl за допомогою перемикача у правому верхньому куті. Після цього тут з’являться дані про активність трекерів у ваших додатках.</string>
+    <string name="timeline_empty_disabled_subtitle">Увімкніть TrackerControl перемикачем на панелі інструментів. Тут з’явиться інформація про активність трекерів у ваших додатках.</string>
     <string name="timeline_empty_enabled_title">Слідкуємо за трекерами…</string>
     <string name="timeline_empty_enabled_subtitle">Більшість додатків зв’язуються з трекерами лише під час їхнього використання. Відкрийте додаток, а потім поверніться до цього екрана — тут з’явиться інформація про активність його трекера.</string>
     <string name="timeline_empty_recording_off_title">Запис трекерів вимкнено</string>
     <string name="timeline_empty_recording_off_subtitle">Параметр «Пошук нових трекерів» вимкнено в розширених налаштуваннях. Трекери все ще блокуються, але більше не записуються, тому ця хронологія порожня. Увімкніть параметр знову, щоб бачити активність трекерів.</string>
     <string name="timeline_empty_recording_unavailable_title">Запис трекерів недоступний</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Ця версія TrackerControl не підтримує запис активності трекерів. Блокування працює, але ця хронологія залишатиметься порожньою.</string>
-    <string name="timeline_open_app">Відкрити додаток</string>
+    <string name="timeline_open_app">Перейти на головний екран</string>
+    <string name="timeline_home_unavailable">Не вдалося відкрити головний екран. Перейдіть до іншого додатка вручну.</string>
     <string name="timeline_open_settings">Відкрити налаштування</string>
     <string name="timeline_hint_tap_entry">Додаток не працює? Торкніться його запису, щоб змінити захист.</string>
     <string name="timeline_hint_dismiss">Зрозуміло</string>
@@ -332,7 +333,7 @@
     <string name="msg_sure">Ви впевнені?</string>
     <string name="msg_started">Шукаю трекери…</string>
     <string name="msg_waiting">Очікування події</string>
-    <string name="msg_disabled">Використайте перемикач вище, щоб увімкнути TrackerControl.</string>
+    <string name="msg_disabled">TrackerControl вимкнено. Показано збережені правила.</string>
     <string name="msg_revoked">TrackerControl було відключено, ймовірно, іншим додатком VPN або системою. Натисніть, щоб відновити з’єднання.</string>
     <string name="msg_installed">Проблеми з %1$s?</string>
     <string name="msg_installed_description">Дозволити застосунку звертатися до компаній</string>
@@ -415,16 +416,16 @@
     <string name="accessibility_tracker_blocking_enabled">Блокування трекерів увімкнено</string>
     <string name="accessibility_tracker_blocking_disabled">Блокування трекерів вимкнено</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">звернувся до %d компанії минулого тижня</item>
-        <item quantity="few">звернувся до %d компаній минулого тижня</item>
-        <item quantity="many">звернувся до %d компаній минулого тижня</item>
-        <item quantity="other">звернувся до %d компаній минулого тижня</item>
+        <item quantity="one">%d компанія за останні 7 днів</item>
+        <item quantity="few">%d компанії за останні 7 днів</item>
+        <item quantity="many">%d компаній за останні 7 днів</item>
+        <item quantity="other">%d компаній за останні 7 днів</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">звернувся до %d компанії за весь час</item>
-        <item quantity="few">звернувся до %d компаній за весь час</item>
-        <item quantity="many">звернувся до %d компаній за весь час</item>
-        <item quantity="other">звернувся до %d компаній за весь час</item>
+        <item quantity="one">%d компанія за весь час</item>
+        <item quantity="few">%d компанії за весь час</item>
+        <item quantity="many">%d компаній за весь час</item>
+        <item quantity="other">%d компаній за весь час</item>
     </plurals>
     <string name="confirm_ipinfo_title">Отримати інформацію про організацію?</string>
     <string name="confirm_ipinfo">Це призведе до зв\'язку із зовнішньою службою ipinfo.io та передачі їй даних про IP-адреси, з якими було встановлено зв\'язок.</string>
@@ -607,9 +608,9 @@
     <string name="detected_trackers">Виявлені бібліотеки трекерів: %s</string>
     <string name="analyzing_classes_progress">Аналіз класів… %d%%</string>
     <string name="none">Нічого</string>
-    <string name="trackers_static_explanation">TrackerControl виявляє відстеження в коді («бібліотеках») та мережевому трафіку додатків.\n\nВідстеження, виявлене в мережевому трафіку, можна заблокувати за допомогою TrackerControl.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl виявляє відстеження в коді («бібліотеках») та мережевому трафіку додатків.</string>
-    <string name="trackers_static_disclaimer">Примітка: Виявлення коду бібліотеки трекера не означає, що він активно використовується. Деякі програми могли видалити або вимкнути ці бібліотеки, але сліди все ще можна виявити.</string>
+    <string name="trackers_static_explanation">TrackerControl шукає в коді додатка відомі бібліотеки трекерів. Їхні мережеві запити можна заблокувати на вкладці «Трекери».</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl шукає в коді додатка відомі бібліотеки трекерів.</string>
+    <string name="trackers_static_disclaimer">Додаток може містити бібліотеку, навіть якщо не використовує її. На вкладці «Трекери» можна побачити, з якими компаніями зв’язувався додаток.</string>
     <string name="analyze_tracker_libraries">Аналіз бібліотек трекерів</string>
     <string name="update_analysis">Оновити аналіз</string>
     <string name="analysis_outdated_version">\n\nПримітка: Аналіз стосується попередньої версії програми. Це могло змінити інтегровані бібліотеки відстеження.</string>

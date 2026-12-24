@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Pribatutasun politika</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Cookie Politika</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl iOSerako ere erabilgarri dago</a></string>
     <string name="channel_foreground">Martxan dauden zerbitzuak</string>
-    <string name="channel_notify">Jakinarazpen orokorrak</string>
-    <string name="channel_access">Sarbide jakinarazpenak</string>
+    <string name="channel_warnings">Abisuak eta erroreak</string>
+    <string name="channel_installs">Aplikazio berrien instalazioak</string>
     <string name="menu_search">Aplikazioa bilatu</string>
     <string name="menu_filter">Aplikazioak filtratu</string>
     <string name="menu_app_user">Erakutsi erabiltzailearen aplikazioak</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Arazoen konponketa</string>
     <string name="menu_about">Honi buruz</string>
     <string name="timeline_empty_disabled_title">TrackerControl desaktibatuta dago</string>
-    <string name="timeline_empty_disabled_subtitle">Gaitu TrackerControl goian eskuinean dagoen etengailuarekin. Zure aplikazioen jarraitzaile-jarduera hemen agertuko da.</string>
+    <string name="timeline_empty_disabled_subtitle">Gaitu TrackerControl tresna-barrako etengailuarekin. Zure aplikazioen aztarnarien jarduera hemen agertuko da.</string>
     <string name="timeline_empty_enabled_title">Jarraitzaileen bila…</string>
     <string name="timeline_empty_enabled_subtitle">Aplikazio gehienek erabiltzen ari zarenean soilik kontaktatzen dituzte jarraitzaileak. Ireki aplikazio bat eta itzuli hona — bere jarraitzaile-jarduera hemen agertuko da.</string>
     <string name="timeline_empty_recording_off_title">Jarraitzaileen grabazioa desaktibatuta dago</string>
     <string name="timeline_empty_recording_off_subtitle">“Aztarnari berriak bilatu” desaktibatuta dago ezarpen aurreratuetan. Jarraitzaileak blokeatzen jarraitzen dira, baina ez dira grabatzen, beraz denbora-lerro hau hutsik geratzen da. Gaitu berriro jarraitzaile-jarduera ikusteko.</string>
     <string name="timeline_empty_recording_unavailable_title">Jarraitzaileen grabazioa ez dago erabilgarri</string>
     <string name="timeline_empty_recording_unavailable_subtitle">TrackerControl-en bertsio honek ez du jarraitzaileen jarduera grabatzeko aukerarik ematen. Blokeoak funtzionatzen jarraitzen du, baina denbora-lerro hau hutsik geratuko da.</string>
-    <string name="timeline_open_app">Ireki aplikazio bat</string>
+    <string name="timeline_open_app">Joan hasierako pantailara</string>
+    <string name="timeline_home_unavailable">Ezin izan da hasierako pantaila ireki. Aldatu eskuz beste aplikazio batera.</string>
     <string name="timeline_open_settings">Ireki ezarpenak</string>
     <string name="timeline_hint_tap_entry">Aplikazioren batek ez du funtzionatzen? Sakatu bere sarrera babesa doitzeko.</string>
     <string name="timeline_hint_dismiss">Ulertuta</string>
@@ -306,7 +307,7 @@
     <string name="msg_sure">Ziur zaude?</string>
     <string name="msg_started">Jarraitzaileen bila…</string>
     <string name="msg_waiting">Gertaeraren zain</string>
-    <string name="msg_disabled">Erabili goiko kontrola TrackerControl aktibatzeko.</string>
+    <string name="msg_disabled">TrackerControl desaktibatuta dago. Gordetako arauak erakusten dira.</string>
     <string name="msg_revoked">TrackerControl deskonektatu egin da, ziurrenik beste VPN aplikazio batek edo sistemak. Sakatu berriro konektatzeko.</string>
     <string name="msg_installed">Arazoak %1$s(r)ekin?</string>
     <string name="msg_installed_description">Baimendu aplikazioa konpainiekin kontaktatzea</string>
@@ -390,12 +391,12 @@ Zure internet trafikoa ez da kanpo VPN zerbitzari batera bidaltzen.</string>
     <string name="accessibility_tracker_blocking_enabled">Jarraitzailea blokeatzea gaituta</string>
     <string name="accessibility_tracker_blocking_disabled">Jarraitzailea blokeatzea desgaituta</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">%d konpainia kontaktatu du azken astean</item>
-        <item quantity="other">%d konpainia kontaktatu ditu azken astean</item>
+        <item quantity="one">Azken 7 egunetan, %d enpresa</item>
+        <item quantity="other">Azken 7 egunetan, %d enpresa</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">%d konpainia kontaktatu du denbora guztian</item>
-        <item quantity="other">%d konpainia kontaktatu ditu denbora guztian</item>
+        <item quantity="one">Guztira, %d enpresa</item>
+        <item quantity="other">Guztira, %d enpresa</item>
     </plurals>
     <string name="confirm_ipinfo_title">Erakundearen informazioa ekarri?</string>
     <string name="confirm_ipinfo">Honek ipinfo.io zerbitzua erabiliko du eta bertara IP helbideen informazioa bidaliko du.</string>
@@ -580,9 +581,9 @@ Sincerely,\n\n]]></string>
     <string name="detected_trackers">Aztarnari liburutegiak antzeman dira: %s</string>
     <string name="analyzing_classes_progress">Klaseak aztertzen… %d%%</string>
     <string name="none">Bat ere ez</string>
-    <string name="trackers_static_explanation">TrackerControl-ek aztarnariak antzematen ditu kodean (\'liburutegiak\') eta aplikazioen sareko trafikoan.\n\nSareko trafikoan antzematen diren aztarnariak TrackerControl-ekin blokeatu daitezke.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl-ek aztarnariak antzematen ditu kodean (\'liburutegiak\') eta aplikazioen sareko trafikoan.</string>
-    <string name="trackers_static_disclaimer">Oharra: jarraitzaile-liburutegien kodea detektatzeak ez du esan nahi aktiboki erabiltzen ari denik. Aplikazio batzuek liburutegi hauek kendu edo desgaitu izan ditzakete, baina arrastoak detektatzen jarraitu daiteke.</string>
+    <string name="trackers_static_explanation">TrackerControl-ek aztarnarien liburutegi ezagunak bilatzen ditu aplikazioaren kodean. Haien sareko eskaerak Aztarnariak fitxan blokea ditzakezu.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl-ek aztarnarien liburutegi ezagunak bilatzen ditu aplikazioaren kodean.</string>
+    <string name="trackers_static_disclaimer">Liburutegi bat egon daiteke aktibo egon gabe. Aztarnariak fitxan ikus dezakezu aplikazioa zein enpresarekin jarri den harremanetan.</string>
     <string name="analyze_tracker_libraries">Aztertu jarraitzaile-liburutegiak</string>
     <string name="update_analysis">Eguneratu analisia</string>
     <string name="analysis_outdated_version">\n\nOharra: azterketa aplikazioaren aurreko bertsio batekoa da. Horrek integratutako jarraipen-liburutegiak aldatu izana izan daiteke.</string>

@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Политика конфиденциальности</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Политика использования файлов cookie</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl также доступен для iOS</a></string>
     <string name="channel_foreground">Запущенные службы</string>
-    <string name="channel_notify">Общие уведомления</string>
-    <string name="channel_access">Уведомления о доступе</string>
+    <string name="channel_warnings">Предупреждения и ошибки</string>
+    <string name="channel_installs">Установка новых приложений</string>
     <string name="menu_search">Найти приложение</string>
     <string name="menu_filter">Фильтр приложений</string>
     <string name="menu_app_user">Пользовательские приложения</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Устранение неполадок</string>
     <string name="menu_about">О программе</string>
     <string name="timeline_empty_disabled_title">TrackerControl выключен</string>
-    <string name="timeline_empty_disabled_subtitle">Включите TrackerControl с помощью переключателя в правом верхнем углу. Тогда здесь появится активность трекеров из ваших приложений.</string>
+    <string name="timeline_empty_disabled_subtitle">Включите TrackerControl переключателем на панели инструментов. Здесь появится информация об активности трекеров в ваших приложениях.</string>
     <string name="timeline_empty_enabled_title">Ищем трекеры…</string>
     <string name="timeline_empty_enabled_subtitle">Большинство приложений обращаются к трекерам только пока вы ими пользуетесь. Откройте приложение, затем вернитесь — его активность трекеров появится здесь.</string>
     <string name="timeline_empty_recording_off_title">Запись трекеров выключена</string>
     <string name="timeline_empty_recording_off_subtitle">«Искать новые трекеры» выключено в расширенных настройках. Трекеры по-прежнему блокируются, но больше не записываются, поэтому эта временная шкала остаётся пустой. Включите эту опцию снова, чтобы видеть активность трекеров.</string>
     <string name="timeline_empty_recording_unavailable_title">Запись трекеров недоступна</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Эта версия TrackerControl не поддерживает запись активности трекеров. Блокировка по-прежнему работает, но эта временная шкала останется пустой.</string>
-    <string name="timeline_open_app">Открыть приложение</string>
+    <string name="timeline_open_app">Перейти на главный экран</string>
+    <string name="timeline_home_unavailable">Не удалось открыть главный экран. Переключитесь на другое приложение вручную.</string>
     <string name="timeline_open_settings">Открыть настройки</string>
     <string name="timeline_hint_tap_entry">Приложение не работает? Нажмите на его запись, чтобы настроить защиту.</string>
     <string name="timeline_hint_dismiss">Понятно</string>
@@ -317,7 +318,7 @@
     <string name="msg_sure">Вы уверены?</string>
     <string name="msg_started">Поиск трекеров…</string>
     <string name="msg_waiting">Ожидание события</string>
-    <string name="msg_disabled">Для включения TrackerControl используйте переключатель выше.</string>
+    <string name="msg_disabled">TrackerControl выключен. Показаны сохранённые правила.</string>
     <string name="msg_revoked">TrackerControl был отключён, вероятно, другим VPN-приложением или системой. Нажмите, чтобы подключиться снова.</string>
     <string name="msg_installed">Проблемы с %1$s?</string>
     <string name="msg_installed_description">Разрешить приложению связываться с компаниями</string>
@@ -400,10 +401,10 @@
     <string name="accessibility_tracker_blocking_enabled">Блокировка трекеров включена</string>
     <string name="accessibility_tracker_blocking_disabled">Блокировка трекеров отключена</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">%d компания за неделю</item>
-        <item quantity="few">%d компании за неделю</item>
-        <item quantity="many">%d компаний за неделю</item>
-        <item quantity="other">%d компаний за неделю</item>
+        <item quantity="one">%d компания за последние 7 дней</item>
+        <item quantity="few">%d компании за последние 7 дней</item>
+        <item quantity="many">%d компаний за последние 7 дней</item>
+        <item quantity="other">%d компаний за последние 7 дней</item>
     </plurals>
     <plurals name="n_companies_found">
         <item quantity="one">%d компания за всё время</item>
@@ -592,9 +593,9 @@
     <string name="detected_trackers">Обнаружено библиотек трекинга: %s</string>
     <string name="analyzing_classes_progress">Анализ классов… %d%%</string>
     <string name="none">Нет</string>
-    <string name="trackers_static_explanation">TrackerControl обнаруживает трекинг в коде приложения («библиотеки») и в сетевом трафике.\n\nТрекинг, обнаруженный в трафике, можно заблокировать с помощью TrackerControl.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl обнаруживает трекинг в коде приложения («библиотеки») и в сетевом трафике.</string>
-    <string name="trackers_static_disclaimer">Примечание: обнаружение кода библиотеки трекеров не означает, что он активно используется. Возможно, некоторые приложения удалили или отключили эти библиотеки, но следы всё ещё могут быть обнаружены.</string>
+    <string name="trackers_static_explanation">TrackerControl ищет известные библиотеки трекеров в коде приложения. Их сетевые запросы можно заблокировать на вкладке «Трекеры».</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl ищет известные библиотеки трекеров в коде приложения.</string>
+    <string name="trackers_static_disclaimer">Приложение может содержать библиотеку, не используя её. На вкладке «Трекеры» можно узнать, с какими компаниями связывалось приложение.</string>
     <string name="analyze_tracker_libraries">Анализ библиотек трекера</string>
     <string name="update_analysis">Обновить анализ</string>
     <string name="analysis_outdated_version">\n\nПримечание: Анализ предыдущей версии приложения. Возможно, это изменило встроенные отслеживающие библиотеки.</string>

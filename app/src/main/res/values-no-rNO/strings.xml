@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Personvernerklæring</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Om informasjonskapsler</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl er også tilgjengelig for iOS</a></string>
     <string name="channel_foreground">Kjørende tjenester</string>
-    <string name="channel_notify">Generelle varsler</string>
-    <string name="channel_access">Tilgangsvarsler</string>
+    <string name="channel_warnings">Advarsler og feil</string>
+    <string name="channel_installs">Installasjon av nye apper</string>
     <string name="menu_search">Søk etter app</string>
     <string name="menu_filter">Filtrer apper</string>
     <string name="menu_app_user">Vis brukerapper</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Feilsøking</string>
     <string name="menu_about">Om</string>
     <string name="timeline_empty_disabled_title">TrackerControl er av</string>
-    <string name="timeline_empty_disabled_subtitle">Aktiver TrackerControl med bryteren øverst til høyre. Sporingsaktivitet fra appene dine vises deretter her.</string>
+    <string name="timeline_empty_disabled_subtitle">Aktiver TrackerControl med bryteren på verktøylinjen. Sporingsaktivitet fra appene dine vises deretter her.</string>
     <string name="timeline_empty_enabled_title">Ser etter sporere…</string>
     <string name="timeline_empty_enabled_subtitle">De fleste apper kontakter bare sporere når du bruker dem. Åpne en app og kom tilbake – sporingsaktiviteten vises her.</string>
     <string name="timeline_empty_recording_off_title">Sporingsopptak er av</string>
     <string name="timeline_empty_recording_off_subtitle">“Søk etter nye sporere” er slått av i Avanserte innstillinger. Sporere blokkeres fortsatt, men de registreres ikke lenger, så denne tidslinjen forblir tom. Slå den på igjen for å se sporingsaktivitet.</string>
     <string name="timeline_empty_recording_unavailable_title">Sporingsopptak er utilgjengelig</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Denne versjonen av TrackerControl tilbyr ikke opptak av sporingsaktivitet. Blokkering virker fortsatt, men denne tidslinjen forblir tom.</string>
-    <string name="timeline_open_app">Åpne en app</string>
+    <string name="timeline_open_app">Gå til startskjermen</string>
+    <string name="timeline_home_unavailable">Kunne ikke åpne startskjermen. Bytt til en annen app manuelt.</string>
     <string name="timeline_open_settings">Åpne innstillinger</string>
     <string name="timeline_hint_tap_entry">Fungerer ikke en app? Trykk på oppføringen for å justere beskyttelsen.</string>
     <string name="timeline_hint_dismiss">Skjønner</string>
@@ -304,7 +305,7 @@
     <string name="msg_sure">Er du sikker?</string>
     <string name="msg_started">Ser etter sporere …</string>
     <string name="msg_waiting">Venter på hendelse</string>
-    <string name="msg_disabled">Bruk bryteren ovenfor for å aktivere TrackerControl.</string>
+    <string name="msg_disabled">TrackerControl er slått av. Lagrede regler vises.</string>
     <string name="msg_revoked">TrackerControl ble koblet fra, trolig av en annen VPN-app eller systemet. Trykk for å koble til igjen.</string>
     <string name="msg_installed">Problemer med %1$s?</string>
     <string name="msg_installed_description">Tillat appen å kontakte bedrifter</string>
@@ -388,12 +389,12 @@ Internett-trafikken din blir ikke sendt til en ekstern VPN-server.</string>
     <string name="accessibility_tracker_blocking_enabled">Sporerblokkering aktivert</string>
     <string name="accessibility_tracker_blocking_disabled">Sporerblokkering deaktivert</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">tok kontakt med %d firma i forrige uke</item>
-        <item quantity="other">tok kontakt med %d firmaer i forrige uke</item>
+        <item quantity="one">%d firma de siste 7 dagene</item>
+        <item quantity="other">%d firmaer de siste 7 dagene</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">kontaktet totalt %d firma</item>
-        <item quantity="other">kontaktet totalt %d firmaer</item>
+        <item quantity="one">%d firma totalt</item>
+        <item quantity="other">%d firmaer totalt</item>
     </plurals>
     <string name="confirm_ipinfo_title">Hent organisasjonsinformasjon?</string>
     <string name="confirm_ipinfo">Dette vil ta kontakt med den eksterne tjenesten ipinfo.io, og dele data om kontaktet IP-adresser med dem.</string>
@@ -571,9 +572,9 @@ Vennlig hilsen,\n\n]]></string>
     <string name="detected_trackers">Oppdagede sporingsbibliotek: %s</string>
     <string name="analyzing_classes_progress">Analyserer klasser… %d%%</string>
     <string name="none">Ingen</string>
-    <string name="trackers_static_explanation">TrackerControl oppdager sporing i koden (\'biblioteker\') og nettverkstrafikken til apper.\n\nSporing som oppdages i nettverkstrafikken kan blokkeres med TrackerControl.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl oppdager sporing i koden (\'biblioteker\') og nettverkstrafikken til apper.</string>
-    <string name="trackers_static_disclaimer">Merk: Oppdagelse av sporingsbibliotek i koden betyr ikke at det brukes aktivt. Noen apper kan ha fjernet eller deaktivert disse bibliotekene, men spor kan fortsatt oppdages.</string>
+    <string name="trackers_static_explanation">TrackerControl søker etter kjente sporingsbiblioteker i appens kode. Du kan blokkere nettverksforespørslene deres i fanen Sporere.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl søker etter kjente sporingsbiblioteker i appens kode.</string>
+    <string name="trackers_static_disclaimer">Et bibliotek kan være til stede uten å være aktivt. I fanen Sporere kan du se hvilke firmaer appen har kontaktet.</string>
     <string name="analyze_tracker_libraries">Analyser sporingsbiblioteker</string>
     <string name="update_analysis">Oppdater analyse</string>
     <string name="analysis_outdated_version">\n\nMerk: Analysen gjelder en tidligere appversjon. Integrerte sporingsbiblioteker kan ha blitt endret.</string>

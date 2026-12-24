@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Politique de confidentialité</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Politique relative aux cookies</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl est également disponible pour iOS</a></string>
     <string name="channel_foreground">Services en cours d\'exécution</string>
-    <string name="channel_notify">Notifications générales</string>
-    <string name="channel_access">Accéder aux notifications</string>
+    <string name="channel_warnings">Avertissements et erreurs</string>
+    <string name="channel_installs">Installation de nouvelles applications</string>
     <string name="menu_search">Rechercher application</string>
     <string name="menu_filter">Filtrer applications</string>
     <string name="menu_app_user">Afficher applications utilisateur</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Diagnostic des anomalies</string>
     <string name="menu_about">À propos</string>
     <string name="timeline_empty_disabled_title">TrackerControl est désactivé</string>
-    <string name="timeline_empty_disabled_subtitle">Activez TrackerControl avec le bouton en haut à droite. L\'activité des trackers de vos applications apparaîtra alors ici.</string>
+    <string name="timeline_empty_disabled_subtitle">Activez TrackerControl avec l’interrupteur de la barre d’outils. L\'activité des traqueurs de vos applications apparaîtra alors ici.</string>
     <string name="timeline_empty_enabled_title">Recherche de traqueurs…</string>
     <string name="timeline_empty_enabled_subtitle">La plupart des applications ne contactent les trackers que lorsque vous les utilisez. Ouvrez une application, puis revenez ici : son activité de suivi apparaîtra ici.</string>
     <string name="timeline_empty_recording_off_title">Enregistrement des trackers désactivé</string>
     <string name="timeline_empty_recording_off_subtitle">« Rechercher de nouveaux trackers » est désactivé dans les paramètres avancés. Les trackers sont toujours bloqués, mais ne sont plus enregistrés : cette chronologie reste donc vide. Réactivez cette option pour revoir l’activité des trackers.</string>
     <string name="timeline_empty_recording_unavailable_title">Enregistrement des trackers indisponible</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Cette version de TrackerControl n’enregistre pas l’activité des trackers. Le blocage fonctionne toujours, mais cette chronologie restera vide.</string>
-    <string name="timeline_open_app">Ouvrir une application</string>
+    <string name="timeline_open_app">Accéder à l’écran d’accueil</string>
+    <string name="timeline_home_unavailable">Impossible d’ouvrir l’écran d’accueil. Passez manuellement à une autre application.</string>
     <string name="timeline_open_settings">Ouvrir les paramètres</string>
     <string name="timeline_hint_tap_entry">Une application ne fonctionne pas ? Touchez son entrée pour ajuster sa protection.</string>
     <string name="timeline_hint_dismiss">Compris</string>
@@ -316,7 +317,7 @@
     <string name="msg_sure">Êtes-vous sûr⋅e ?</string>
     <string name="msg_started">Recherche de traqueurs…</string>
     <string name="msg_waiting">En attente d\'évènement</string>
-    <string name="msg_disabled">Utilisez l\'interrupteur ci-dessus pour activer TrackerControl.</string>
+    <string name="msg_disabled">TrackerControl est désactivé. Les règles enregistrées sont affichées.</string>
     <string name="msg_revoked">TrackerControl a été déconnecté, probablement par une autre application VPN ou par le système. Touchez pour vous reconnecter.</string>
     <string name="msg_installed">Problèmes avec %1$s?</string>
     <string name="msg_installed_description">Permettre à l\'application de contacter des entreprises</string>
@@ -399,12 +400,14 @@ Votre trafic internet n\'est pas envoyé vers un serveur VPN distant.</string>
     <string name="accessibility_tracker_blocking_enabled">Blocage des trackers activé</string>
     <string name="accessibility_tracker_blocking_disabled">Blocage des trackers désactivé</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">a contacté %d entreprise la semaine dernière</item>
-        <item quantity="other">a contacté %d entreprises la semaine dernière</item>
+        <item quantity="one">%d entreprise au cours des 7 derniers jours</item>
+        <item quantity="many">%d entreprises au cours des 7 derniers jours</item>
+        <item quantity="other">%d entreprises au cours des 7 derniers jours</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">a contacté %d entreprise depuis le début</item>
-        <item quantity="other">a contacté %d entreprises depuis le début</item>
+        <item quantity="one">%d entreprise au total</item>
+        <item quantity="many">%d entreprises au total</item>
+        <item quantity="other">%d entreprises au total</item>
     </plurals>
     <string name="confirm_ipinfo_title">Récupérer les informations sur l\'organisation?</string>
     <string name="confirm_ipinfo">Ceci contactera le service externe ipinfo.io, et partagera des données sur les adresses IP avec eux.</string>
@@ -585,9 +588,9 @@ Cordialement,\n\n]]></string>
     <string name="detected_trackers">Librairies de traceurs détectées : %s</string>
     <string name="analyzing_classes_progress">Analyse des classes… %d%%</string>
     <string name="none">Aucune</string>
-    <string name="trackers_static_explanation">TrackerControl détecte le traçage dans le code (\'librairies\') et le trafic réseau des applications.\n\nLes traceurs qui y sont détectés peuvent alors être bloqués.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl détecte le traçage dans le code (\'librairies\') et le trafic réseau des applications.</string>
-    <string name="trackers_static_disclaimer">Remarque : la détection du code d’une bibliothèque de trackers ne signifie pas qu’elle est effectivement utilisée. Certaines applications ont pu supprimer ou désactiver ces bibliothèques, mais des traces peuvent encore être détectées.</string>
+    <string name="trackers_static_explanation">TrackerControl recherche les bibliothèques de traqueurs connues dans le code de l’application. Vous pouvez bloquer leurs requêtes réseau dans l’onglet Traqueurs.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl recherche les bibliothèques de traqueurs connues dans le code de l’application.</string>
+    <string name="trackers_static_disclaimer">Une bibliothèque peut être présente sans être active. Consultez l’onglet Traqueurs pour voir quelles entreprises l’application a contactées.</string>
     <string name="analyze_tracker_libraries">Analyser les bibliothèques de traqueurs</string>
     <string name="update_analysis">Mettre à jour l\'analyse</string>
     <string name="analysis_outdated_version">\n\nNote : l\'analyse est d\'une version précédente de l\'application. Elle peut avoir changé les bibliothèques de traqueurs intégrées.</string>

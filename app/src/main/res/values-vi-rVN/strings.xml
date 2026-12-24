@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Chính sách quyền riêng tư</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Chính sách cookie</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl cũng có trên iOS</a></string>
     <string name="channel_foreground">Các dịch vụ đang chạy</string>
-    <string name="channel_notify">Thông báo chung</string>
-    <string name="channel_access">Thông báo truy cập</string>
+    <string name="channel_warnings">Cảnh báo và lỗi</string>
+    <string name="channel_installs">Cài đặt ứng dụng mới</string>
     <string name="menu_search">Tìm kiếm ứng dụng</string>
     <string name="menu_filter">Lọc ứng dụng</string>
     <string name="menu_app_user">Hiện ứng dụng người dùng</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Giải quyết vấn đề</string>
     <string name="menu_about">Giới thiệu</string>
     <string name="timeline_empty_disabled_title">TrackerControl đang tắt</string>
-    <string name="timeline_empty_disabled_subtitle">Bật TrackerControl bằng nút gạt bên trên phải. Hoạt động của trình theo dõi từ các ứng dụng của bạn sẽ hiển thị ở đây.</string>
+    <string name="timeline_empty_disabled_subtitle">Bật TrackerControl bằng công tắc trên thanh công cụ. Hoạt động của trình theo dõi trong các ứng dụng của bạn sẽ hiển thị ở đây.</string>
     <string name="timeline_empty_enabled_title">Xem các trình theo dõi…</string>
     <string name="timeline_empty_enabled_subtitle">Hầu hết ứng dụng chỉ liên hệ trình theo dõi khi bạn dùng. Mở một ứng dụng, rồi quay lại - hoạt động của trình theo dõi của bạn sẽ hiện lên ở đây.</string>
     <string name="timeline_empty_recording_off_title">Đã tắt ghi hoạt động trình theo dõi</string>
     <string name="timeline_empty_recording_off_subtitle">\"Tìm trình theo dõi mới\" đang tắt trong Cài đặt nâng cao. Trình theo dõi vẫn bị chặn nhưng không còn được ghi lại, nên Dòng thời gian này vẫn trống. Bật lại để xem hoạt động của trình theo dõi.</string>
     <string name="timeline_empty_recording_unavailable_title">Không thể ghi hoạt động trình theo dõi</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Phiên bản TrackerControl này không cung cấp tính năng ghi hoạt động trình theo dõi. Tính năng chặn vẫn hoạt động, nhưng Dòng thời gian này sẽ vẫn trống.</string>
-    <string name="timeline_open_app">Mở một ứng dụng</string>
+    <string name="timeline_open_app">Về màn hình chính</string>
+    <string name="timeline_home_unavailable">Không thể mở màn hình chính. Hãy tự chuyển sang một ứng dụng khác.</string>
     <string name="timeline_open_settings">Mở cài đặt</string>
     <string name="timeline_hint_tap_entry">Ứng dụng không hoạt động? Nhấn vào mục của ứng dụng để điều chỉnh chế độ bảo vệ.</string>
     <string name="timeline_hint_dismiss">Đã hiểu</string>
@@ -304,7 +305,7 @@
     <string name="msg_sure">Bạn có chắc không?</string>
     <string name="msg_started">Đang tìm trình theo dõi…</string>
     <string name="msg_waiting">Đang đợi sự kiện</string>
-    <string name="msg_disabled">Sử dụng công tắc ở trên để bật TrackerControl.</string>
+    <string name="msg_disabled">TrackerControl đang tắt. Đang hiển thị các quy tắc đã lưu.</string>
     <string name="msg_revoked">TrackerControl đã bị ngắt kết nối, có thể do ứng dụng VPN khác hoặc hệ thống. Chạm để kết nối lại.</string>
     <string name="msg_installed">Có vấn đề với %1$s?</string>
     <string name="msg_installed_description">Cho phép ứng dụng liên hệ các công ty</string>
@@ -386,10 +387,10 @@
     <string name="accessibility_tracker_blocking_enabled">Đã bật tính năng chặn trình theo dõi</string>
     <string name="accessibility_tracker_blocking_disabled">Đã tắt tính năng chặn trình theo dõi</string>
     <plurals name="n_companies_found_week">
-        <item quantity="other">đã liên hệ với %d công ty trong tuần trước</item>
+        <item quantity="other">%d công ty trong 7 ngày qua</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="other">đã liên hệ với %d công ty trong tất cả thời gian</item>
+        <item quantity="other">Tổng cộng %d công ty từ trước đến nay</item>
     </plurals>
     <string name="confirm_ipinfo_title">Lấy thông tin tổ chức?</string>
     <string name="confirm_ipinfo">Việc này sẽ liên hệ với dịch vụ ngoài ipinfo.io, và chia sẻ dữ liệu về các địa chỉ IP đã liên hệ với họ.</string>
@@ -568,9 +569,9 @@ Trân trọng,\n\n]]></string>
     <string name="detected_trackers">Đã phát hiện thư viện trình theo dõi: %s</string>
     <string name="analyzing_classes_progress">Đang phân tích các lớp… %d%%</string>
     <string name="none">Không có</string>
-    <string name="trackers_static_explanation">TrackerControl phát hiện việc theo dõi trong mã (\'các thư viện\') và lưu lượng mạng của các ứng dụng.\n\nViệc theo dõi được phát hiện trong lưu lượng mạng có thể được TrackerControl chặn.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl phát hiện việc theo dõi trong mã (\'thư viện\') và lưu lượng mạng của các ứng dụng.</string>
-    <string name="trackers_static_disclaimer">Lưu ý: Phát hiện mã thư viện trình theo dõi không có nghĩa là thư viện đang được sử dụng. Một số ứng dụng có thể đã xoá hoặc tắt các thư viện này, nhưng vẫn có thể phát hiện dấu vết.</string>
+    <string name="trackers_static_explanation">TrackerControl quét mã ứng dụng để tìm các thư viện trình theo dõi đã biết. Bạn có thể chặn các yêu cầu mạng của chúng trong thẻ “Trình theo dõi”.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl quét mã ứng dụng để tìm các thư viện trình theo dõi đã biết.</string>
+    <string name="trackers_static_disclaimer">Thư viện có thể có mặt trong ứng dụng nhưng không hoạt động. Xem thẻ “Trình theo dõi” để biết ứng dụng đã liên hệ với những công ty nào.</string>
     <string name="analyze_tracker_libraries">Phân tích thư viện trình theo dõi</string>
     <string name="update_analysis">Cập nhật phân tích</string>
     <string name="analysis_outdated_version">\n\nLưu ý: Phân tích thuộc về phiên bản ứng dụng trước. Các thư viện theo dõi tích hợp có thể đã thay đổi.</string>

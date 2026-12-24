@@ -8,8 +8,8 @@
     <string name="app_privacy"><a href="https://github.com/TrackerControl/tracker-control-android#privacy-notice">Zásady ochrany osobních údajů</a> <a href="https://github.com/TrackerControl/tracker-control-android#cookie-policy">Zásady používání cookie</a></string>
     <string name="app_ios"><a href="https://ios.trackercontrol.org">TrackerControl je k dispozici také pro iOS</a></string>
     <string name="channel_foreground">Spuštěné služby</string>
-    <string name="channel_notify">Obecná oznámení</string>
-    <string name="channel_access">Přístup k oznámením</string>
+    <string name="channel_warnings">Varování a chyby</string>
+    <string name="channel_installs">Instalace nových aplikací</string>
     <string name="menu_search">Hledat aplikaci</string>
     <string name="menu_filter">Filtrovat aplikace</string>
     <string name="menu_app_user">Zobrazit uživatelské aplikace</string>
@@ -32,14 +32,15 @@
     <string name="menu_troubleshooting">Řešení problémů</string>
     <string name="menu_about">O aplikaci</string>
     <string name="timeline_empty_disabled_title">TrackerControl je vypnutý</string>
-    <string name="timeline_empty_disabled_subtitle">Povolte TrackerControl pomocí přepínače vpravo nahoře. Zde se poté zobrazí aktivita trackerů vašich aplikací.</string>
+    <string name="timeline_empty_disabled_subtitle">Zapněte TrackerControl přepínačem na panelu nástrojů. Zde se poté zobrazí aktivita trackerů vašich aplikací.</string>
     <string name="timeline_empty_enabled_title">Hledání trackerů…</string>
     <string name="timeline_empty_enabled_subtitle">Většina aplikací kontaktuje trackery jen při používání. Otevřete aplikaci a vraťte se zpět — její aktivita trackerů se zde zobrazí.</string>
     <string name="timeline_empty_recording_off_title">Záznam trackerů je vypnutý</string>
     <string name="timeline_empty_recording_off_subtitle">„Hledat nové trackery“ je vypnuto v pokročilých nastaveních. Trackery se stále blokují, ale už se nezaznamenávají, takže tato časová osa zůstává prázdná. Znovu tuto možnost zapněte, abyste opět viděli aktivitu trackerů.</string>
     <string name="timeline_empty_recording_unavailable_title">Záznam trackerů není k dispozici</string>
     <string name="timeline_empty_recording_unavailable_subtitle">Tato verze TrackerControl nezpřístupňuje záznam aktivity trackerů. Blokování stále funguje, ale tato časová osa zůstane prázdná.</string>
-    <string name="timeline_open_app">Otevřít aplikaci</string>
+    <string name="timeline_open_app">Přejít na plochu</string>
+    <string name="timeline_home_unavailable">Plochu se nepodařilo otevřít. Přepněte na jinou aplikaci ručně.</string>
     <string name="timeline_open_settings">Otevřít nastavení</string>
     <string name="timeline_hint_tap_entry">Aplikace nefunguje? Klepnutím na její položku upravíte ochranu.</string>
     <string name="timeline_hint_dismiss">Rozumím</string>
@@ -317,7 +318,7 @@
     <string name="msg_sure">Jste si jistí?</string>
     <string name="msg_started">Vyhledávání trackerů…</string>
     <string name="msg_waiting">Čekání na událost</string>
-    <string name="msg_disabled">Pomocí výše uvedeného přepínače povolte TrackerControl.</string>
+    <string name="msg_disabled">TrackerControl je vypnutý. Zobrazují se uložená pravidla.</string>
     <string name="msg_revoked">TrackerControl byl odpojen, pravděpodobně jinou aplikací VPN nebo systémem. Klepnutím se znovu připojíte.</string>
     <string name="msg_installed">Problémy s %1$s?</string>
     <string name="msg_installed_description">Umožnit aplikaci kontaktovat společnosti</string>
@@ -401,16 +402,16 @@ Váš internetový provoz není odesílán žádnému vzdálenému VPN serveru.<
     <string name="accessibility_tracker_blocking_enabled">Blokování trackerů povoleno</string>
     <string name="accessibility_tracker_blocking_disabled">Blokování trackerů zakázáno</string>
     <plurals name="n_companies_found_week">
-        <item quantity="one">poslední týden kontaktována %d společnost</item>
-        <item quantity="few">poslední týden kontaktovány %d společnosti</item>
-        <item quantity="many">poslední týden kontaktováno %d společnosti</item>
-        <item quantity="other">poslední týden kontaktováno %d společností</item>
+        <item quantity="one">%d společnost za posledních 7 dní</item>
+        <item quantity="few">%d společnosti za posledních 7 dní</item>
+        <item quantity="many">%d společnosti za posledních 7 dní</item>
+        <item quantity="other">%d společností za posledních 7 dní</item>
     </plurals>
     <plurals name="n_companies_found">
-        <item quantity="one">celkově kontaktována %d společnost</item>
-        <item quantity="few">celkově kontaktovány %d společnosti</item>
-        <item quantity="many">celkově kontaktováno %d společnosti</item>
-        <item quantity="other">celkově kontaktováno %d společností</item>
+        <item quantity="one">%d společnost celkem</item>
+        <item quantity="few">%d společnosti celkem</item>
+        <item quantity="many">%d společnosti celkem</item>
+        <item quantity="other">%d společností celkem</item>
     </plurals>
     <string name="confirm_ipinfo_title">Získat informace o organizaci?</string>
     <string name="confirm_ipinfo">Tímto bude kontaktována externí služba ipinfo.io a budou s ní sdíleny údaje o kontaktovaných IP adresách.</string>
@@ -594,9 +595,9 @@ Privátní DNS musí být vypnutá.</string>
     <string name="detected_trackers">Detekovány knihovny trackerů: %s</string>
     <string name="analyzing_classes_progress">Analyzuji třídy… %d%%</string>
     <string name="none">Nic</string>
-    <string name="trackers_static_explanation">TrackerControl detekuje tracking v kódu (\'libraries\') a síťovém provozu aplikací.\n\nTracking, které je detekováno v síti může být zablokováno s TrackerControl.</string>
-    <string name="trackers_static_explanation_playstore">TrackerControl detekuje tracking v kódu (\'libraries\') a síťovém provozu aplikací.</string>
-    <string name="trackers_static_disclaimer">Poznámka: Detekce kódu knihovny trackeru neznamená, že se aktivně používá. Některé aplikace mohly tyto knihovny odstranit nebo zakázat, ale jejich stopy lze stále zjistit.</string>
+    <string name="trackers_static_explanation">TrackerControl hledá v kódu aplikace známé knihovny trackerů. Jejich síťové požadavky můžete zablokovat na kartě Trackery.</string>
+    <string name="trackers_static_explanation_playstore">TrackerControl hledá v kódu aplikace známé knihovny trackerů.</string>
+    <string name="trackers_static_disclaimer">Knihovna může být v aplikaci přítomná, aniž by byla aktivní. Na kartě Trackery zjistíte, které společnosti aplikace kontaktovala.</string>
     <string name="analyze_tracker_libraries">Analýza knihoven trackerů</string>
     <string name="update_analysis">Aktualizovat analýzu</string>
     <string name="analysis_outdated_version">\n\nNote: Analýza se týká předchozí verze aplikace. Mohlo dojít ke změně integrovaných knihoven pro sledování.</string>
