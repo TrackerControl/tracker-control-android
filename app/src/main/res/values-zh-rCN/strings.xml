@@ -10,6 +10,9 @@
     <string name="channel_foreground">正在运行的服务</string>
     <string name="channel_warnings">警告和错误</string>
     <string name="channel_installs">新应用安装</string>
+    <string name="setting_notifications">通知</string>
+    <string name="summary_notifications">选择在 Android 设置中显示哪些通知</string>
+    <string name="msg_notification_settings_unavailable">无法打开 Android 通知设置。</string>
     <string name="menu_search">查找应用</string>
     <string name="menu_filter">过滤应用</string>
     <string name="menu_app_user">显示用户应用</string>
@@ -69,6 +72,10 @@
     <string name="feed_allowed_by_you">您允许的</string>
     <string name="feed_allowed_shared_ip">已允许 · 共享IP</string>
     <string name="feed_monitored">监视的</string>
+    <string name="show_tracker_hosts">显示主机名</string>
+    <string name="hide_tracker_hosts">隐藏主机名</string>
+    <string name="show_blocking_help">显示屏蔽说明</string>
+    <string name="hide_blocking_help">隐藏屏蔽说明</string>
     <string name="feed_company_expanded">已展开</string>
     <string name="feed_company_collapsed">已收起</string>
     <string name="feed_essential_explainer">应用程序需要 — — 已允许，以便 %s 继续工作</string>
@@ -323,6 +330,7 @@
     <string name="msg_installed_tracker_libraries_found" tools:ignore="PluralsCandidate">包含 %d 个跟踪库</string>
     <string name="msg_completed">操作已完成</string>
     <string name="msg_no_file_manager">没有找到文件管理器来选择文件。</string>
+    <string name="msg_no_file_manager_export">未找到保存CSV文件的文件管理器。</string>
     <string name="msg_no_browser">未找到打开链接的浏览器。</string>
     <string name="msg_vpn">TrackerControl使用一个本地VPN来过滤互联网流量。
 因此，请在下一个对话框中允许VPN连接。
@@ -528,6 +536,13 @@
     <string name="app_route_unavailable_bypassed">此应用完全绕过 TrackerControl，因此没有可转发的流量。</string>
     <string name="app_route_unavailable_partial_routes">你的远程 VPN 并未承载全部流量（其 AllowedIPs 不是全隧道）。路由由所有应用共享，因此按应用分流需要全隧道。</string>
     <!-- Per-app protection state -->
+    <string name="apps_default_mode">默认屏蔽: %1$s</string>
+    <string name="apps_change_default_mode">更改默认屏蔽模式</string>
+    <string name="apps_exceptions">轻按此图标查看应用特定规则。</string>
+    <string name="app_custom_tracker_rules">自定义跟踪器规则</string>
+    <string name="app_exception_description">%1$s · %2$s</string>
+    <string name="app_bypasses_trackercontrol">绕过 TrackerControl</string>
+    <string name="app_protection_paused">保护已暂停</string>
     <string name="app_state_heading">屏蔽模式</string>
     <string name="app_state_title_minimal">最小屏蔽</string>
     <string name="app_state_title_standard">标准屏蔽</string>
