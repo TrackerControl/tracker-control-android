@@ -1,0 +1,8 @@
+- Refreshed phone layouts and improved accessibility
+- Clearer Timeline and Insights summaries
+- Grouped trackers and made blocking switches easier to spot
+- More accurate WireGuard connection status on the VPN tab
+- Separate notification settings for newly installed apps
+- Fixed Thunderbird sign-in and mail access
+- Updated tracker lists, translations, and dependencies
+- Many bug fixes
