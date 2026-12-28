@@ -170,10 +170,15 @@ static struct ng_session *find_udp_session(const struct arguments *args,
 int get_udp_session_state(const struct arguments *args,
                           const uint8_t *pkt, const uint8_t *payload) {
     const struct udphdr *udphdr = (struct udphdr *) payload;
-    if (ntohs(udphdr->dest) == 53 && !args->fwd53)
+    int is_dns = ntohs(udphdr->dest) == 53;
+    if (is_dns && !args->fwd53)
         return UDP_ACTIVE;
 
     const struct ng_session *session = find_udp_session(args, pkt, payload);
+    // handle_udp reopens a closed DNS tuple. Treat it as new here so the
+    // replacement socket gets a fresh forwarding decision and destination.
+    if (is_dns && session != NULL && session->udp.state == UDP_CLOSED)
+        return -1;
     return session == NULL ? -1 : session->udp.state;
 }
 

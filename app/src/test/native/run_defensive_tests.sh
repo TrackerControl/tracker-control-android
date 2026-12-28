@@ -42,4 +42,7 @@ compile icmp_socket_test app/src/test/native/icmp_socket_test.c \
 compile ip_flow_policy_test app/src/test/native/ip_flow_policy_test.c \
     app/src/main/jni/netguard/ip.c app/src/main/jni/netguard/policy.c \
     app/src/main/jni/netguard/ip6_ext.c app/src/main/jni/netguard/tls.c \
+    app/src/main/jni/netguard/udp.c \
+    -Wl,--wrap=get_udp_session_state -Wl,--wrap=block_udp -Wl,--wrap=handle_udp \
+    -Wl,--wrap=socket -Wl,--wrap=sendto \
     -Wl,--wrap=dlopen -Wl,--wrap=dlsym -ldl -pthread

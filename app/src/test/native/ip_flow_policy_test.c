@@ -28,6 +28,10 @@ static int policy_allowed = 1;
 static int blocked_udp;
 static jint last_policy_uid = -1;
 static struct allowed allowed_empty;
+static struct allowed doh_redirect = {.raddr = "127.0.0.1", .rport = 5353};
+static int use_dns_proxy;
+static int dns_sends;
+static struct sockaddr_in dns_destination;
 
 FILE *pcap_file;
 int loglevel = ANDROID_LOG_WARN;
@@ -155,12 +159,14 @@ struct allowed *is_address_allowed(const struct arguments *unused,
     (void) unused;
     (void) objPacket;
     policy_calls++;
-    return policy_allowed ? &allowed_empty : NULL;
+    return policy_allowed ? (use_dns_proxy ? &doh_redirect : &allowed_empty) : NULL;
 }
 
 int write_wireguard_packet(const void *packet, size_t length,
                            ssize_t *written, int *write_errno) {
     (void) packet;
+    if (!atomic_load(&wg_required))
+        return 0;
     wireguard_writes++;
     if (written != NULL)
         *written = (ssize_t) length;
@@ -192,15 +198,17 @@ void write_rst(const struct arguments *unused, struct tcp_session *cur) {
     unexpected_handler_calls++;
 }
 
-int get_udp_session_state(const struct arguments *unused, const uint8_t *packet,
-                          const uint8_t *payload) {
-    (void) unused;
-    (void) packet;
-    (void) payload;
+int __real_get_udp_session_state(const struct arguments *args, const uint8_t *packet,
+                                 const uint8_t *payload);
+
+int __wrap_get_udp_session_state(const struct arguments *args, const uint8_t *packet,
+                                 const uint8_t *payload) {
+    if (use_dns_proxy)
+        return __real_get_udp_session_state(args, packet, payload);
     return blocked_udp ? UDP_BLOCKED : -1;
 }
 
-void block_udp(const struct arguments *unused, const uint8_t *packet,
+void __wrap_block_udp(const struct arguments *unused, const uint8_t *packet,
                size_t length, const uint8_t *payload, int uid) {
     (void) unused;
     (void) packet;
@@ -224,21 +232,52 @@ jboolean handle_icmp(const struct arguments *unused, const uint8_t *packet,
     return 0;
 }
 
-jboolean handle_udp(const struct arguments *unused, const uint8_t *packet,
-                    size_t length, const uint8_t *payload, int uid,
-                    struct allowed *redirect, const int epoll_fd) {
-    (void) unused;
-    (void) packet;
-    (void) length;
-    (void) payload;
-    (void) uid;
-    (void) redirect;
-    (void) epoll_fd;
+jboolean __real_handle_udp(const struct arguments *args, const uint8_t *packet,
+                           size_t length, const uint8_t *payload, int uid,
+                           struct allowed *redirect, int epoll_fd);
+
+jboolean __wrap_handle_udp(const struct arguments *args, const uint8_t *packet,
+                           size_t length, const uint8_t *payload, int uid,
+                           struct allowed *redirect, int epoll_fd) {
+    if (use_dns_proxy)
+        return __real_handle_udp(args, packet, length, payload, uid, redirect, epoll_fd);
     if (expect_direct)
         direct_calls++;
     else
         unexpected_handler_calls++;
     return 0;
+}
+
+int protect_socket(const struct arguments *unused, int socket) {
+    (void) unused;
+    (void) socket;
+    return 0;
+}
+
+int __wrap_socket(int domain, int type, int protocol) {
+    // Keep fcntl, epoll registration and close real without opening a network socket.
+    CHECK(domain == AF_INET && type == SOCK_DGRAM && protocol == IPPROTO_UDP,
+          "the DNS proxy uses an IPv4 UDP socket");
+    int descriptors[2];
+    if (pipe(descriptors) < 0)
+        return -1;
+    close(descriptors[1]);
+    return descriptors[0];
+}
+
+void account_usage(const struct arguments *unused, jint version, jint protocol,
+                   const char *destination, jint port, jint uid,
+                   jlong sent, jlong received) {
+}
+
+ssize_t __wrap_sendto(int socket, const void *buffer, size_t length, int flags,
+                      const struct sockaddr *destination, socklen_t address_length) {
+    dns_sends++;
+    CHECK(address_length == sizeof(dns_destination) && destination->sa_family == AF_INET,
+          "DNS socket sends to an IPv4 destination");
+    if (address_length == sizeof(dns_destination))
+        memcpy(&dns_destination, destination, sizeof(dns_destination));
+    return (ssize_t) length;
 }
 
 jboolean handle_tcp(const struct arguments *unused, const uint8_t *packet,
@@ -532,6 +571,61 @@ static void test_udp_policy_invalidation_and_negative_state(void) {
           "repeated blocked UDP packets use negative state without Java or WireGuard");
 }
 
+static void test_closed_udp_dns_reapplies_redirect(void) {
+    reset_fakes();
+    atomic_store(&wg_required, 0);
+    use_dns_proxy = 1;
+    dns_sends = 0;
+    int epoll_fd = epoll_create(1);
+    CHECK(epoll_fd >= 0, "DNS regression fixture opens an epoll descriptor");
+    if (epoll_fd < 0)
+        goto restore;
+
+    _Alignas(struct iphdr) uint8_t packet[256];
+    const uint8_t query[] = {
+        0x12, 0x34, 0x01, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+        7, 'e', 'x', 'a', 'm', 'p', 'l', 'e', 0, 0, 1, 0, 1
+    };
+    size_t length = make_udp(packet, 43000, query, sizeof(query));
+    struct udphdr *udp = (struct udphdr *) (packet + sizeof(struct iphdr));
+    udp->dest = htons(53);
+
+    handle_ip(&args, packet, length, epoll_fd, 0, 1000);
+    CHECK(policy_calls == 1 && dns_sends == 1 &&
+          dns_destination.sin_addr.s_addr == htonl(INADDR_LOOPBACK) &&
+          dns_destination.sin_port == htons(5353),
+          "the first query is sent to the DoH proxy");
+
+    struct ng_session *session = context.ng_session;
+    CHECK(session != NULL, "the first DNS query creates a native session");
+    if (session != NULL) {
+        session->udp.time = time(NULL) - UDP_TIMEOUT_53 - 1;
+        check_udp_session(&args, session, 1, 1000);
+        CHECK(session->udp.state == UDP_CLOSED, "the expired DNS session stays in the table");
+
+        handle_ip(&args, packet, length, epoll_fd, 0, 1000);
+        CHECK(policy_calls == 2 && uid_calls == 2,
+              "reopening the DNS tuple repeats owner lookup and forwarding policy");
+        CHECK(dns_sends == 2 &&
+              dns_destination.sin_addr.s_addr == htonl(INADDR_LOOPBACK) &&
+              dns_destination.sin_port == htons(5353),
+              "the reopened socket sends DNS to the DoH proxy");
+    }
+
+    session = context.ng_session;
+    if (session != NULL) {
+        if (session->socket >= 0)
+            close(session->socket);
+        free(session);
+        context.ng_session = NULL;
+    }
+    close(epoll_fd);
+
+restore:
+    use_dns_proxy = 0;
+    atomic_store(&wg_required, 1);
+}
+
 static void test_selected_route_fast_path(void) {
     _Alignas(struct iphdr) uint8_t packet[256];
     reset_fakes();
@@ -660,6 +754,7 @@ int main(void) {
     test_ipv6_tcp_owner_revalidation();
     test_root_and_fresh_syn_owner_rules();
     test_udp_policy_invalidation_and_negative_state();
+    test_closed_udp_dns_reapplies_redirect();
     test_selected_route_fast_path();
     test_split_tunnel_routes_outside_allowed_ips_direct();
     if (failures != 0)
