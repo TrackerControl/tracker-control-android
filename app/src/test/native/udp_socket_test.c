@@ -451,14 +451,20 @@ static void test_closed_dns_tuple_reopens(void) {
 
     uint8_t packet[IPV4_HEADER_SIZE + UDP_HEADER_SIZE];
     size_t packet_length = make_udp_packet(packet, 43000, 53);
-    sendto_calls = 0;
-    CHECK(handle_udp(&args, packet, packet_length,
-                     packet + IPV4_HEADER_SIZE, 10001, NULL, 99) == 1,
+    const uint8_t *payload = packet + IPV4_HEADER_SIZE;
+    struct allowed redirect = make_redirect("127.0.0.1", 5354);
+    // handle_ip only requests a fresh forwarding decision on a cache miss.
+    int state = get_udp_session_state(&args, packet, payload);
+    CHECK(state < 0, "a closed DNS mapping requires a fresh policy lookup");
+    reset_sendto_capture();
+    CHECK(handle_udp(&args, packet, packet_length, payload, 10001,
+                     state < 0 ? &redirect : NULL, 99) == 1,
           "a new query can reopen a retained closed DNS tuple");
-    CHECK(ctx.ng_session != NULL && ctx.ng_session->udp.state == UDP_ACTIVE,
+    CHECK(get_udp_session_state(&args, packet, payload) == UDP_ACTIVE,
           "closed DNS retention is replaced by a fresh active mapping");
     CHECK(sendto_calls == 1,
           "the query is sent through the fresh DNS socket");
+    check_last_sendto_ipv4("127.0.0.1", 5354, "reopened DNS uses the forwarding rule");
 
     struct ng_session *active = ctx.ng_session;
     active->socket = -1;

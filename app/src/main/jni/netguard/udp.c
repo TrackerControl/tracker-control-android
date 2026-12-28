@@ -174,7 +174,11 @@ int get_udp_session_state(const struct arguments *args,
         return UDP_ACTIVE;
 
     const struct ng_session *session = find_udp_session(args, pkt, payload);
-    return session == NULL ? -1 : session->udp.state;
+    // handle_udp reopens closed DNS tuples with a new socket. Report a miss
+    // so handle_ip obtains the current UID and forwarding rule before then.
+    if (session == NULL || (session->udp.state == UDP_CLOSED && ntohs(udphdr->dest) == 53))
+        return -1;
+    return session->udp.state;
 }
 
 void block_udp(const struct arguments *args,
