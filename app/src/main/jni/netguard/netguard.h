@@ -242,6 +242,7 @@ struct tcp_session {
     __be16 dest; // network notation
 
     uint8_t state;
+    uint8_t use_socks5;
     uint8_t socks5;
     uint8_t socks5_rx[SOCKS5_MESSAGE_MAX];
     uint16_t socks5_rx_len;
@@ -486,7 +487,7 @@ int open_udp_socket(const struct arguments *args,
                     const struct udp_session *cur);
 
 int open_tcp_socket(const struct arguments *args,
-                    const struct tcp_session *cur, const struct allowed *redirect);
+                    struct tcp_session *cur, const struct allowed *redirect);
 
 int32_t get_local_port(const int sock);
 

@@ -328,6 +328,54 @@ static void test_tcp_connect_address_is_zero_initialised(void) {
         close(socket6);
 }
 
+static void test_tcp_forwarding_with_socks5(void) {
+    struct ng_session session;
+    struct context context;
+    struct arguments args;
+    struct allowed redirect = {.raddr = "127.0.0.1", .rport = 5354};
+    strcpy(socks5_addr, "127.0.0.1");
+    socks5_port = 1080;
+
+    for (int forwarded = 0; forwarded <= 1; forwarded++) {
+        int upstream[2], tun[2];
+        if (socketpair(AF_UNIX, SOCK_STREAM, 0, upstream) || pipe(tun))
+            abort();
+        make_session(&session, upstream[0], TCP_LISTEN);
+        session.tcp.dest = htons(53);
+        session.tcp.socks5 = SOCKS5_NONE;
+        make_args(&args, &context, &session, tun[1]);
+
+        // Capture the connect target, then use the socket pair to observe the greeting.
+        int fd = open_tcp_socket(&args, &session.tcp, forwarded ? &redirect : NULL);
+        CHECK(fd >= 0, "open DNS socket");
+        if (fd >= 0)
+            close(fd);
+        const struct sockaddr_in *target = (const struct sockaddr_in *) &last_connect_address;
+        CHECK(ntohs(target->sin_port) == (forwarded ? redirect.rport : socks5_port),
+              "DNS connects to the selected endpoint");
+
+        struct epoll_event event = {.events = EPOLLOUT, .data.ptr = &session};
+        check_tcp_socket(&args, &event, -1);
+        uint8_t bytes[16];
+        ssize_t count = recv(upstream[1], bytes, sizeof(bytes), MSG_DONTWAIT);
+        if (forwarded) {
+            CHECK(count < 0 && (errno == EAGAIN || errno == EWOULDBLOCK),
+                  "forwarded DNS receives no SOCKS5 greeting");
+            CHECK(session.tcp.state == TCP_SYN_RECV, "forwarded DNS proceeds to SYN-ACK");
+        } else {
+            const uint8_t hello[] = {5, 2, 0, 2};
+            CHECK(count == sizeof(hello) && memcmp(bytes, hello, sizeof(hello)) == 0,
+                  "proxy receives the SOCKS5 greeting");
+        }
+        close(upstream[0]);
+        close(upstream[1]);
+        close(tun[0]);
+        close(tun[1]);
+    }
+    socks5_addr[0] = 0;
+    socks5_port = 0;
+}
+
 static void test_authentication_does_not_log_credentials(void) {
     int pair[2];
     CHECK(socketpair(AF_UNIX, SOCK_STREAM, 0, pair) == 0, "authentication socketpair");
@@ -369,6 +417,7 @@ static void test_clear_tcp_data_is_idempotent(void) {
 
 int main(void) {
     test_clear_tcp_data_is_idempotent();
+    test_tcp_forwarding_with_socks5();
     test_authentication_does_not_log_credentials();
     test_tcp_epoll_add_failure_does_not_retain_session();
     test_tcp_connect_address_is_zero_initialised();

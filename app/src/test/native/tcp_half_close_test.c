@@ -910,6 +910,7 @@ static void test_socks5_stream_fragmentation_and_short_writes(void) {
     struct context context;
     struct arguments args;
     make_session(&session, upstream[0], TCP_LISTEN);
+    session.tcp.use_socks5 = 1;
     session.tcp.socks5 = SOCKS5_NONE;
     make_args(&args, &context, &session, tun[1]);
 

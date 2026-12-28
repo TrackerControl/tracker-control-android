@@ -629,7 +629,7 @@ void check_tcp_socket(const struct arguments *args,
                     // https://tools.ietf.org/html/rfc1928
                     // https://tools.ietf.org/html/rfc1929
                     // https://en.wikipedia.org/wiki/SOCKS#SOCKS5
-                    if (*socks5_addr && socks5_port)
+                    if (s->tcp.use_socks5)
                         s->tcp.socks5 = SOCKS5_HELLO;
                     else
                         s->tcp.socks5 = SOCKS5_CONNECTED;
@@ -1549,11 +1549,13 @@ void queue_tcp(const struct arguments *args,
 }
 
 int open_tcp_socket(const struct arguments *args,
-                    const struct tcp_session *cur, const struct allowed *redirect) {
+                    struct tcp_session *cur, const struct allowed *redirect) {
     int sock;
     int version;
+    // The later connect event must negotiate SOCKS5 only on a proxy socket.
+    cur->use_socks5 = redirect == NULL && *socks5_addr && socks5_port;
     if (redirect == NULL) {
-        if (*socks5_addr && socks5_port)
+        if (cur->use_socks5)
             version = (strstr(socks5_addr, ":") == NULL ? 4 : 6);
         else
             version = cur->version;
@@ -1590,7 +1592,7 @@ int open_tcp_socket(const struct arguments *args,
     struct sockaddr_in addr4 = {0};
     struct sockaddr_in6 addr6 = {0};
     if (redirect == NULL) {
-        if (*socks5_addr && socks5_port) {
+        if (cur->use_socks5) {
             log_android(ANDROID_LOG_WARN, "TCP%d SOCKS5 to %s/%u",
                         version, socks5_addr, socks5_port);
 
