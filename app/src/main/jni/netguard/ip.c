@@ -822,7 +822,6 @@ void handle_ip(const struct arguments *args,
     else if (protocol == IPPROTO_TCP &&
              (tcp_flow_cached_allowed ||
               ((!syn && !tcp_flow_policy_pending && (dport != 443 || !sni_active)) // assume existing session
-                                         || (uid == 0 && dport == 53)         // assume existing session
                                          || (dport == 443 && syn && sni_active)))) // let SYN pass by until SNI can be extracted
         allowed = 1;
     else {

@@ -23,6 +23,7 @@ static int rst_writes;
 static int blocked_udp_calls;
 static int expect_direct;
 static int direct_calls;
+static struct allowed *last_tcp_redirect;
 static int configured_uid = 10042;
 static int policy_allowed = 1;
 static int blocked_udp;
@@ -250,7 +251,7 @@ jboolean handle_tcp(const struct arguments *unused, const uint8_t *packet,
     (void) payload;
     (void) uid;
     (void) allowed;
-    (void) redirect;
+    last_tcp_redirect = redirect;
     (void) epoll_fd;
     if (expect_direct)
         direct_calls++;
@@ -644,6 +645,38 @@ static void test_split_tunnel_routes_outside_allowed_ips_direct(void) {
           "full tunnel hands every destination to WireGuard again");
 }
 
+// Secure DNS redirects TCP port 53 as well as UDP. A resolver running as root
+// must get the same forwarding decision as any other app.
+static void test_root_tcp_dns_is_redirected(void) {
+    _Alignas(struct iphdr) uint8_t packet[256];
+
+    reset_fakes();
+    bridge_split = 1; // the destination is outside the tunnel, so it leaves directly
+    expect_direct = 1;
+    configured_uid = 0;
+    last_tcp_redirect = NULL;
+    strcpy(allowed_empty.raddr, "127.0.0.1");
+    allowed_empty.rport = 5353;
+
+    size_t length = make_tcp(packet, 42200, 1, 0, 0, NULL, 0);
+    ((struct tcphdr *) (packet + sizeof(struct iphdr)))->dest = htons(53);
+    run(packet, length);
+    CHECK(policy_calls == 1 && last_policy_uid == 0,
+          "a root TCP DNS connection consults the policy");
+    CHECK(direct_calls == 1 && last_tcp_redirect == &allowed_empty,
+          "a root TCP DNS connection receives the DNS redirect");
+
+    policy_allowed = 0;
+    length = make_tcp(packet, 42201, 1, 0, 0, NULL, 0);
+    ((struct tcphdr *) (packet + sizeof(struct iphdr)))->dest = htons(53);
+    run(packet, length);
+    CHECK(policy_calls == 2 && direct_calls == 1,
+          "a denied root TCP DNS connection is not forwarded");
+
+    memset(&allowed_empty, 0, sizeof(allowed_empty));
+    reset_fakes();
+}
+
 int main(void) {
     memset(&context, 0, sizeof(context));
     memset(&args, 0, sizeof(args));
@@ -662,6 +695,7 @@ int main(void) {
     test_udp_policy_invalidation_and_negative_state();
     test_selected_route_fast_path();
     test_split_tunnel_routes_outside_allowed_ips_direct();
+    test_root_tcp_dns_is_redirected();
     if (failures != 0)
         return 1;
     puts("ip_flow_policy_test: all tests passed");
