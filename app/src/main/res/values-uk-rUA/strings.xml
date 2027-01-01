@@ -10,6 +10,9 @@
     <string name="channel_foreground">Запущені сервіси</string>
     <string name="channel_warnings">Попередження та помилки</string>
     <string name="channel_installs">Встановлення нових додатків</string>
+    <string name="setting_notifications">Сповіщення</string>
+    <string name="summary_notifications">У налаштуваннях Android виберіть, які сповіщення відображати</string>
+    <string name="msg_notification_settings_unavailable">Не вдалося відкрити налаштування сповіщень Android.</string>
     <string name="menu_search">Пошук додатку</string>
     <string name="menu_filter">Фільтр додатків</string>
     <string name="menu_app_user">Показати завантажені додатки</string>
@@ -72,6 +75,10 @@
     <string name="feed_allowed_by_you">Дозволено вами</string>
     <string name="feed_allowed_shared_ip">Дозволено · спільна IP-адреса</string>
     <string name="feed_monitored">Відстежується</string>
+    <string name="show_tracker_hosts">Показати імена хостів</string>
+    <string name="hide_tracker_hosts">Приховати імена хостів</string>
+    <string name="show_blocking_help">Показати пояснення щодо блокування</string>
+    <string name="hide_blocking_help">Приховати пояснення щодо блокування</string>
     <string name="feed_company_expanded">Розгорнуто</string>
     <string name="feed_company_collapsed">Згорнуто</string>
     <string name="feed_essential_explainer">Потрібно для роботи додатків — дозволено, щоб %s продовжував працювати</string>
@@ -341,6 +348,7 @@
     <string name="msg_installed_tracker_libraries_found" tools:ignore="PluralsCandidate">Містить %d бібліотек трекерів</string>
     <string name="msg_completed">Дію завершено</string>
     <string name="msg_no_file_manager">Не знайдено файлового менеджера для вибору файлу.</string>
+    <string name="msg_no_file_manager_export">Не знайдено файлового менеджера для збереження файлу CSV.</string>
     <string name="msg_no_browser">Не знайдено браузера для відкриття посилання.</string>
     <string name="msg_vpn">TrackerControl використовує локальний VPN для фільтрації інтернет-трафіку. З огляду на це, будь ласка, дозвольте VPN-підключення в наступному діалоговому вікні. На віддалені VPN-сервери ваш трафік не надсилатиметься.</string>
     <string name="msg_autostart">TrackerControl не зміг запуститися автоматично. Ймовірно, це через помилку у вашій версії Android.</string>
@@ -551,6 +559,13 @@
     <string name="app_route_unavailable_bypassed">Цей застосунок повністю обходить TrackerControl, тож спрямовувати нічого.</string>
     <string name="app_route_unavailable_partial_routes">Ваш віддалений VPN передає не весь трафік (його AllowedIPs не утворює повний тунель). Маршрутизація за застосунками потребує повного тунелю, бо маршрути спільні для всіх застосунків.</string>
     <!-- Per-app protection state -->
+    <string name="apps_default_mode">Блокування за замовчуванням: %1$s</string>
+    <string name="apps_change_default_mode">змінити режим блокування за замовчуванням</string>
+    <string name="apps_exceptions">Натисніть на цю іконку, щоб переглянути правила для конкретного додатка.</string>
+    <string name="app_custom_tracker_rules">Користувацькі правила відстеження</string>
+    <string name="app_exception_description">%1$s · %2$s</string>
+    <string name="app_bypasses_trackercontrol">Обходить TrackerControl</string>
+    <string name="app_protection_paused">Захист призупинено</string>
     <string name="app_state_heading">Режим блокування</string>
     <string name="app_state_title_minimal">Мінімальне блокування</string>
     <string name="app_state_title_standard">Стандартне блокування</string>
